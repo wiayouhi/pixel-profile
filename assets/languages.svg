@@ -66,9 +66,28 @@
   @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
   .scan{animation:scan 4.80s linear infinite}
   @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
+  .fx-breathe{transform-box:fill-box;transform-origin:center;animation:fxb 5.20s ease-in-out infinite}
+  @keyframes fxb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.92;transform:scale(.992)}}
+  .fx-float{animation:fxf 4.80s ease-in-out infinite}
+  @keyframes fxf{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .fx-glitch{animation:fxg 6.20s steps(1) infinite}
+  @keyframes fxg{0%,92%,100%{transform:translateX(0)}93%{transform:translateX(3px)}95%{transform:translateX(-2px)}97%{transform:translateX(1px)}}
+  .neon-run{animation:nrun 4.60s linear infinite}
+  @keyframes nrun{to{stroke-dashoffset:-1040}}
+  .cyc-1{animation:c1 9.60s ease-in-out infinite}
+  @keyframes c1{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+  .cyc-2{animation:c2 9.60s ease-in-out infinite}
+  @keyframes c2{0%,28%{opacity:0}34%,62%{opacity:1}68%,100%{opacity:0}}
+  .cyc-3{animation:c3 9.60s ease-in-out infinite}
+  @keyframes c3{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:orbccw 14.00s linear infinite}
+  @keyframes orbccw{to{transform:rotate(-360deg)}}
+  .stroke-pulse{stroke-dasharray:8 6;animation:spulse 2.40s linear infinite}
+  @keyframes spulse{to{stroke-dashoffset:-28}}
   
-  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch{opacity:0!important}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
+<g class="">
 <rect x="1.0" y="1.0" width="898.0" height="216.0" fill="url(#bg-languages)" rx="18" stroke="#27272e" stroke-width="1.2"/>
 <g clip-path="url(#cp-languages)">
   <rect x="0.0" y="0.0" width="900.0" height="218.0" fill="url(#aw-languages)" />
@@ -81,5 +100,7 @@
     <g clip-path="url(#cp-languages)" pointer-events="none">
       <rect class="gloss-beam" x="-260" y="-40" width="180" height="298" fill="url(#gl-languages)" transform="skewX(-22)"/>
       <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-languages)" opacity="0.9"/>
+      
     </g>
+</g>
 </svg>

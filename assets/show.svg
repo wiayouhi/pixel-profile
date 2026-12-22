@@ -1,10 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
-<style>.in,.f{transform-box:fill-box;transform-origin:center;animation:z 8s ease-out infinite both}@keyframes z{0%{opacity:0;transform:scale(.6)}8%{opacity:1;transform:scale(1.06)}11%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:scale(.9)}}
-.sh{transform-box:fill-box;transform-origin:center;animation:sh 2.4s ease-in-out infinite}@keyframes sh{50%{opacity:.35;transform:scale(.7)}}.cur{animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
-.fl{transform-box:fill-box;transform-origin:center;animation:fl 8s infinite both}@keyframes fl{0%{transform:scaleY(0)}6%{transform:scaleY(1.15)}9%,92%{transform:none}97%,100%{transform:scaleY(0)}}
-.gr{transform-box:fill-box;transform-origin:left;animation:gr 8s ease-out infinite both}@keyframes gr{0%{transform:scaleX(0)}18%,90%{transform:none}100%{transform:scaleX(0)}}
-.roll{animation:roll 4s ease-in-out infinite alternate}@keyframes roll{0%{transform:translateY(0)}}
-.sc{animation:sc 12s infinite both}@keyframes sc{0%{opacity:0}3%,30%{opacity:1}33%,100%{opacity:0}}
-.it{transform-box:fill-box;transform-origin:center;animation:it 12s ease-out infinite both}@keyframes it{0%{opacity:0;transform:scale(0)}4%{opacity:1;transform:scale(1.1)}6%,100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<rect x="1" y="1" width="898" height="238" fill="#171110" rx="16" stroke="#2e201c"/><g><g class="sc" style="animation-delay:0.00s" opacity="1"><g class="it" style="animation-delay:0.00s"><text x="40" y="90" fill="#ff5a36" font-size="20" >$ whoami</text></g><g class="it" style="animation-delay:0.45s"><text x="40" y="140" fill="#f6ece8" font-size="40" font-weight="700">WIA</text></g><g class="it" style="animation-delay:0.90s"><text x="40" y="180" fill="#8d7770" font-size="18" >Python developer, creator and gamer</text></g></g><g class="sc" style="animation-delay:4.00s" opacity="0"><g class="it" style="animation-delay:4.00s"><text x="40" y="60" fill="#8d7770" font-size="14" >repository</text><text x="860" y="60" fill="#8d7770" font-size="14" text-anchor="end">updated</text></g><g class="it" style="animation-delay:4.15s"><rect x="30" y="72" width="840" height="30" fill="#0e0a09" rx="8"/><text x="44" y="92" fill="#f6ece8" font-size="14" >pixel-profile</text><text x="856" y="92" fill="#ff5a36" font-size="14" text-anchor="end">0d ago</text></g><g class="it" style="animation-delay:4.30s"><rect x="30" y="108" width="840" height="30" fill="#0e0a09" rx="8"/><text x="44" y="128" fill="#f6ece8" font-size="14" >status-monitor</text><text x="856" y="128" fill="#ff5a36" font-size="14" text-anchor="end">7d ago</text></g><g class="it" style="animation-delay:4.45s"><rect x="30" y="144" width="840" height="30" fill="#0e0a09" rx="8"/><text x="44" y="164" fill="#f6ece8" font-size="14" >my-animated-website</text><text x="856" y="164" fill="#ff5a36" font-size="14" text-anchor="end">12d ago</text></g><g class="it" style="animation-delay:4.60s"><rect x="30" y="180" width="840" height="30" fill="#0e0a09" rx="8"/><text x="44" y="200" fill="#f6ece8" font-size="14" >velotube</text><text x="856" y="200" fill="#ff5a36" font-size="14" text-anchor="end">14d ago</text></g></g><g class="sc" style="animation-delay:8.00s" opacity="0"><g class="it" style="animation-delay:8.00s"><rect x="80" y="70" width="90" height="120" fill="#ff5a36" rx="8" opacity="1"/><text x="125" y="215" fill="#f6ece8" font-size="14" text-anchor="middle">HTML</text><text x="125" y="60" fill="#8d7770" font-size="13" text-anchor="middle">68%</text></g><g class="it" style="animation-delay:8.15s"><rect x="240" y="141.23970184386033" width="90" height="48.76029815613966" fill="#ff5a36" rx="8" opacity="0.85"/><text x="285" y="215" fill="#f6ece8" font-size="14" text-anchor="middle">TypeScript</text><text x="285" y="131.23970184386033" fill="#8d7770" font-size="13" text-anchor="middle">27%</text></g><g class="it" style="animation-delay:8.30s"><rect x="400" y="183.28560219693998" width="90" height="6.714397803060024" fill="#ff5a36" rx="8" opacity="0.7"/><text x="445" y="215" fill="#f6ece8" font-size="14" text-anchor="middle">JavaScript</text><text x="445" y="173.28560219693998" fill="#8d7770" font-size="13" text-anchor="middle">4%</text></g><g class="it" style="animation-delay:8.45s"><rect x="560" y="188.04040800313848" width="90" height="1.9595919968615143" fill="#ff5a36" rx="8" opacity="0.55"/><text x="605" y="215" fill="#f6ece8" font-size="14" text-anchor="middle">PHP</text><text x="605" y="178.04040800313848" fill="#8d7770" font-size="13" text-anchor="middle">1%</text></g></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<defs>
+  <clipPath id="cp-show"><rect x="1.0" y="1.0" width="898.0" height="248.0" fill="#000" rx="18"/></clipPath>
+  <linearGradient id="bg-show" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#17171c"/>
+    <stop offset="100%" stop-color="#0f0f12"/>
+  </linearGradient>
+  <linearGradient id="ac-show" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5"/>
+    <stop offset="100%" stop-color="#a1a1aa"/>
+  </linearGradient>
+  <linearGradient id="gl-show" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
+    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="ed-show" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="aw-show" cx="85%" cy="15%" r="55%">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="aw2-show" cx="15%" cy="90%" r="50%">
+    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<style>
+  .in,.f{transform-box:fill-box;transform-origin:center;animation:z 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes z{0%{opacity:0;transform:scale(.72) translateY(6px)}10%{opacity:1;transform:scale(1.03) translateY(0)}14%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.94)}}
+  .sh{transform-box:fill-box;transform-origin:center;animation:sh 2.60s ease-in-out infinite}
+  @keyframes sh{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+  .pulse-ring{transform-box:fill-box;transform-origin:center;animation:pr 2.80s ease-out infinite}
+  @keyframes pr{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+  .cur{animation:cur 1.00s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+  .fl{transform-box:fill-box;transform-origin:center;animation:fl 8.00s ease-in-out infinite both}
+  @keyframes fl{0%{transform:scaleY(0)}7%{transform:scaleY(1.12)}11%,90%{transform:none}96%,100%{transform:scaleY(0)}}
+  .gr{transform-box:fill-box;transform-origin:left;animation:gr 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes gr{0%{transform:scaleX(0)}18%,88%{transform:none}98%,100%{transform:scaleX(0)}}
+  .roll{animation:roll 4.40s cubic-bezier(.45,0,.2,1) infinite alternate}@keyframes roll{0%{transform:translateY(0)}}
+  .sc{animation:sc 12.00s cubic-bezier(.4,0,.2,1) infinite both}
+  @keyframes sc{0%{opacity:0;transform:translateY(8px)}4%,29%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}
+  .it{transform-box:fill-box;transform-origin:center;animation:it 12.00s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes it{0%{opacity:0;transform:scale(.75)}5%{opacity:1;transform:scale(1.04)}8%,100%{opacity:1;transform:none}}
+  .gloss-beam{animation:gloss 6.80s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes gloss{0%{transform:translateX(-120px) skewX(-22deg)}45%,100%{transform:translateX(1320px) skewX(-22deg)}}
+  .edge-beam{animation:edge 5.20s ease-in-out infinite}
+  @keyframes edge{0%{transform:translateX(-240px);opacity:0}18%,72%{opacity:.95}100%{transform:translateX(960px);opacity:0}}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 10.00s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .float{animation:flt 4.20s ease-in-out infinite}
+  @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .wave{animation:wv 6.00s ease-in-out infinite alternate}
+  @keyframes wv{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+  .eq{transform-box:fill-box;transform-origin:bottom;animation:eq 1.10s ease-in-out infinite alternate}
+  @keyframes eq{0%{transform:scaleY(.22)}100%{transform:scaleY(1)}}
+  .m-sq{transform-box:fill-box;transform-origin:center;animation:msq 6.40s ease-in-out infinite}
+  @keyframes msq{0%,34%{opacity:1;transform:scale(1) rotate(0deg)}46%,84%{opacity:0;transform:scale(.25) rotate(24deg)}96%,100%{opacity:1;transform:scale(1) rotate(0deg)}}
+  .m-ch{transform-box:fill-box;transform-origin:center;animation:mch 6.40s ease-in-out infinite}
+  @keyframes mch{0%,34%{opacity:0;transform:scale(.35) rotate(-18deg)}46%,84%{opacity:1;transform:scale(1) rotate(0deg)}96%,100%{opacity:0;transform:scale(.35) rotate(-18deg)}}
+  .draw{animation:draw 6.50s ease-in-out infinite both}
+  @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
+  .scan{animation:scan 4.80s linear infinite}
+  @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
+  .fx-breathe{transform-box:fill-box;transform-origin:center;animation:fxb 5.20s ease-in-out infinite}
+  @keyframes fxb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.92;transform:scale(.992)}}
+  .fx-float{animation:fxf 4.80s ease-in-out infinite}
+  @keyframes fxf{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .fx-glitch{animation:fxg 6.20s steps(1) infinite}
+  @keyframes fxg{0%,92%,100%{transform:translateX(0)}93%{transform:translateX(3px)}95%{transform:translateX(-2px)}97%{transform:translateX(1px)}}
+  .neon-run{animation:nrun 4.60s linear infinite}
+  @keyframes nrun{to{stroke-dashoffset:-1040}}
+  .cyc-1{animation:c1 9.60s ease-in-out infinite}
+  @keyframes c1{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+  .cyc-2{animation:c2 9.60s ease-in-out infinite}
+  @keyframes c2{0%,28%{opacity:0}34%,62%{opacity:1}68%,100%{opacity:0}}
+  .cyc-3{animation:c3 9.60s ease-in-out infinite}
+  @keyframes c3{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:orbccw 14.00s linear infinite}
+  @keyframes orbccw{to{transform:rotate(-360deg)}}
+  .stroke-pulse{stroke-dasharray:8 6;animation:spulse 2.40s linear infinite}
+  @keyframes spulse{to{stroke-dashoffset:-28}}
+  
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
+</style>
+<g class="fx-glitch">
+<rect x="1.0" y="1.0" width="898.0" height="248.0" fill="url(#bg-show)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<g clip-path="url(#cp-show)">
+  <rect x="0.0" y="0.0" width="900.0" height="250.0" fill="url(#aw-show)" />
+  <rect x="0.0" y="0.0" width="900.0" height="250.0" fill="url(#aw2-show)" />
+  
+  
+  <g class="sc" style="animation-delay:0.00s" opacity="1"><g class="it" style="animation-delay:0.00s"><text x="46.0" y="84.0" fill="#f4f4f5" font-size="19" font-weight="700">$ whoami</text></g><g class="it" style="animation-delay:0.28s"><text x="46.0" y="138.0" fill="#f4f4f5" font-size="44" font-weight="800">WIA</text></g><g class="it" style="animation-delay:0.56s"><text x="46.0" y="178.0" fill="#8a8a95" font-size="17" >Python developer, creator and gamer</text></g><g class="it" style="animation-delay:0.84s"><rect x="46.0" y="198.0" width="140.0" height="26.0" fill="#070708" rx="13" stroke="#f4f4f5" stroke-opacity=".5"/><text x="116.0" y="215.0" fill="#f4f4f5" font-size="11" text-anchor="middle" font-weight="700">SCENE 01 / 03</text></g></g><g class="sc" style="animation-delay:4.00s" opacity="0"><g class="it" style="animation-delay:4.00s"><text x="44.0" y="58.0" fill="#8a8a95" font-size="12" font-weight="700" letter-spacing="1">REPOSITORY</text><text x="856.0" y="58.0" fill="#8a8a95" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1">UPDATED</text></g><g class="it" style="animation-delay:4.14s"><rect x="34.0" y="70.0" width="832.0" height="32.0" fill="#070708" rx="8" stroke="#27272e"/><text x="50.0" y="91.0" fill="#f4f4f5" font-size="14" font-weight="600">pixel-profile</text><text x="850.0" y="91.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">today</text></g><g class="it" style="animation-delay:4.28s"><rect x="34.0" y="108.0" width="832.0" height="32.0" fill="#070708" rx="8" stroke="#27272e"/><text x="50.0" y="129.0" fill="#f4f4f5" font-size="14" font-weight="600">status-monitor</text><text x="850.0" y="129.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">7d ago</text></g><g class="it" style="animation-delay:4.42s"><rect x="34.0" y="146.0" width="832.0" height="32.0" fill="#070708" rx="8" stroke="#27272e"/><text x="50.0" y="167.0" fill="#f4f4f5" font-size="14" font-weight="600">my-animated-website</text><text x="850.0" y="167.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">12d ago</text></g><g class="it" style="animation-delay:4.56s"><rect x="34.0" y="184.0" width="832.0" height="32.0" fill="#070708" rx="8" stroke="#27272e"/><text x="50.0" y="205.0" fill="#f4f4f5" font-size="14" font-weight="600">velotube</text><text x="850.0" y="205.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">14d ago</text></g></g><g class="sc" style="animation-delay:8.00s" opacity="0"><g class="it" style="animation-delay:8.00s"><rect x="78.0" y="74.0" width="92.0" height="112.0" fill="#f4f4f5" rx="10" opacity="0.92"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><g transform="translate(112.0,196.0) scale(1.000)"><polygon points="4,3 20,3 18.5,18.5 12,21 5.5,18.5" fill="#E34F26"/><polygon points="12,4.5 18.3,4.5 17.1,17.3 12,19" fill="#EF652A"/><path d="M7.5 7.5h9l-.3 2.5H10l.2 2h5.8l-.5 4.8L12 18l-3.5-1.2-.2-2.6h2.2l.1 1 1.4.5 1.4-.5.2-1.4H8.2z" fill="#fff"/></g></g><text x="124.0" y="64.0" fill="#f4f4f5" font-size="13" text-anchor="middle" font-weight="700">67%</text></g><g class="it" style="animation-delay:8.14s"><rect x="240.0" y="140.5" width="92.0" height="45.5" fill="#d4d4d8" rx="10" opacity="0.92"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="274.0" y="196.0" width="24.0" height="24.0" fill="#3178C6" rx="5.76"/><text x="294.6" y="215.7" fill="#ffffff" font-size="12" text-anchor="end" font-weight="800">TS</text></g><text x="286.0" y="130.5" fill="#f4f4f5" font-size="13" text-anchor="middle" font-weight="700">27%</text></g><g class="it" style="animation-delay:8.28s"><rect x="402.0" y="168.0" width="92.0" height="18.0" fill="#a1a1aa" rx="10" opacity="0.92"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="436.0" y="196.0" width="24.0" height="24.0" fill="#F7DF1E" rx="5.76"/><text x="456.6" y="215.7" fill="#18181b" font-size="12" text-anchor="end" font-weight="800">JS</text></g><text x="448.0" y="158.0" fill="#f4f4f5" font-size="13" text-anchor="middle" font-weight="700">4%</text></g><g class="it" style="animation-delay:8.42s"><rect x="564.0" y="168.0" width="92.0" height="18.0" fill="#71717a" rx="10" opacity="0.92"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><ellipse cx="610" cy="208" rx="11.5" ry="8.6" fill="#777BB4"/><text x="610.0" y="211.4" fill="#ffffff" font-size="7" text-anchor="middle" font-weight="800">PHP</text></g><text x="610.0" y="158.0" fill="#f4f4f5" font-size="13" text-anchor="middle" font-weight="700">1%</text></g></g><rect x="34.0" y="234.0" width="832.0" height="3.0" fill="#27272e" rx="2"/><rect x="34.0" y="234.0" width="832.0" height="3.0" fill="url(#ac-show)" rx="2" class="gr"/>
+</g>
+
+    <g clip-path="url(#cp-show)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="330" fill="url(#gl-show)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-show)" opacity="0.9"/>
+      
+    </g>
+</g>
+</svg>
