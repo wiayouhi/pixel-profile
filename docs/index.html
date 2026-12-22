@@ -54,6 +54,7 @@
   .group{display:grid;gap:8px}
   .label-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
   label{display:grid;gap:5px;font-size:12px;color:var(--dim)}
+  [hidden]{display:none!important}
   input,select,textarea{
     width:100%;font:inherit;color:var(--fg);background:var(--bg);
     border:1px solid var(--line);border-radius:9px;padding:8px 10px;outline:none;
@@ -173,6 +174,8 @@
   .mhead h3{margin:0;font-size:14.5px;font-weight:700}
   .mbody{padding:16px 18px;display:grid;gap:12px}
   .md-hint{margin:0;color:var(--dim);font-size:12px;line-height:1.5}
+  .portrait-preview{display:flex;align-items:center;gap:10px;min-height:58px}
+  .portrait-preview img{width:52px;height:58px;object-fit:cover;border:1px solid var(--line);border-radius:8px}
   textarea.code{min-height:280px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;white-space:pre}
 
   .toast{
@@ -283,6 +286,11 @@
           <label>Upload Photo<input type="file" id="file" accept="image/*" style="padding:5px"></label>
           <button class="sm" id="clear" style="align-self:end;height:35px">Reset Avatar</button>
         </div>
+        <div class="portrait-preview">
+          <img id="portraitPreview" alt="Uploaded portrait preview" hidden>
+          <p class="md-hint" id="portraitStatus" role="status">Using built-in avatar.</p>
+        </div>
+        <p class="md-hint">Uploaded photos appear in Hero, Portrait Studio and Dev ID widgets. Download the configured profile ZIP to publish the new image.</p>
       </div>
     </div>
 
@@ -311,6 +319,7 @@
     </div>
     <input type="file" id="configFile" accept=".json,application/json" hidden>
     <p class="md-hint" id="configStatus" role="status">Loading repository settings…</p>
+    <button class="sm" id="restoreDraft" hidden>Restore previous browser draft</button>
     <button class="sm" id="useDefaults" hidden>Use initial settings</button>
   </div>
 </aside>
@@ -376,7 +385,7 @@
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.2.3"></script>
+<script src="render.js?v=2.2.4"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -402,7 +411,10 @@ let c={
 const initialConfig=JSON.parse(JSON.stringify(c));
 const emptyData=()=>({githubAvailable:false,contributionsAvailable:false,repos:0,stars:0,followers:0,weeks:[],langs:[],latest:[],discord:null});
 let D=emptyData(),repoConfig=null,configReady=false;
+let portraitRequest=0,portraitPending=false;
 const draftKey='profile-studio-v2-draft';
+const backupKey='profile-studio-v2-previous-draft';
+let recoveredDraft=null;
 
 function toast(msg){
   const el=$('toast');el.textContent=msg;el.classList.add('show');
@@ -636,7 +648,7 @@ function updateBundleStatus(){
 async function presence(){
   const id=c.discord, d=await Pixel.discord(id).catch(()=>undefined);
   if(d===undefined||id!==c.discord) return;
-  const s=JSON.stringify(d);if(s===lastDiscord) return;
+  const s=JSON.stringify(d);if(s===lastDiscord&&s===JSON.stringify(D.discord)) return;
   lastDiscord=s;D.discord=d;
   ['discord','spotify'].forEach(k=>{const im=document.querySelector(`.slot[data-w="${k}"] img`);if(im)im.src=svgSrc(k);});
 }
@@ -644,6 +656,7 @@ async function presence(){
 async function loadGitHub(){
   const requested=c.user;
   D=emptyData();$('note').textContent='Loading GitHub…';draw(false);
+  if(!requested){$('note').textContent='Enter a GitHub username';return;}
   try{
     const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json();};
     const base='https://api.github.com/users/'+encodeURIComponent(requested);
@@ -662,6 +675,17 @@ async function loadGitHub(){
   draw(false);
 }
 
+let editTimer=0,githubTimer=0,discordTimer=0;
+function queuePreview(){
+  saveDraft();
+  clearTimeout(editTimer);
+  editTimer=setTimeout(()=>{editTimer=0;draw(false);},150);
+}
+function flushPreview(){
+  if(editTimer){clearTimeout(editTimer);editTimer=0;draw(false);}
+  if(githubTimer){clearTimeout(githubTimer);githubTimer=0;loadGitHub().then(presence);}
+  if(discordTimer){clearTimeout(discordTimer);discordTimer=0;presence();}
+}
 function bindFields(){
   $('fields').replaceChildren();
   const fields=[
@@ -673,13 +697,23 @@ function bindFields(){
   for(const [k,label] of fields){
     const l=document.createElement('label'), i=document.createElement('input');
     i.value=Array.isArray(c[k])?c[k].join(', '):(c[k]||'');
-    i.onchange=()=>{
+    const onEdit=()=>{
       const v=i.value.trim();
-      c[k]=k==='texts'?v.split(',').map(x=>x.trim()).filter(Boolean):v;
-      if(k==='user') return loadGitHub();
-      draw(true);
-      if(k==='discord') presence();
+      const value=k==='texts'?v.split(',').map(x=>x.trim()).filter(Boolean):v;
+      if(JSON.stringify(c[k])===JSON.stringify(value)) return;
+      c[k]=value;
+      if(k==='user'){
+        D=emptyData();$('note').textContent='Waiting for GitHub…';
+        clearTimeout(githubTimer);
+        githubTimer=setTimeout(()=>{githubTimer=0;loadGitHub().then(presence);},650);
+      }
+      if(k==='discord'){
+        D.discord=null;clearTimeout(discordTimer);
+        discordTimer=setTimeout(()=>{discordTimer=0;presence();},650);
+      }
+      queuePreview();
     };
+    i.oninput=onEdit;i.onchange=onEdit;
     l.append(label,i);$('fields').append(l);
   }
 }
@@ -692,13 +726,20 @@ function shuffleRows(){
 }
 
 let lastConfigState='';
+function configRevision(value){
+  if(!value) return '';
+  const text=JSON.stringify(value);
+  let hash=2166136261;
+  for(let i=0;i<text.length;i++) hash=Math.imul(hash^text.charCodeAt(i),16777619);
+  return text.length+':'+(hash>>>0).toString(16);
+}
 function saveDraft(){
   if(!configReady) return;
   const state=JSON.stringify(c);
   if(state===lastConfigState) return;
   lastConfigState=state;
   try{
-    localStorage.setItem(draftKey,state);
+    localStorage.setItem(draftKey,JSON.stringify({config:c,base:configRevision(repoConfig)}));
     $('configStatus').textContent='Changes saved in this browser.';
   }catch{
     $('configStatus').textContent='Browser storage unavailable. Download config to keep your changes.';
@@ -714,6 +755,9 @@ function applyConfig(value){
   mdOwnerEdited=false;mdRepoEdited=false;
 }
 function refreshEditor(){
+  portraitRequest++;portraitPending=false;
+  clearTimeout(editTimer);clearTimeout(githubTimer);clearTimeout(discordTimer);
+  editTimer=githubTimer=discordTimer=0;
   c.widgets=(c.widgets||[]).filter(n=>ALL.includes(n));
   ensurePlan();lastConfigState=JSON.stringify(c);
   bindFields();renderCats();
@@ -723,6 +767,7 @@ function refreshEditor(){
   $('anim').checked=c.anim!==false;
   $('gloss').checked=c.gloss!==false;
   $('portraitStyle').value=c.portraitStyle||'clear_morph';
+  updatePortraitPreview();
   $('charSet').value=c.charSet||'symbols';
   $('layout').value=c.layout||'mixed';
   syncMdDefaults();
@@ -730,17 +775,33 @@ function refreshEditor(){
 }
 async function initialize(){
   try{
-    const response=await fetch('config.json?v=2.2.3');
+    const response=await fetch('config.json?v=2.2.4',{cache:'no-cache'});
     if(!response.ok) throw new Error('Config unavailable');
     const value=await response.json();
     if(validConfig(value)) repoConfig=value;
   }catch{}
-  let draft=null;
-  try{const value=JSON.parse(localStorage.getItem(draftKey));if(validConfig(value)) draft=value;}catch{}
+  let draft=null,base='';
+  try{
+    const saved=JSON.parse(localStorage.getItem(draftKey));
+    if(validConfig(saved?.config)){draft=saved.config;base=saved.base||'';}
+    else if(validConfig(saved)) draft=saved;
+    const previous=JSON.parse(localStorage.getItem(backupKey));
+    if(validConfig(previous)) recoveredDraft=previous;
+  }catch{}
+  if(draft&&repoConfig){
+    if(configRevision(draft)===configRevision(repoConfig)){
+      draft=null;try{localStorage.removeItem(draftKey);}catch{}
+    }else if(base!==configRevision(repoConfig)){
+      recoveredDraft=draft;draft=null;
+      try{localStorage.setItem(backupKey,JSON.stringify(recoveredDraft));localStorage.removeItem(draftKey);}catch{}
+    }
+  }
+  $('restoreDraft').hidden=!recoveredDraft;
   $('resetCfg').disabled=!repoConfig;
   if(draft||repoConfig){
     applyConfig(draft||repoConfig);
-    $('configStatus').textContent=draft?'Browser draft restored.':'Repository settings loaded.';
+    $('configStatus').textContent=draft?'Browser draft restored.':recoveredDraft?
+      'Repository settings loaded. A previous browser draft is available.':'Repository settings loaded.';
   }else{
     $('configStatus').textContent='Could not load config.json. Load your saved config or use the initial settings.';
     $('useDefaults').hidden=false;
@@ -755,14 +816,24 @@ function useConfig(value,save){
   if(save){lastConfigState='';saveDraft();}
 }
 
-$('accent').onchange=e=>{c.accent=e.target.value;applyThemeVars();draw(false);};
-$('animStyle').onchange=e=>{c.animStyle=e.target.value;draw(false);toast('Loop: '+e.target.value);};
-$('speed').onchange=e=>{c.speed=e.target.value;draw(false);};
-$('anim').onchange=e=>{c.anim=e.target.checked;draw(false);};
-$('gloss').onchange=e=>{c.gloss=e.target.checked;draw(false);};
-$('portraitStyle').onchange=e=>{c.portraitStyle=e.target.value;draw(true);};
-$('charSet').onchange=e=>{c.charSet=e.target.value;draw(false);};
-$('layout').onchange=e=>{c.layout=e.target.value;c.rowPlan=genRowPlan(c.widgets.length,c.layout);draw(true);};
+function bindSetting(id,key,read,after){
+  const el=$(id);
+  const update=e=>{
+    const value=read(e.target);
+    if(c[key]===value) return;
+    c[key]=value;if(after) after(value);queuePreview();
+  };
+  el.oninput=update;el.onchange=update;
+}
+const inputValue=el=>el.value, checkedValue=el=>el.checked;
+bindSetting('accent','accent',inputValue,()=>applyThemeVars());
+bindSetting('animStyle','animStyle',inputValue);
+bindSetting('speed','speed',inputValue);
+bindSetting('anim','anim',checkedValue);
+bindSetting('gloss','gloss',checkedValue);
+bindSetting('portraitStyle','portraitStyle',inputValue);
+bindSetting('charSet','charSet',inputValue);
+bindSetting('layout','layout',inputValue,()=>{c.rowPlan=genRowPlan(c.widgets.length,c.layout);});
 $('search').oninput=e=>{searchQ=e.target.value;renderList();};
 $('shuffleRows').onclick=shuffleRows;
 $('topShuffle').onclick=shuffleRows;
@@ -800,33 +871,78 @@ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=ev=>{
   applyThemeVars(ev);draw(true);toast('Preset: '+b.textContent);
 });
 
-$('file').onchange=e=>{
-  const f=e.target.files[0];if(!f) return;
-  const im=new Image();
-  im.onload=()=>{
-    // 1) Crisp recognizable photo data URL (max 220x256 JPEG)
-    const cv2=document.createElement('canvas');cv2.width=220;cv2.height=256;
-    const g2=cv2.getContext('2d'), s2=Math.max(220/im.width,256/im.height);
-    g2.drawImage(im,(220-im.width*s2)/2,(256-im.height*s2)/2,im.width*s2,im.height*s2);
-    c.portraitImg=cv2.toDataURL('image/jpeg',0.82);
-    // 2) Contrast-boosted 44x52 grayscale matrix for glyph/square morph
-    const cv=document.createElement('canvas');cv.width=44;cv.height=52;
-    const g=cv.getContext('2d'), s=Math.max(44/im.width,52/im.height);
-    g.drawImage(im,(44-im.width*s)/2,(52-im.height*s)/2,im.width*s,im.height*s);
-    const p=g.getImageData(0,0,44,52).data;let o='';
-    for(let i=0;i<p.length;i+=4){
-      const lum=(.299*p[i]+.587*p[i+1]+.114*p[i+2])/255*(p[i+3]/255);
-      const boost=Math.min(1,Math.max(0,(lum-0.12)*1.28));
-      o+=Math.round(boost*9);
-    }
-    c.portrait=o;draw(false);toast('Photo applied (clear + morph)');
+function updatePortraitPreview(filename=''){
+  const preview=$('portraitPreview'),hasPhoto=String(c.portraitImg||'').startsWith('data:image/');
+  preview.hidden=!hasPhoto;
+  if(hasPhoto){
+    preview.src=c.portraitImg;
+    $('portraitStatus').textContent=filename?'Photo loaded: '+filename:'Saved photo loaded.';
+  }else{
+    preview.removeAttribute('src');
+    $('portraitStatus').textContent='Using built-in avatar.';
+  }
+}
+function preparePortrait(image){
+  const width=image.naturalWidth||image.width,height=image.naturalHeight||image.height;
+  if(!width||!height) throw new Error('Invalid image dimensions');
+  const canvas=(w,h)=>{
+    const el=document.createElement('canvas');el.width=w;el.height=h;
+    const ctx=el.getContext('2d');if(!ctx) throw new Error('Canvas unavailable');
+    const scale=Math.max(w/width,h/height);
+    ctx.fillStyle=(Pixel.THEMES[c.theme]||Pixel.THEMES.mono).card;
+    ctx.fillRect(0,0,w,h);
+    ctx.drawImage(image,(w-width*scale)/2,(h-height*scale)/2,width*scale,height*scale);
+    return {el,ctx};
   };
-  im.src=URL.createObjectURL(f);
+  const photo=canvas(330,384).el.toDataURL('image/jpeg',0.9);
+  if(!photo.startsWith('data:image/jpeg')) throw new Error('Could not encode photo');
+  const {ctx}=canvas(44,52),pixels=ctx.getImageData(0,0,44,52).data;
+  let matrix='';
+  for(let i=0;i<pixels.length;i+=4){
+    const lum=(.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2])/255;
+    matrix+=Math.round(Math.min(1,Math.max(0,(lum-0.12)*1.28))*9);
+  }
+  return {photo,matrix};
+}
+$('file').onchange=async e=>{
+  const file=e.target.files[0];if(!file) return;
+  const request=++portraitRequest;
+  portraitPending=true;
+  $('portraitStatus').textContent='Loading photo…';
+  let url='';
+  try{
+    url=URL.createObjectURL(file);
+    const image=await new Promise((resolve,reject)=>{
+      const img=new Image();
+      img.onload=()=>resolve(img);
+      img.onerror=()=>reject(new Error('Image could not be read'));
+      img.src=url;
+    });
+    if(request!==portraitRequest) return;
+    const {photo,matrix}=preparePortrait(image);
+    c.portraitImg=photo;c.portrait=matrix;
+    c.portraitStyle='photo_frame';$('portraitStyle').value=c.portraitStyle;
+    if(!c.widgets.some(n=>['hero','portrait','id_card'].includes(n))){
+      c.widgets.push('portrait');c.rowPlan=[...c.rowPlan,1];
+    }
+    updatePortraitPreview(file.name);
+    draw(false);toast('Photo applied to portrait widgets');
+  }catch{
+    if(request===portraitRequest) $('portraitStatus').textContent='Could not read this photo. Try a PNG, JPEG or WebP image.';
+  }finally{
+    if(url) URL.revokeObjectURL(url);
+    if(request===portraitRequest){portraitPending=false;e.target.value='';}
+  }
 };
-$('clear').onclick=()=>{c.portrait='';c.portraitImg='';$('file').value='';draw(false);toast('Avatar reset');};
+$('clear').onclick=()=>{
+  portraitRequest++;portraitPending=false;c.portrait='';c.portraitImg='';$('file').value='';
+  updatePortraitPreview();draw(false);toast('Avatar reset');
+};
 
 const openMd=()=>{
   if(!configReady){toast('Load a config first');return;}
+  if(portraitPending){toast('Wait for the photo to finish loading');return;}
+  flushPreview();
   updateMd();$('mdDialog').showModal();
 };
 $('openMd').onclick=openMd;$('topMd').onclick=openMd;
@@ -885,13 +1001,25 @@ $('resetCfg').onclick=()=>{
   try{localStorage.removeItem(draftKey);}catch{}
   useConfig(repoConfig,false);$('configStatus').textContent='Repository settings restored.';
 };
+$('restoreDraft').onclick=()=>{
+  if(!recoveredDraft||!confirm('Replace the current settings with the previous browser draft?')) return;
+  const value=recoveredDraft;recoveredDraft=null;
+  try{localStorage.removeItem(backupKey);}catch{}
+  $('restoreDraft').hidden=true;useConfig(value,true);
+};
 $('useDefaults').onclick=()=>{useConfig(initialConfig,true);};
 $('saveCfg').onclick=()=>{
+  if(portraitPending){toast('Wait for the photo to finish loading');return;}
+  flushPreview();
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)],{type:'application/json'}));
   a.download='config.json';a.click();toast('Downloaded config.json');
 };
-$('copyCfg').onclick=()=>copyText(JSON.stringify(c,null,2)).then(()=>toast('Copied config.json')).catch(()=>toast('Copy unavailable. Download config instead.'));
+$('copyCfg').onclick=()=>{
+  if(portraitPending){toast('Wait for the photo to finish loading');return;}
+  flushPreview();
+  return copyText(JSON.stringify(c,null,2)).then(()=>toast('Copied config.json')).catch(()=>toast('Copy unavailable. Download config instead.'));
+};
 
 initialize();
 </script>

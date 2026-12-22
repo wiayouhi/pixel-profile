@@ -405,7 +405,7 @@ function renderPortrait(p,t,ox,oy,W=28,H=32,S=7,mode='clear_morph',charSet='symb
 
   // Crisp photo / clear avatar layer (immediately recognizable!)
   const clearLayer=hasPhoto
-    ? `<image href="${photoData}" x="${fx}" y="${fy}" width="${fw}" height="${fh}" preserveAspectRatio="xMidYMid slice"${t.mono?' style="filter:grayscale(1) contrast(1.12) brightness(1.04)"':''}/>`
+    ? `<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="${e(photoData)}" x="${fx}" y="${fy}" width="${fw}" height="${fh}" preserveAspectRatio="xMidYMid slice"/>`
     : drawClearAvatar(fx,fy,fw,fh,t);
 
   // Build mosaic/glyph/halftone layers only when needed

@@ -120,7 +120,13 @@ test('editor defaults follow the profile and respect selected source settings', 
   assert.match(elements.mdOut.value, /https:\/\/example\.com\/images\/hero\.svg/);
 });
 
-test('editor restores a browser draft and exports the current changes', async () => {
+function revision(value){
+  const text=JSON.stringify(value);
+  let hash=2166136261;
+  for(let i=0;i<text.length;i++) hash=Math.imul(hash^text.charCodeAt(i),16777619);
+  return text.length+':'+(hash>>>0).toString(16);
+}
+async function createEditor(storage,repositoryConfig=config){
   const html=fs.readFileSync(require.resolve('../docs/index.html'),'utf8');
   const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
   class Element {
@@ -134,9 +140,32 @@ test('editor restores a browser draft and exports the current changes', async ()
     replaceChildren(...items){this.children=items;}
     querySelectorAll(){return [];}
     setAttribute(){}
+    removeAttribute(key){delete this[key];}
     addEventListener(){}
     showModal(){this.open=true;}
     close(){this.open=false;}
+  }
+  class PhotoImage extends Element{
+    constructor(){super();this.naturalWidth=400;this.naturalHeight=300;}
+    set src(value){
+      this._src=value;
+      if(value.startsWith('blob:slow')){pendingImages.set(value,this);return;}
+      if(value.startsWith('blob:')) Promise.resolve().then(()=>{
+        if(value.includes('broken')) this.onerror();else this.onload();
+      });
+    }
+    get src(){return this._src;}
+  }
+  const pendingImages=new Map();
+  class Canvas extends Element{
+    getContext(){
+      this.ctx={
+        fillRect(){},drawImage(image){this.image=image;},
+        getImageData(){return {data:Uint8ClampedArray.from({length:44*52*4},(_,i)=>i%4===3?255:180)};}
+      };
+      return this.ctx;
+    }
+    toDataURL(){return 'data:image/jpeg;base64,'+Buffer.from(this.ctx.image.src).toString('base64');}
   }
   const elements=new Map();
   const get=id=>{
@@ -144,28 +173,86 @@ test('editor restores a browser draft and exports the current changes', async ()
     return elements.get(id);
   };
   get('mdMode').value='rel';get('mdBranch').value='main';
-  const draft={...config,user:'alice',name:'Alice',widgets:['hero','contact_card'],rowPlan:[1,1]};
-  const storage=new Map([['profile-studio-v2-draft',JSON.stringify(draft)]]);
   const document={
     getElementById:get,querySelectorAll:()=>[],querySelector:()=>null,
-    createElement:()=>new Element(),createDocumentFragment:()=>new Element(),documentElement:new Element()
+    createElement:tag=>tag==='canvas'?new Canvas():new Element(),
+    createDocumentFragment:()=>new Element(),documentElement:new Element()
   };
   const fetch=async url=>({ok:true,json:async()=>{
-    if(url.startsWith('config.json')) return config;
+    if(url.startsWith('config.json')) return repositoryConfig;
     if(url.includes('/repos?')) return [];
     return {login:'alice',public_repos:0,followers:0};
   }});
   const context=vm.createContext({
-    document,Pixel,fetch,Image:Element,location:{hostname:'localhost',pathname:'/'},
+    document,Pixel,fetch,Image:PhotoImage,location:{hostname:'localhost',pathname:'/'},
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
-    setInterval(){},setTimeout(){},clearTimeout(){},TextEncoder,Blob,console
+    URL:{createObjectURL:file=>'blob:'+file.name,revokeObjectURL(){}},confirm:()=>true,
+    setInterval(){},setTimeout(){return 1;},clearTimeout(){},TextEncoder,Blob,console
   });
   await vm.runInContext(script,context);
+  return {context,get,pendingImages};
+}
+
+test('editor restores a browser draft and exports the current changes', async () => {
+  const draft={...config,user:'alice',name:'Alice',widgets:['hero','contact_card'],rowPlan:[1,1]};
+  const storage=new Map([['profile-studio-v2-draft',JSON.stringify({config:draft,base:revision(config)})]]);
+  const {context,get}=await createEditor(storage);
   assert.equal(vm.runInContext('c.name',context),'Alice');
-  vm.runInContext("c.name='Updated Alice';draw(false);openMd();",context);
-  assert.equal(JSON.parse(storage.get('profile-studio-v2-draft')).name,'Updated Alice');
+  const nameInput=get('fields').children[1].children[1];
+  nameInput.value='Updated Alice';
+  nameInput.oninput({target:{value:'Updated Alice'}});
+  get('accent').oninput({target:{value:'#ff00ff'}});
+  assert.equal(vm.runInContext('c.accent',context),'#ff00ff');
+  vm.runInContext('flushPreview();openMd();',context);
+  assert.equal(JSON.parse(storage.get('profile-studio-v2-draft')).config.name,'Updated Alice');
   assert.match(get('mdOut').value,/\.\/assets\/contact_card\.svg/);
   const files=readStoredZip(vm.runInContext('Pixel.generateProfileBundle(c,D)',context));
   assert.equal(JSON.parse(files['docs/config.json']).name,'Updated Alice');
   assert.match(files['assets/contact_card.svg'],/UPDATED ALICE/);
+});
+
+test('uploaded photos replace the avatar and are included in exported SVGs', async () => {
+  const storage=new Map(),{context,get}=await createEditor(storage);
+  vm.runInContext("c.widgets=['contact_card'];c.rowPlan=[1];c.portraitStyle='squares';",context);
+  const upload=name=>get('file').onchange({target:{files:[{name}],value:name}});
+  await upload('first.png');
+  const first=vm.runInContext('c.portraitImg',context);
+  assert.match(first,/^data:image\/jpeg;base64,/);
+  assert.equal(vm.runInContext('c.portraitStyle',context),'photo_frame');
+  assert.equal(vm.runInContext("c.widgets.includes('portrait')",context),true);
+  assert.equal(get('portraitPreview').src,first);
+  await upload('second.png');
+  const second=vm.runInContext('c.portraitImg',context);
+  assert.notEqual(first,second);
+  const files=readStoredZip(vm.runInContext('Pixel.generateProfileBundle(c,D)',context));
+  assert.ok(files['assets/portrait.svg'].includes('xlink:href="'+second+'"'));
+  assert.equal(JSON.parse(files['docs/config.json']).portraitImg,second);
+  const restored=await createEditor(storage);
+  assert.equal(restored.get('portraitPreview').src,second);
+  await upload('broken.png');
+  assert.equal(vm.runInContext('c.portraitImg',context),second);
+  get('clear').onclick();
+  assert.equal(vm.runInContext('c.portraitImg',context),'');
+  assert.equal(get('portraitPreview').hidden,true);
+});
+
+test('resetting an avatar cancels an older photo load', async () => {
+  const {context,get,pendingImages}=await createEditor(new Map());
+  const loading=get('file').onchange({target:{files:[{name:'slow.png'}],value:'slow.png'}});
+  get('clear').onclick();
+  pendingImages.get('blob:slow.png').onload();
+  await loading;
+  assert.equal(vm.runInContext('c.portraitImg',context),'');
+  assert.equal(vm.runInContext('portraitPending',context),false);
+});
+
+test('new repository settings take precedence over an older draft without losing it', async () => {
+  const old={...config,name:'Older draft'},updated={...config,name:'Updated repository'};
+  const storage=new Map([['profile-studio-v2-draft',JSON.stringify({config:old,base:revision(config)})]]);
+  const {context,get}=await createEditor(storage,updated);
+  assert.equal(vm.runInContext('c.name',context),'Updated repository');
+  assert.equal(get('restoreDraft').hidden,false);
+  assert.equal(JSON.parse(storage.get('profile-studio-v2-previous-draft')).name,'Older draft');
+  get('restoreDraft').onclick();
+  assert.equal(vm.runInContext('c.name',context),'Older draft');
 });

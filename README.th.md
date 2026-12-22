@@ -55,6 +55,10 @@ python3 -m http.server 8000
    - หากใช้ Raw GitHub ให้เลือกรีโพ Public และสาขาที่อัปโหลดรูปแล้ว ส่วน **Relative (./assets)** ใช้เมื่อ README อยู่ข้างโฟลเดอร์รูป
 7. กด **↓ config.json** เพื่อบันทึกไฟล์ไปแทนที่ `docs/config.json` ใน repo
 
+เมื่ออัปโหลดรูปใน **Portrait Studio** จะเห็นภาพตัวอย่างทันที และระบบจะเลือกโหมด **Clear Photo Only** ให้อัตโนมัติ เปลี่ยนเป็นโหมด Glyphs ได้ภายหลัง หากต้องการเผยแพร่รูปใหม่ ให้ดาวน์โหลด **configured profile (.zip)** จากหน้า Generate README แล้วนำ `assets/` และ `docs/config.json` ไปอัปโหลดในรีโพ
+
+หากค่าบนรีโพเปลี่ยน หน้าเว็บจะโหลดค่าล่าสุดและเก็บฉบับเดิมไว้ที่ **Restore previous browser draft**
+
 ---
 
 ## วิธีติดตั้งบน GitHub Profile (อัตโนมัติ)

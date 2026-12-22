@@ -11,6 +11,8 @@ In **Generate README .md**, use **Download configured profile (.zip)** to export
 
 The editor saves changes as a browser draft. Use **Load config** to open a saved config.json or **Restore repo config** to return to the repository settings. The profile workflow refreshes GitHub statistics and contribution cards from docs/config.json after upload.
 
+Uploading a portrait shows a thumbnail and selects Clear Photo Only so the new photo is visible immediately. To publish it, export the configured profile ZIP and upload its assets/ and docs/config.json to the repository. If the repository configuration changes, an older browser draft is kept under **Restore previous browser draft**.
+
 For a separate image repository, choose Raw GitHub URL and select the public repository and branch containing the uploaded SVGs. Raw URLs show the files already published there.
 
 ## Discord status
