@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="186" viewBox="0 0 900 186" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<defs>
+  <clipPath id="cp-streak"><rect x="1.0" y="1.0" width="898.0" height="184.0" fill="#000" rx="18"/></clipPath>
+  <linearGradient id="bg-streak" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#17171c"/>
+    <stop offset="100%" stop-color="#0f0f12"/>
+  </linearGradient>
+  <linearGradient id="ac-streak" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5"/>
+    <stop offset="100%" stop-color="#a1a1aa"/>
+  </linearGradient>
+  <linearGradient id="gl-streak" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
+    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="ed-streak" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="aw-streak" cx="85%" cy="15%" r="55%">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="aw2-streak" cx="15%" cy="90%" r="50%">
+    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<style>
+  .in,.f{transform-box:fill-box;transform-origin:center;animation:z 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes z{0%{opacity:0;transform:scale(.72) translateY(6px)}10%{opacity:1;transform:scale(1.03) translateY(0)}14%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.94)}}
+  .sh{transform-box:fill-box;transform-origin:center;animation:sh 2.60s ease-in-out infinite}
+  @keyframes sh{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+  .pulse-ring{transform-box:fill-box;transform-origin:center;animation:pr 2.80s ease-out infinite}
+  @keyframes pr{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+  .cur{animation:cur 1.00s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+  .fl{transform-box:fill-box;transform-origin:center;animation:fl 8.00s ease-in-out infinite both}
+  @keyframes fl{0%{transform:scaleY(0)}7%{transform:scaleY(1.12)}11%,90%{transform:none}96%,100%{transform:scaleY(0)}}
+  .gr{transform-box:fill-box;transform-origin:left;animation:gr 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes gr{0%{transform:scaleX(0)}18%,88%{transform:none}98%,100%{transform:scaleX(0)}}
+  .roll{animation:roll 4.40s cubic-bezier(.45,0,.2,1) infinite alternate}@keyframes roll{0%{transform:translateY(0)}}
+  .sc{animation:sc 12.00s cubic-bezier(.4,0,.2,1) infinite both}
+  @keyframes sc{0%{opacity:0;transform:translateY(8px)}4%,29%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}
+  .it{transform-box:fill-box;transform-origin:center;animation:it 12.00s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes it{0%{opacity:0;transform:scale(.75)}5%{opacity:1;transform:scale(1.04)}8%,100%{opacity:1;transform:none}}
+  .gloss-beam{animation:gloss 6.80s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes gloss{0%{transform:translateX(-120px) skewX(-22deg)}45%,100%{transform:translateX(1320px) skewX(-22deg)}}
+  .edge-beam{animation:edge 5.20s ease-in-out infinite}
+  @keyframes edge{0%{transform:translateX(-240px);opacity:0}18%,72%{opacity:.95}100%{transform:translateX(960px);opacity:0}}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 10.00s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .float{animation:flt 4.20s ease-in-out infinite}
+  @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .wave{animation:wv 6.00s ease-in-out infinite alternate}
+  @keyframes wv{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+  .eq{transform-box:fill-box;transform-origin:bottom;animation:eq 1.10s ease-in-out infinite alternate}
+  @keyframes eq{0%{transform:scaleY(.22)}100%{transform:scaleY(1)}}
+  .m-sq{transform-box:fill-box;transform-origin:center;animation:msq 6.40s ease-in-out infinite}
+  @keyframes msq{0%,34%{opacity:1;transform:scale(1) rotate(0deg)}46%,84%{opacity:0;transform:scale(.25) rotate(24deg)}96%,100%{opacity:1;transform:scale(1) rotate(0deg)}}
+  .m-ch{transform-box:fill-box;transform-origin:center;animation:mch 6.40s ease-in-out infinite}
+  @keyframes mch{0%,34%{opacity:0;transform:scale(.35) rotate(-18deg)}46%,84%{opacity:1;transform:scale(1) rotate(0deg)}96%,100%{opacity:0;transform:scale(.35) rotate(-18deg)}}
+  .draw{animation:draw 6.50s ease-in-out infinite both}
+  @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
+  .scan{animation:scan 4.80s linear infinite}
+  @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
+  
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch{opacity:0!important}}
+</style>
+<rect x="1.0" y="1.0" width="898.0" height="184.0" fill="url(#bg-streak)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<g clip-path="url(#cp-streak)">
+  <rect x="0.0" y="0.0" width="900.0" height="186.0" fill="url(#aw-streak)" />
+  <rect x="0.0" y="0.0" width="900.0" height="186.0" fill="url(#aw2-streak)" />
+  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">contribution streak</text>
+  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">FIRE</text>
+  <circle cx="106" cy="110" r="48" fill="none" stroke="#27272e" stroke-width="10"/><circle cx="106" cy="110" r="48" fill="none" stroke="url(#ac-streak)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="241.3" transform="rotate(-90 106 110)" class="draw"/><text x="106.0" y="112.0" fill="#f4f4f5" font-size="32" text-anchor="middle" font-weight="900">6</text><text x="106.0" y="132.0" fill="#f4f4f5" font-size="11" text-anchor="middle" font-weight="700" letter-spacing="1">DAYS</text><text x="206.0" y="94.0" fill="#8a8a95" font-size="12" font-weight="700" letter-spacing="0.8">CURRENT STREAK</text><text x="206.0" y="130.0" fill="#f4f4f5" font-size="26" font-weight="800">6 days</text><text x="431.0" y="94.0" fill="#8a8a95" font-size="12" font-weight="700" letter-spacing="0.8">LONGEST STREAK</text><text x="431.0" y="130.0" fill="#f4f4f5" font-size="26" font-weight="800">6 days</text><text x="656.0" y="94.0" fill="#8a8a95" font-size="12" font-weight="700" letter-spacing="0.8">TOTAL YEAR</text><text x="656.0" y="130.0" fill="#f4f4f5" font-size="26" font-weight="800">795 commits</text>
+</g>
+
+    <g clip-path="url(#cp-streak)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="266" fill="url(#gl-streak)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-streak)" opacity="0.9"/>
+    </g>
+</svg>
