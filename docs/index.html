@@ -342,7 +342,7 @@
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js"></script>
+<script src="render.js?v=2.1.0"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -412,10 +412,43 @@ function applyThemeVars(ev){
 
 const svgSrc=n=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Pixel.widgets[n](c,D));
 
+// Safe fallbacks in case a browser/CDN briefly serves a cached older render.js
+function genRowPlan(count,mode='mixed',seed){
+  if(typeof Pixel.generateRowPlan==='function') return Pixel.generateRowPlan(count,mode,seed);
+  const plan=[]; if(count<=0) return plan;
+  if(mode==='1col'){for(let i=0;i<count;i++)plan.push(1);return plan;}
+  if(mode==='2col'){let r=count;while(r>0){plan.push(r===1?1:2);r-=r===1?1:2;}return plan;}
+  if(mode==='mixed'){let r=count,t=true;while(r>0){if(t||r===1){plan.push(1);r-=1;}else{plan.push(2);r-=2;}t=!t;}return plan;}
+  let s=seed!=null?seed:Date.now(), rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+  let r=count; while(r>0){if(r===1){plan.push(1);r-=1;}else{const p=rnd()<0.52?2:1;plan.push(p);r-=p;}}
+  return plan;
+}
+function grpRows(list,plan){
+  if(typeof Pixel.groupRows==='function') return Pixel.groupRows(list,plan);
+  const rows=[]; let i=0,p=0;
+  while(i<list.length){const sz=(plan&&plan[p])?plan[p]:1,take=Math.min(sz,list.length-i);rows.push(list.slice(i,i+take));i+=take;p++;}
+  return rows;
+}
+function genMarkdown(cfg,opts={}){
+  if(typeof Pixel.generateMarkdown==='function') return Pixel.generateMarkdown(cfg,opts);
+  const base=(opts.baseUrl!=null?opts.baseUrl:'./assets').replace(/\/+$/,'');
+  const active=(cfg.widgets||[]).filter(n=>!!Pixel.widgets[n]);
+  const plan=Array.isArray(cfg.rowPlan)&&cfg.rowPlan.length?cfg.rowPlan:genRowPlan(active.length,cfg.layout||'mixed');
+  const rows=grpRows(active,plan);
+  const lines=['<div align="center">',''];
+  rows.forEach(row=>{
+    if(row.length===1) lines.push(`<img src="${base}/${row[0]}.svg" width="100%" alt="${row[0]}" />`);
+    else{lines.push('<table width="100%" cellspacing="0" cellpadding="4"><tr>');row.forEach(n=>lines.push(`  <td width="50%" align="center" valign="middle"><img src="${base}/${n}.svg" width="100%" alt="${n}" /></td>`));lines.push('</tr></table>');}
+    lines.push('');
+  });
+  if(cfg.counter) lines.push(`<img src="${cfg.counter}" alt="visitors" />`,'');
+  lines.push('</div>'); return lines.join('\n');
+}
+
 function ensurePlan(){
   const need=c.widgets.length;
   const sum=(c.rowPlan||[]).reduce((a,b)=>a+b,0);
-  if(!Array.isArray(c.rowPlan)||sum!==need) c.rowPlan=Pixel.generateRowPlan(need,c.layout||'mixed');
+  if(!Array.isArray(c.rowPlan)||sum!==need) c.rowPlan=genRowPlan(need,c.layout||'mixed');
 }
 
 function draw(useFlip=true){
@@ -424,7 +457,7 @@ function draw(useFlip=true){
   const first=new Map();
   if(useFlip) view.querySelectorAll('.slot[data-w]').forEach(el=>first.set(el.dataset.w,el.getBoundingClientRect()));
 
-  const rows=Pixel.groupRows(c.widgets,c.rowPlan);
+  const rows=grpRows(c.widgets,c.rowPlan);
   const frag=document.createDocumentFragment();
   rows.forEach((row,ri)=>{
     const g=document.createElement('div');
@@ -434,7 +467,7 @@ function draw(useFlip=true){
       slot.className='slot';slot.dataset.w=n;
       const img=new Image();img.src=svgSrc(n);img.alt=n;
       const tag=document.createElement('div');
-      tag.className='slot-tag';tag.textContent=(Pixel.meta[n]?.label||n)+` • row ${ri+1}`;
+      tag.className='slot-tag';tag.textContent=(Pixel.meta?.[n]?.label||n)+` • row ${ri+1}`;
       slot.append(img,tag);g.append(slot);
     });
     frag.append(g);
@@ -493,13 +526,13 @@ function renderList(){
   const ordered=[...c.widgets,...ALL.filter(n=>!c.widgets.includes(n))];
   const q=searchQ.trim().toLowerCase();
   const filtered=ordered.filter(n=>{
-    const m=Pixel.meta[n]||{};
+    const m=Pixel.meta?.[n]||{};
     if(activeCat!=='all'&&m.cat!==activeCat) return false;
     if(q&&!n.includes(q)&&!(m.label||'').toLowerCase().includes(q)&&!(m.desc||'').toLowerCase().includes(q)) return false;
     return true;
   });
   $('list').replaceChildren(...filtered.map(n=>{
-    const m=Pixel.meta[n]||{label:n,desc:''};
+    const m=Pixel.meta?.[n]||{label:n,desc:''};
     const idx=c.widgets.indexOf(n);
     const r=document.createElement('div');
     r.className='wrow'+(idx<0?' off':'');
@@ -507,7 +540,7 @@ function renderList(){
     const [box,,up,down]=r.children;
     box.onchange=()=>{
       if(idx<0) c.widgets.push(n); else c.widgets.splice(idx,1);
-      c.rowPlan=Pixel.generateRowPlan(c.widgets.length,c.layout);
+      c.rowPlan=genRowPlan(c.widgets.length,c.layout);
       draw(true);
     };
     const move=d=>{const j=idx+d;if(idx<0||j<0||j>=c.widgets.length) return;[c.widgets[idx],c.widgets[j]]=[c.widgets[j],n];draw(true);};
@@ -523,7 +556,7 @@ function updateMd(){
   let base='./assets';
   if(mode==='raw') base=`https://raw.githubusercontent.com/${encodeURIComponent(c.user)}/${encodeURIComponent(repo)}/main/assets`;
   if(mode==='custom') base=$('mdCustom').value.trim()||'./assets';
-  $('mdOut').value=Pixel.generateMarkdown(c,{baseUrl:base});
+  $('mdOut').value=genMarkdown(c,{baseUrl:base});
 }
 
 async function presence(){
@@ -569,7 +602,7 @@ function bindFields(){
 
 function shuffleRows(){
   c.layout='random';$('layout').value='random';
-  c.rowPlan=Pixel.generateRowPlan(c.widgets.length,'random',Date.now()&0xfffffff);
+  c.rowPlan=genRowPlan(c.widgets.length,'random',Date.now()&0xfffffff);
   draw(true);
   toast('Rows: '+c.rowPlan.join(' • '));
 }
@@ -595,7 +628,7 @@ $('anim').onchange=e=>{c.anim=e.target.checked;draw(false);};
 $('gloss').onchange=e=>{c.gloss=e.target.checked;draw(false);};
 $('portraitStyle').onchange=e=>{c.portraitStyle=e.target.value;draw(true);};
 $('charSet').onchange=e=>{c.charSet=e.target.value;draw(false);};
-$('layout').onchange=e=>{c.layout=e.target.value;c.rowPlan=Pixel.generateRowPlan(c.widgets.length,c.layout);draw(true);};
+$('layout').onchange=e=>{c.layout=e.target.value;c.rowPlan=genRowPlan(c.widgets.length,c.layout);draw(true);};
 $('search').oninput=e=>{searchQ=e.target.value;renderList();};
 $('shuffleRows').onclick=shuffleRows;
 $('topShuffle').onclick=shuffleRows;
@@ -610,7 +643,7 @@ $('surprise').onclick=ev=>{
   c.portraitStyle=ps[Math.floor(Math.random()*ps.length)];
   c.charSet=cs[Math.floor(Math.random()*cs.length)];
   c.layout='random';
-  c.rowPlan=Pixel.generateRowPlan(c.widgets.length,'random',Date.now());
+  c.rowPlan=genRowPlan(c.widgets.length,'random',Date.now());
   $('accent').value=Pixel.THEMES[t].ac;
   $('portraitStyle').value=c.portraitStyle;
   $('charSet').value=c.charSet;
@@ -622,7 +655,7 @@ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=ev=>{
   const p=PRESETS[b.dataset.preset];if(!p) return;
   c.theme=p.theme;c.accent='';c.portraitStyle=p.portraitStyle;c.charSet=p.charSet;
   c.layout=p.layout;c.widgets=[...p.widgets];
-  c.rowPlan=Pixel.generateRowPlan(c.widgets.length,c.layout);
+  c.rowPlan=genRowPlan(c.widgets.length,c.layout);
   $('accent').value=Pixel.THEMES[c.theme].ac;
   $('portraitStyle').value=c.portraitStyle;
   $('charSet').value=c.charSet;
@@ -662,7 +695,7 @@ $('saveCfg').onclick=()=>{
 };
 $('copyCfg').onclick=()=>navigator.clipboard.writeText(JSON.stringify(c,null,2)).then(()=>toast('Copied config.json'));
 
-fetch('config.json').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(start);
+fetch('config.json?v=2.1.0').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(start);
 </script>
 </body>
 </html>
