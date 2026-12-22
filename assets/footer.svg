@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<defs>
+  <clipPath id="cp-footer"><rect x="1.0" y="1.0" width="898.0" height="148.0" fill="#000" rx="18"/></clipPath>
+  <linearGradient id="bg-footer" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#17171c"/>
+    <stop offset="100%" stop-color="#0f0f12"/>
+  </linearGradient>
+  <linearGradient id="ac-footer" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5"/>
+    <stop offset="100%" stop-color="#a1a1aa"/>
+  </linearGradient>
+  <linearGradient id="gl-footer" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
+    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="ed-footer" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="aw-footer" cx="85%" cy="15%" r="55%">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="aw2-footer" cx="15%" cy="90%" r="50%">
+    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<style>
+  .in,.f{transform-box:fill-box;transform-origin:center;animation:z 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes z{0%{opacity:0;transform:scale(.72) translateY(6px)}10%{opacity:1;transform:scale(1.03) translateY(0)}14%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.94)}}
+  .sh{transform-box:fill-box;transform-origin:center;animation:sh 2.60s ease-in-out infinite}
+  @keyframes sh{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+  .pulse-ring{transform-box:fill-box;transform-origin:center;animation:pr 2.80s ease-out infinite}
+  @keyframes pr{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+  .cur{animation:cur 1.00s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+  .fl{transform-box:fill-box;transform-origin:center;animation:fl 8.00s ease-in-out infinite both}
+  @keyframes fl{0%{transform:scaleY(0)}7%{transform:scaleY(1.12)}11%,90%{transform:none}96%,100%{transform:scaleY(0)}}
+  .gr{transform-box:fill-box;transform-origin:left;animation:gr 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes gr{0%{transform:scaleX(0)}18%,88%{transform:none}98%,100%{transform:scaleX(0)}}
+  .roll{animation:roll 4.40s cubic-bezier(.45,0,.2,1) infinite alternate}@keyframes roll{0%{transform:translateY(0)}}
+  .sc{animation:sc 12.00s cubic-bezier(.4,0,.2,1) infinite both}
+  @keyframes sc{0%{opacity:0;transform:translateY(8px)}4%,29%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}
+  .it{transform-box:fill-box;transform-origin:center;animation:it 12.00s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes it{0%{opacity:0;transform:scale(.75)}5%{opacity:1;transform:scale(1.04)}8%,100%{opacity:1;transform:none}}
+  .gloss-beam{animation:gloss 6.80s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes gloss{0%{transform:translateX(-120px) skewX(-22deg)}45%,100%{transform:translateX(1320px) skewX(-22deg)}}
+  .edge-beam{animation:edge 5.20s ease-in-out infinite}
+  @keyframes edge{0%{transform:translateX(-240px);opacity:0}18%,72%{opacity:.95}100%{transform:translateX(960px);opacity:0}}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 10.00s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .float{animation:flt 4.20s ease-in-out infinite}
+  @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .wave{animation:wv 6.00s ease-in-out infinite alternate}
+  @keyframes wv{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+  .eq{transform-box:fill-box;transform-origin:bottom;animation:eq 1.10s ease-in-out infinite alternate}
+  @keyframes eq{0%{transform:scaleY(.22)}100%{transform:scaleY(1)}}
+  .m-sq{transform-box:fill-box;transform-origin:center;animation:msq 6.40s ease-in-out infinite}
+  @keyframes msq{0%,34%{opacity:1;transform:scale(1) rotate(0deg)}46%,84%{opacity:0;transform:scale(.25) rotate(24deg)}96%,100%{opacity:1;transform:scale(1) rotate(0deg)}}
+  .m-ch{transform-box:fill-box;transform-origin:center;animation:mch 6.40s ease-in-out infinite}
+  @keyframes mch{0%,34%{opacity:0;transform:scale(.35) rotate(-18deg)}46%,84%{opacity:1;transform:scale(1) rotate(0deg)}96%,100%{opacity:0;transform:scale(.35) rotate(-18deg)}}
+  .draw{animation:draw 6.50s ease-in-out infinite both}
+  @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
+  .scan{animation:scan 4.80s linear infinite}
+  @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
+  
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch{opacity:0!important}}
+</style>
+<rect x="1.0" y="1.0" width="898.0" height="148.0" fill="url(#bg-footer)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<g clip-path="url(#cp-footer)">
+  <rect x="0.0" y="0.0" width="900.0" height="150.0" fill="url(#aw-footer)" />
+  <rect x="0.0" y="0.0" width="900.0" height="150.0" fill="url(#aw2-footer)" />
+  
+  
+  <path d="M0 78 Q150 28 300 78 T600 78 T900 78 L900 150 L0 150 Z" fill="#f4f4f5" opacity="0.22" class="wave"/><path d="M0 96 Q150 56 300 96 T600 96 T900 96 L900 150 L0 150 Z" fill="#a1a1aa" opacity="0.18" class="wave"/><text x="450.0" y="118.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="700" letter-spacing="0.8">Made with Profile Studio • @wiayouhi</text><circle cx="140" cy="44" r="3" fill="#f4f4f5" class="float"/><circle cx="760" cy="38" r="2.5" fill="#a1a1aa" class="sh"/>
+</g>
+
+    <g clip-path="url(#cp-footer)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="230" fill="url(#gl-footer)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-footer)" opacity="0.9"/>
+    </g>
+</svg>
