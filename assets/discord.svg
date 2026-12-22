@@ -1,12 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170">
-<style>.in{animation:in .9s cubic-bezier(.2,.8,.2,1) 0s both}@keyframes in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
-.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
-.blink{opacity:0;animation:bl 4s steps(1) infinite}@keyframes bl{94%{opacity:1}98%{opacity:0}}
-.pop{animation:pop .5s ease-out backwards}@keyframes pop{from{opacity:0;transform:translateX(-14px)}}
-.grow{transform-box:fill-box;transform-origin:left;animation:gr 1.2s ease-out backwards}@keyframes gr{from{transform:scaleX(0)}}
-.shine{animation:sh 5s ease-in-out infinite}@keyframes sh{from{transform:translateX(-300px)}60%,to{transform:translateX(1200px)}}
-.say{animation:say 9s infinite both}@keyframes say{0%{opacity:0;transform:translateY(10px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-10px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.shine{display:none}}</style>
-<defs><linearGradient id="lg"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="card"><rect width="900" height="170" rx="18"/></clipPath></defs>
-<g class="in" clip-path="url(#card)"><rect x="2" y="2" width="896" height="166" rx="16" fill="#17153b" stroke="#ff6fb5" stroke-opacity=".45" stroke-width="3"/><text x="450" y="92" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="20">Discord: add your user ID and join discord.gg/lanyard</text><rect class="shine" width="220" height="170" fill="url(#lg)" transform="translate(-300 0)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<style>.in,.f{transform-box:fill-box;transform-origin:center;animation:z 8s ease-out infinite both}@keyframes z{0%{opacity:0;transform:scale(.6)}8%{opacity:1;transform:scale(1.06)}11%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:scale(.9)}}
+.sh{transform-box:fill-box;transform-origin:center;animation:sh 2.4s ease-in-out infinite}@keyframes sh{50%{opacity:.35;transform:scale(.7)}}.cur{animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.fl{transform-box:fill-box;transform-origin:center;animation:fl 8s infinite both}@keyframes fl{0%{transform:scaleY(0)}6%{transform:scaleY(1.15)}9%,92%{transform:none}97%,100%{transform:scaleY(0)}}
+.gr{transform-box:fill-box;transform-origin:left;animation:gr 8s ease-out infinite both}@keyframes gr{0%{transform:scaleX(0)}18%,90%{transform:none}100%{transform:scaleX(0)}}
+.roll{animation:roll 4s ease-in-out infinite alternate}@keyframes roll{0%{transform:translateY(0)}}
+.sc{animation:sc 12s infinite both}@keyframes sc{0%{opacity:0}3%,30%{opacity:1}33%,100%{opacity:0}}
+.it{transform-box:fill-box;transform-origin:center;animation:it 12s ease-out infinite both}@keyframes it{0%{opacity:0;transform:scale(0)}4%{opacity:1;transform:scale(1.1)}6%,100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="898" height="98" fill="#171110" rx="16" stroke="#2e201c"/><g><text x="28" y="36" fill="#8d7770" font-size="15" >discord</text><text x="28" y="72" fill="#f6ece8" font-size="14" >Add your Discord ID and join discord.gg/lanyard</text></g></svg>
