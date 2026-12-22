@@ -50,7 +50,9 @@ python3 -m http.server 8000
 3. ปรับ **Portrait Studio** เลือกรูปแบบ `Squares ⇄ Glyphs` และชุดอักษรพิเศษ หรืออัปโหลดรูปตัวเอง
 4. เลือกเลย์เอาต์แถว (`Mixed`, `Random Balanced`, `Strict 2 Columns`, `Single Column`) และกด **🔀 Shuffle Rows**
 5. ค้นหา/กรองหมวด และเลือกเปิด-ปิด หรือสลับลำดับวิดเจ็ตทั้ง **28 แบบ**
-6. กด **📄 Generate .md** เพื่อ **Copy Markdown** หรือดาวน์โหลด `README.md` ไปวางใช้ได้เลย
+6. กด **📄 Generate README .md** เลือกเจ้าของรีโพ ชื่อรีโพ และสาขาที่เก็บ SVG แล้วคัดลอกหรือดาวน์โหลด `README.md` หากเก็บภาพไว้ในรีโพเดียวกัน เลือก **Relative (./assets)**
+   - กด **Download SVG assets (.zip)** แตกไฟล์แล้วนำโฟลเดอร์ `assets/` ไปใส่ในรีโพที่เลือก หากใช้ Relative ให้วางไว้ข้าง `README.md`
+   - ลิงก์ Raw GitHub ต้องใช้รีโพแบบ Public
 7. กด **↓ config.json** เพื่อบันทึกไฟล์ไปแทนที่ `docs/config.json` ใน repo
 
 ---

@@ -165,13 +165,14 @@
   /* Modal */
   dialog{
     width:min(740px,94vw);border:1px solid var(--line);border-radius:16px;
-    background:var(--panel);color:var(--fg);padding:0;overflow:hidden;
+    background:var(--panel);color:var(--fg);padding:0;overflow:auto;max-height:90vh;
     box-shadow:0 28px 80px rgba(0,0,0,.68);
   }
   dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
   .mhead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
   .mhead h3{margin:0;font-size:14.5px;font-weight:700}
   .mbody{padding:16px 18px;display:grid;gap:12px}
+  .md-hint{margin:0;color:var(--dim);font-size:12px;line-height:1.5}
   textarea.code{min-height:280px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;white-space:pre}
 
   .toast{
@@ -332,30 +333,40 @@
     <div class="grid2">
       <label>Image Base URL
         <select id="mdMode">
+          <option value="raw" selected>Raw GitHub URL</option>
           <option value="rel">Relative (./assets)</option>
-          <option value="raw">Raw GitHub URL</option>
           <option value="custom">Custom URL</option>
         </select>
       </label>
-      <label>Repository Name
-        <input id="mdRepo" placeholder="pixel-profile">
+      <label id="mdBranchWrap">Branch
+        <input id="mdBranch" value="main" placeholder="main">
+      </label>
+    </div>
+    <div class="grid2" id="mdRawWrap">
+      <label>Repository owner
+        <input id="mdOwner" placeholder="GitHub username">
+      </label>
+      <label>Repository with SVGs
+        <input id="mdRepo" placeholder="Repository name">
       </label>
     </div>
     <label id="mdCustomWrap" style="display:none">Custom Assets URL
       <input id="mdCustom" placeholder="https://your-site.com/assets">
     </label>
+    <p class="md-hint" id="mdHint"></p>
     <textarea class="code" id="mdOut" readonly></textarea>
     <div class="grid2">
       <button class="primary" id="copyMd">Copy Markdown</button>
       <button id="dlMd">Download README.md</button>
     </div>
+    <button id="dlAssets">Download SVG assets (.zip)</button>
   </div>
 </dialog>
 
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.2.0"></script>
+<script src="render.js?v=2.2.2"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -570,14 +581,43 @@ function renderList(){
   }));
 }
 
+let mdOwnerEdited=false,mdRepoEdited=false;
+function hostedRepo(owner){
+  const host=location.hostname.toLowerCase();
+  if(!owner||host!==owner.toLowerCase()+'.github.io') return '';
+  const first=location.pathname.split('/').filter(Boolean)[0];
+  if(!first||first==='index.html') return host;
+  try{return decodeURIComponent(first);}catch{return '';}
+}
+function syncMdDefaults(){
+  const user=(c.user||'').trim();
+  if(!mdOwnerEdited) $('mdOwner').value=user;
+  const owner=$('mdOwner').value.trim()||user;
+  if(!mdRepoEdited) $('mdRepo').value=hostedRepo(owner)||owner;
+}
+
 function updateMd(){
+  syncMdDefaults();
   const mode=$('mdMode').value;
+  $('mdRawWrap').style.display=mode==='raw'?'grid':'none';
+  $('mdBranchWrap').style.display=mode==='raw'?'grid':'none';
   $('mdCustomWrap').style.display=mode==='custom'?'grid':'none';
-  const repo=$('mdRepo').value.trim()||'pixel-profile';
-  let base='./assets';
-  if(mode==='raw') base=`https://raw.githubusercontent.com/${encodeURIComponent(c.user)}/${encodeURIComponent(repo)}/main/assets`;
-  if(mode==='custom') base=$('mdCustom').value.trim()||'./assets';
-  $('mdOut').value=genMarkdown(c,{baseUrl:base});
+  const owner=$('mdOwner').value.trim()||(c.user||'').trim();
+  const repo=$('mdRepo').value.trim()||owner;
+  let base='./assets',ready=true;
+  if(mode==='raw'){
+    ready=!!(owner&&repo);
+    if(ready) base=Pixel.githubAssetsUrl(owner,repo,$('mdBranch').value);
+    $('mdHint').textContent='Use the public repository and branch containing the generated assets folder. Download the SVG ZIP and add its assets folder there, or run the profile workflow.';
+  }else if(mode==='custom'){
+    base=$('mdCustom').value.trim();
+    ready=!!base;
+    $('mdHint').textContent='Enter the URL of the folder that contains the SVG files.';
+  }else{
+    $('mdHint').textContent='Place the downloaded assets folder beside README.md in the same repository.';
+  }
+  $('mdOut').value=ready?genMarkdown(c,{baseUrl:base}):'';
+  $('copyMd').disabled=$('dlMd').disabled=!ready;
 }
 
 async function presence(){
@@ -640,7 +680,7 @@ function start(){
   $('portraitStyle').value=c.portraitStyle||'clear_morph';
   $('charSet').value=c.charSet||'symbols';
   $('layout').value=c.layout||'mixed';
-  $('mdRepo').value='pixel-profile';
+  syncMdDefaults();
   applyThemeVars();draw(false);loadGitHub().then(presence);setInterval(presence,15000);
 }
 
@@ -717,12 +757,22 @@ $('clear').onclick=()=>{c.portrait='';c.portraitImg='';$('file').value='';draw(f
 const openMd=()=>{updateMd();$('mdDialog').showModal();};
 $('openMd').onclick=openMd;$('topMd').onclick=openMd;
 $('closeMd').onclick=()=>$('mdDialog').close();
-['mdMode','mdRepo','mdCustom'].forEach(id=>$(id).addEventListener('input',updateMd));
+['mdMode','mdBranch','mdCustom'].forEach(id=>$(id).addEventListener('input',updateMd));
+$('mdOwner').addEventListener('input',()=>{mdOwnerEdited=true;updateMd();});
+$('mdRepo').addEventListener('input',()=>{mdRepoEdited=true;updateMd();});
 $('copyMd').onclick=()=>navigator.clipboard.writeText($('mdOut').value).then(()=>toast('Copied .md'));
 $('dlMd').onclick=()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([$('mdOut').value],{type:'text/markdown'}));
   a.download='README.md';a.click();toast('Downloaded README.md');
+};
+$('dlAssets').onclick=()=>{
+  ensurePlan();
+  const zip=Pixel.createAssetsZip(Pixel.generateAssets(c,D));
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([zip],{type:'application/zip'}));
+  a.href=url;a.download='profile-assets.zip';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('Downloaded SVG assets');
 };
 $('saveCfg').onclick=()=>{
   const a=document.createElement('a');
@@ -731,7 +781,7 @@ $('saveCfg').onclick=()=>{
 };
 $('copyCfg').onclick=()=>navigator.clipboard.writeText(JSON.stringify(c,null,2)).then(()=>toast('Copied config.json'));
 
-fetch('config.json?v=2.2.0').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(start);
+fetch('config.json?v=2.2.1').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(start);
 </script>
 </body>
 </html>

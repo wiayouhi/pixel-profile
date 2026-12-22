@@ -1307,6 +1307,61 @@ function groupRows(list,plan){
   return rows;
 }
 
+function githubAssetsUrl(owner,repo,branch='main'){
+  const path=s=>String(s).trim().split('/').map(encodeURIComponent).join('/');
+  return `https://raw.githubusercontent.com/${encodeURIComponent(owner.trim())}/${encodeURIComponent(repo.trim())}/${path(branch.trim()||'main')}/assets`;
+}
+
+// Render the same files and row heights used by the build workflow.
+function generateAssets(c,D){
+  const active=(c.widgets||[]).filter(n=>!!wrapped[n]);
+  const plan=Array.isArray(c.rowPlan)&&c.rowPlan.length
+    ? c.rowPlan : generateRowPlan(active.length,c.layout||(c.columns===2?'2col':'1col'));
+  const t=THEMES[c.theme]||THEMES.mono;
+  const height=s=>{const m=s.match(/viewBox="0 0 900 (\d+(?:\.\d+)?)"/);return m?parseFloat(m[1]):220;};
+  return groupRows(active,plan).flatMap(row=>{
+    const files=row.map(name=>({name,svg:wrapped[name](c,D)}));
+    const target=row.length===2?Math.max(...files.map(f=>height(f.svg))):0;
+    return files.map(({name,svg})=>({name,svg:target?matchSvgHeight(svg,target,t):svg}));
+  });
+}
+
+// Store SVG files in a ZIP archive without requiring an external library.
+function createAssetsZip(files){
+  const encoder=new TextEncoder(), chunks=[], directory=[];
+  let offset=0, directorySize=0;
+  const crc32=bytes=>{
+    let crc=0xffffffff;
+    for(const byte of bytes){
+      crc^=byte;
+      for(let i=0;i<8;i++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+    return (crc^0xffffffff)>>>0;
+  };
+  for(const {name,svg} of files){
+    const filename=encoder.encode(`assets/${name}.svg`), data=encoder.encode(svg);
+    const crc=crc32(data), local=new Uint8Array(30+filename.length), l=new DataView(local.buffer);
+    l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);
+    l.setUint16(12,0x0021,true);l.setUint32(14,crc,true);
+    l.setUint32(18,data.length,true);l.setUint32(22,data.length,true);l.setUint16(26,filename.length,true);
+    local.set(filename,30);
+    const central=new Uint8Array(46+filename.length), v=new DataView(central.buffer);
+    v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);
+    v.setUint16(8,0x0800,true);v.setUint16(14,0x0021,true);v.setUint32(16,crc,true);
+    v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,filename.length,true);
+    v.setUint32(42,offset,true);central.set(filename,46);
+    chunks.push(local,data);directory.push(central);
+    offset+=local.length+data.length;directorySize+=central.length;
+  }
+  const end=new Uint8Array(22), e=new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+  e.setUint32(12,directorySize,true);e.setUint32(16,offset,true);
+  const zip=new Uint8Array(offset+directorySize+end.length);
+  let pos=0;
+  for(const chunk of [...chunks,...directory,end]){zip.set(chunk,pos);pos+=chunk.length;}
+  return zip;
+}
+
 // Generate clean, copy-paste-ready GitHub README Markdown matching the exact balanced row layout
 function generateMarkdown(c,opts={}){
   const base=(opts.baseUrl!=null?opts.baseUrl:'./assets').replace(/\/+$/,'');
@@ -1374,6 +1429,6 @@ for(const n in widgets){
   };
 }
 
-root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight};
+root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,generateAssets,createAssetsZip};
 if(typeof module!=='undefined') module.exports=root.Pixel;
 })(typeof window!=='undefined'?window:globalThis);

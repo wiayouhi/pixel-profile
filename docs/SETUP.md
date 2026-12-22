@@ -5,6 +5,12 @@
 4. Actions → **Update profile** → Run workflow. Output goes to `README.md` in a profile repo, otherwise `PROFILE.md`.
 5. Editor: Settings → Pages → Deploy from a branch → `main` / `docs`.
 
+## Exporting a README from the editor
+
+In **Generate README .md**, choose the repository owner, repository and branch that contain the SVG files. Raw GitHub URLs require a public repository. If README.md and the SVGs are in the same repository, choose **Relative (./assets)**.
+
+Use **Download SVG assets (.zip)** to get the files for the current layout. Extract the ZIP and place its `assets/` folder beside README.md, or in the repository and branch selected for raw URLs. The profile workflow can also generate the SVGs from `docs/config.json`.
+
 ## Discord status
 1. Join [discord.gg/lanyard](https://discord.gg/lanyard) and stay in the server.
 2. Discord → Settings → Advanced → Developer Mode, then right-click yourself → Copy User ID.
