@@ -1,12 +1,16 @@
 # Customize
-Use the editor, download `config.json`, and replace `docs/config.json`.
+Use the editor, click **Download config.json** and replace `docs/config.json`.
 
 | Key | Meaning |
 |---|---|
-| `user` | GitHub username |
-| `bg`, `accent`, `panel`, `hair` | Colors |
+| `user`, `name`, `tagline`, `location` | About you |
+| `texts` | Up to 3 rotating lines |
+| `stack` | Comma-separated tools |
+| `theme` | `ember`, `mono`, `ocean`, `matrix`, `violet`, `paper` |
+| `accent` | Custom main color, empty for the theme color |
 | `columns` | `1` or `2` |
-| `anim` | `false` turns all animation off |
-| `texts` | Up to 3 rotating lines (about 22 characters each) |
+| `anim` | `false` turns animation off |
 | `discord` | Discord user ID |
+| `portrait` | Set by the editor from your picture |
+| `counter` | Visitor counter URL |
 | `widgets` | Which widgets, in order |

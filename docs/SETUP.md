@@ -10,7 +10,7 @@
 2. Discord → Settings → Advanced → Developer Mode, then right-click yourself → Copy User ID.
 3. Put it in `discord` in the config.
 
-Your Discord ID, status and activity become publicly visible. The editor refreshes every 10 seconds. GitHub images only update when the workflow runs (scheduled every 15 minutes, and GitHub may delay it).
+Your Discord ID, status and activity become publicly visible. The editor refreshes every 15 seconds. GitHub images only update when the workflow runs (scheduled every 15 minutes, and GitHub may delay it).
 
 ## Visitor counter (optional)
 Deploy `counter/worker.js` as a Cloudflare Worker with a KV binding named `COUNTER`, then set `counter` to its URL.
