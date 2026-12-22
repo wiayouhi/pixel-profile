@@ -1,43 +1,29 @@
-# วิธีใช้ Pixel Profile
+# Animated GitHub Profile Studio
 
-## ไฟล์ทั้งหมด
-| ไฟล์ | หน้าที่ |
-|---|---|
-| `docs/render.js` | วาด widget และตัวละคร |
-| `docs/index.html` | หน้าเว็บปรับแต่ง |
-| `docs/config.json` | ค่าที่ตั้งไว้ (สี, widget, ลำดับ) |
-| `scripts/build.js` | ดึงข้อมูล GitHub แล้วสร้าง `assets/` และ `README.md` |
-| `.github/workflows/update.yml` | สั่งอัปเดตอัตโนมัติทุก 6 ชั่วโมง |
-| `counter/worker.js` | ตัวนับผู้เข้าชม (ไม่บังคับ) |
+Animated, self-made SVG widgets for your GitHub profile. No third-party widget services.
 
-## 1. อัปโหลด
-1. เปิด repo `wiayouhi/wiayouhi` (ต้องเป็น Public) และสำรอง `README.md` เดิมไว้
-2. แตก zip แล้วกด Add file → Upload files ลากโฟลเดอร์ `docs`, `scripts`, `counter` ขึ้นไป แล้ว Commit ที่ `main`
-3. กด Add file → Create new file ตั้งชื่อ `.github/workflows/update.yml` แล้ววางเนื้อหาจากไฟล์นั้น (โฟลเดอร์ `.github` มักถูกซ่อนในเครื่อง)
+**Widgets:** dot-matrix portrait, rolling numbers, git log, tech stack, activity graph, flip board, languages
+**Themes:** ember, mono, ocean, matrix, violet, paper
 
-## 2. สร้างโปรไฟล์
-1. Settings → Actions → General → Workflow permissions → Read and write permissions → Save
-2. Actions → Update profile → Run workflow
-3. รอจนขึ้นเครื่องหมายถูก แล้วเปิด https://github.com/wiayouhi
+## Install
+1. Create a **public** repository named exactly like your username. Back up any existing `README.md`; it will be overwritten.
+2. Upload `docs/`, `scripts/` and `counter/`.
+3. Choose **Add file > Create new file**, name it `.github/workflows/update.yml` and paste the content of that file.
+4. In `docs/config.json`, set `user` to your username (and change `name`, `tagline`, `location`, `stack`).
+5. **Settings > Actions > General > Workflow permissions**: select *Read and write permissions*.
+6. **Actions > Update profile > Run workflow**. Your profile now updates every 6 hours.
 
-## 3. หน้าปรับแต่ง
-1. Settings → Pages → Deploy from a branch → `main` และ `/docs` → Save
-2. รอสักครู่ แล้วเปิด https://wiayouhi.github.io/wiayouhi/
-3. ปรับสี เปิดปิด หรือสลับ widget แล้วกดดาวน์โหลด `config.json`
-4. อัปโหลดทับ `docs/config.json` ระบบจะสร้างโปรไฟล์ใหม่ให้เอง
+## Customize
+1. **Settings > Pages > Deploy from a branch**: branch `main`, folder `/docs`.
+2. Open `https://YOUR-NAME.github.io/YOUR-NAME/`.
+3. Pick a theme, upload a picture (it becomes pixel dots), reorder widgets.
+4. Click **Download config.json** and upload it over `docs/config.json`. Changes are not saved automatically.
 
-หน้าเว็บนี้ไม่ได้บันทึกขึ้น GitHub ให้ ต้องอัปโหลดไฟล์เอง
+Pictures with a plain or dark background work best. The dots are published in your public repository.
 
-## 4. ตัวนับผู้เข้าชม (ไม่บังคับ)
-1. สมัคร Cloudflare → Workers & Pages → สร้าง Worker (แบบ Hello World) → Deploy
-2. Edit code → วางเนื้อหาจาก `counter/worker.js` → Deploy
-3. สร้าง KV namespace ใหม่ แล้วเพิ่ม Binding ใน Worker โดยตั้งชื่อตัวแปร `COUNTER`
-4. คัดลอก URL ของ Worker ไปใส่ในหน้าปรับแต่ง ดาวน์โหลด `config.json` แล้วอัปโหลดทับ
+## Visitor counter (optional)
+1. In Cloudflare, create a Worker, paste `counter/worker.js` and deploy.
+2. Create a KV namespace and bind it to the Worker as `COUNTER`.
+3. Put the Worker URL in the `counter` field, then save the config.
 
-การเปิด URL ของ Worker แต่ละครั้งจะนับเพิ่มด้วย ตัวเลขจึงเป็นค่าประมาณ
-
-## ถ้ามีปัญหา
-- Workflow ขึ้นสีแดง: กดเข้าไปดูขั้นตอนที่ผิด แล้วคัดลอกข้อความ error
-- push ไม่ได้ (403): ตรวจข้อ 2.1
-- หน้าปรับแต่งขึ้น 404: ตรวจว่าเลือกโฟลเดอร์ `/docs` แล้วรอสักครู่
-- รูปยังเป็นของเก่า: รีเฟรชแบบ Ctrl+F5
+It counts image loads, so the number is approximate, not unique visitors.

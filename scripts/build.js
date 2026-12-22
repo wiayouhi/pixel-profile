@@ -11,7 +11,7 @@ const api=async(u,o={})=>{const res=await fetch(u,{...o,headers:{'User-Agent':'p
   fs.mkdirSync('assets',{recursive:true});
   const html=c.widgets.map(n=>{fs.writeFileSync(`assets/${n}.svg`,P.widgets[n](c,D));
     const img=`<img src="./assets/${n}.svg" width="100%" alt="${n}">`;
-    return n==='latest'&&D.latest[0]?`<a href="${D.latest[0].url}">${img}</a>`:img;});
+    return (n==='log'||n==='board')&&D.latest[0]?`<a href="${D.latest[0].url}">${img}</a>`:img;});
   if(c.counter) html.push(`<img src="${c.counter}" alt="visitors">`);
   fs.writeFileSync('README.md',`<div align="center">\n\n${html.join('\n\n')}\n\n</div>\n`);
 })().catch(e=>{console.error(e);process.exit(1)});
