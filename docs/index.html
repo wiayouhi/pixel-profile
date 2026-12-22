@@ -1,0 +1,36 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel profile editor</title>
+<style>body{margin:0;background:#0f0e2a;color:#f4f1ff;font-family:system-ui,sans-serif;max-width:940px;padding:16px;margin:auto}
+header,li{display:flex;gap:10px;flex-wrap:wrap;align-items:center}ul{list-style:none;padding:0}li{margin:6px 0}li span{width:80px}
+input,button{font:inherit;padding:6px 10px;background:#221f54;color:inherit;border:2px solid #809ecf}input[type=color]{width:52px;height:38px;padding:2px}
+#view svg{width:100%;height:auto;margin:8px 0}</style>
+<header>ชื่อ GitHub <input id="user" size="12">พื้น <input type="color" id="bg">สีหลัก <input type="color" id="accent">สีผม <input type="color" id="hair"></header>
+<p>URL ตัวนับผู้เข้าชม <input id="counter" size="40"></p><ul id="list"></ul>
+<button id="save">ดาวน์โหลด config.json</button> <button id="replay">เล่นอนิเมชันใหม่</button> <p id="note"></p><div id="view"></div>
+<script src="render.js"></script><script>
+const $=id=>document.getElementById(id), ALL=Object.keys(Pixel.widgets);
+let c={user:'wiayouhi',bg:'#17153b',accent:'#ff6fb5',hair:'#809ecf',counter:'',widgets:[...ALL]};
+const fake=Array.from({length:53},(_,x)=>Array.from({length:7},(_,y)=>(x*7+y*3)%5));
+let D={repos:0,stars:0,followers:0,weeks:fake,langs:[['Python',5],['JavaScript',3]],latest:[{name:'sample',days:1}]};
+function draw(){
+  $('view').innerHTML=c.widgets.map(n=>Pixel.widgets[n](c,D)).join('');
+  const order=[...c.widgets,...ALL.filter(n=>!c.widgets.includes(n))];
+  $('list').replaceChildren(...order.map(n=>{const li=document.createElement('li'),i=c.widgets.indexOf(n);
+    li.innerHTML=`<input type="checkbox" ${i>=0?'checked':''}><span>${n}</span><button>▲</button><button>▼</button>`;
+    const [box,,up,down]=li.children;
+    box.onchange=()=>{i<0?c.widgets.push(n):c.widgets.splice(i,1);draw()};
+    const move=d=>{const j=i+d;if(i<0||j<0||j>=c.widgets.length)return;[c.widgets[i],c.widgets[j]]=[c.widgets[j],n];draw()};
+    up.onclick=()=>move(-1);down.onclick=()=>move(1);return li;}));
+}
+async function load(){
+  try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+    const base='https://api.github.com/users/'+encodeURIComponent(c.user);
+    D=Pixel.toData(await get(base),await get(base+'/repos?per_page=100'),fake);
+    $('note').textContent='กราฟ activity ในหน้านี้เป็นตัวอย่าง ของจริงจะขึ้นตอน build';
+  }catch{$('note').textContent='ดึงข้อมูลไม่ได้ กำลังแสดงข้อมูลตัวอย่าง'}
+  draw();
+}
+for(const k of ['user','bg','accent','hair','counter']) $(k).onchange=e=>{c[k]=e.target.value.trim();k==='user'?load():draw()};
+$('replay').onclick=draw;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)]));a.download='config.json';a.click()};
+fetch('config.json').then(r=>r.json()).then(j=>c=j).catch(()=>{}).finally(()=>{for(const k of ['user','bg','accent','hair','counter'])$(k).value=c[k];load()});
+</script></html>
