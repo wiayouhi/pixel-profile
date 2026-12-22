@@ -481,19 +481,13 @@ function number(v,x,y,t,id,size=42){
 
 // Helpers for data
 function getStackList(c){
-  return String(c.stack||'Python, JavaScript, TypeScript, React, Node.js, Docker, Git').split(',').map(v=>v.trim()).filter(Boolean).slice(0,24);
+  return String(c.stack||'').split(',').map(v=>v.trim()).filter(Boolean).slice(0,24);
 }
 function getTopLangs(D,n=6){
-  const list=D.langs&&D.langs.length?D.langs:[['Python',45],['JavaScript',28],['TypeScript',16],['HTML',7],['CSS',4]];
-  return list.slice(0,n);
+  return (D.langs||[]).slice(0,n);
 }
 function getLatest(D,n=4){
-  return (D.latest&&D.latest.length?D.latest:[
-    {name:'profile-studio-v2',days:1,stars:42,lang:'JavaScript'},
-    {name:'neural-sketch',days:4,stars:29,lang:'Python'},
-    {name:'motion-kit',days:11,stars:18,lang:'TypeScript'},
-    {name:'cli-forge',days:26,stars:12,lang:'Go'}
-  ]).slice(0,n);
+  return (D.latest||[]).slice(0,n);
 }
 
 // =========================================================================
@@ -616,8 +610,8 @@ const widgets={
   // 6. SPOTIFY / NOW PLAYING
   spotify(c,D,t){
     const sp=D.discord&&D.discord.title&&D.discord.details?D.discord:null;
-    const song=sp?sp.title:'Midnight Lo-Fi Coding';
-    const artist=sp?sp.details:'Profile Studio Radio';
+    const song=sp?sp.title:'Nothing playing';
+    const artist=sp?sp.details:'Connect Discord to show your activity';
     const eq=[0.5,0.9,0.4,1,0.65,0.85,0.35,0.75,0.55].map((h,i)=>rect(748+i*12,118-h*42,7,h*42,i%2?t.ac:t.ac2||t.ac,`rx="3.5" class="eq" ${dl(i*0.14)}`)).join('');
     return card(186,t,'now playing',
       `<g class="spin"><circle cx="96" cy="112" r="46" fill="#111" stroke="${t.line}" stroke-width="2"/><circle cx="96" cy="112" r="34" fill="none" stroke="${t.line}" opacity="0.6"/><circle cx="96" cy="112" r="22" fill="${t.ac}" opacity="0.85"/><circle cx="96" cy="112" r="7" fill="${t.card}"/></g>`
@@ -625,8 +619,7 @@ const widgets={
       + tx(174,116,String(artist).slice(0,40),t.dim,15)
       + rect(174,136,520,7,t.line,'rx="3.5"')
       + rect(174,136,340,7,'url(#ac-spotify)','rx="3.5" class="gr"')
-      + tx(174,160,'02:14',t.dim,12)
-      + tx(694,160,'03:45',t.dim,12,'text-anchor="end"')
+      + tx(174,160,sp?'LIVE':'',t.dim,12)
       + eq,
       {id:'spotify',badge:'AUDIO'}
     );
@@ -677,9 +670,9 @@ const widgets={
 
   // 10. STREAK RING
   streak(c,D,t){
-    const total=(D.weeks||[]).flat().reduce((a,b)=>a+b,0)||342;
+    const total=(D.weeks||[]).flat().reduce((a,b)=>a+b,0);
     const flat=(D.weeks||[]).flat();
-    let cur=0,best=0,run=0;for(const n of flat){if(n>0){run++;if(run>best)best=run;}else run=0;}cur=run||12;best=best||28;
+    let cur=0,best=0,run=0;for(const n of flat){if(n>0){run++;if(run>best)best=run;}else run=0;}cur=run;
     const r=48, circ=(2*Math.PI*r).toFixed(1), off=(circ*(1-Math.min(0.92,cur/30))).toFixed(1);
     return card(186,t,'contribution streak',
       `<circle cx="106" cy="110" r="${r}" fill="none" stroke="${t.line}" stroke-width="10"/>`
@@ -1097,6 +1090,7 @@ const widgets={
   // 37. NOW BUILDING
   now_building(c,D,t){
     const p=getLatest(D,1)[0];
+    if(!p) return card(220,t,'currently building',tx(42,110,'No public repositories yet',t.dim,18),{id:'now_building',badge:'SHIPPING'});
     return card(220,t,'currently building',
       `<circle cx="62" cy="118" r="24" fill="none" stroke="${t.ac}" stroke-width="2" class="pulse-ring"/>`
       + langLogo(p.lang||'JavaScript',42,98,40,t)
@@ -1327,7 +1321,7 @@ function generateAssets(c,D){
 }
 
 // Store SVG files in a ZIP archive without requiring an external library.
-function createAssetsZip(files){
+function createZip(files){
   const encoder=new TextEncoder(), chunks=[], directory=[];
   let offset=0, directorySize=0;
   const crc32=bytes=>{
@@ -1338,8 +1332,8 @@ function createAssetsZip(files){
     }
     return (crc^0xffffffff)>>>0;
   };
-  for(const {name,svg} of files){
-    const filename=encoder.encode(`assets/${name}.svg`), data=encoder.encode(svg);
+  for(const {name,content} of files){
+    const filename=encoder.encode(name), data=encoder.encode(content);
     const crc=crc32(data), local=new Uint8Array(30+filename.length), l=new DataView(local.buffer);
     l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);
     l.setUint16(12,0x0021,true);l.setUint32(14,crc,true);
@@ -1360,6 +1354,24 @@ function createAssetsZip(files){
   let pos=0;
   for(const chunk of [...chunks,...directory,end]){zip.set(chunk,pos);pos+=chunk.length;}
   return zip;
+}
+
+function createAssetsZip(files){
+  return createZip(files.map(({name,svg})=>({name:`assets/${name}.svg`,content:svg})));
+}
+
+// Export the current settings and their actual SVGs together.
+function generateProfileBundle(c,D){
+  const widgets=(c.widgets||[]).filter(n=>!!wrapped[n]);
+  const validPlan=Array.isArray(c.rowPlan)&&c.rowPlan.every(n=>n===1||n===2)
+    &&c.rowPlan.reduce((a,b)=>a+b,0)===widgets.length;
+  const rowPlan=validPlan?c.rowPlan:generateRowPlan(widgets.length,c.layout||'mixed');
+  const snapshot={...c,widgets,rowPlan};
+  return createZip([
+    {name:'README.md',content:generateMarkdown(snapshot,{baseUrl:'./assets'})+'\n'},
+    {name:'docs/config.json',content:JSON.stringify(snapshot,null,2)+'\n'},
+    ...generateAssets(snapshot,D).map(({name,svg})=>({name:`assets/${name}.svg`,content:svg}))
+  ]);
 }
 
 // Generate clean, copy-paste-ready GitHub README Markdown matching the exact balanced row layout
@@ -1392,6 +1404,8 @@ const toData=(user,repos,weeks)=>{
   const own=repos.filter(x=>!x.fork),langs={};
   own.forEach(x=>x.language&&(langs[x.language]=(langs[x.language]||0)+x.size+1));
   return {
+    githubAvailable:true,
+    contributionsAvailable:Array.isArray(weeks)&&weeks.length>0,
     repos:user.public_repos,
     followers:user.followers,
     stars:own.reduce((a,x)=>a+x.stargazers_count,0),
@@ -1420,15 +1434,22 @@ const discord=async id=>{
 };
 
 const wrapped={};
+const githubWidgets=new Set(['show','numbers','log','board','changelog','repos_cards','langs_grid','languages','donut','metrics_bar','now_building','mini_stats','pinned_duo','trophy_row']);
+const contributionWidgets=new Set(['streak','activity','heatmap_3d','commit_pulse','calendar_mini']);
 for(const n in widgets){
   wrapped[n]=(c,D)=>{
     const base=THEMES[c.theme]||THEMES.mono;
     const isCustom=!!(c.accent&&c.accent.toLowerCase()!==base.ac.toLowerCase());
     const t={...base,...(isCustom?{ac:c.accent,mono:0}:{}),off:c.anim===false,gloss:c.gloss!==false,sp:speedMul(c),animStyle:c.animStyle||'gloss'};
+    if((D.githubAvailable===false&&githubWidgets.has(n))||
+       (D.contributionsAvailable===false&&contributionWidgets.has(n))){
+      const message=contributionWidgets.has(n)?'Run the profile workflow for contribution data':'GitHub data unavailable';
+      return card(180,t,META[n]?.label||n,tx(42,110,message,t.dim,18),{id:n,badge:'DATA'});
+    }
     return widgets[n](c,D,t);
   };
 }
 
-root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,generateAssets,createAssetsZip};
+root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,generateAssets,createAssetsZip,generateProfileBundle};
 if(typeof module!=='undefined') module.exports=root.Pixel;
 })(typeof window!=='undefined'?window:globalThis);

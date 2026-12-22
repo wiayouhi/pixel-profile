@@ -305,6 +305,13 @@
       <button class="sm" id="saveCfg">Download config</button>
       <button class="sm" id="copyCfg">Copy JSON</button>
     </div>
+    <div class="grid2">
+      <button class="sm" id="loadCfg">Load config</button>
+      <button class="sm" id="resetCfg" disabled>Restore repo config</button>
+    </div>
+    <input type="file" id="configFile" accept=".json,application/json" hidden>
+    <p class="md-hint" id="configStatus" role="status">Loading repository settings…</p>
+    <button class="sm" id="useDefaults" hidden>Use initial settings</button>
   </div>
 </aside>
 
@@ -333,8 +340,8 @@
     <div class="grid2">
       <label>Image Base URL
         <select id="mdMode">
-          <option value="raw" selected>Raw GitHub URL</option>
-          <option value="rel">Relative (./assets)</option>
+          <option value="rel" selected>Relative (./assets)</option>
+          <option value="raw">Raw GitHub URL</option>
           <option value="custom">Custom URL</option>
         </select>
       </label>
@@ -355,6 +362,9 @@
     </label>
     <p class="md-hint" id="mdHint"></p>
     <textarea class="code" id="mdOut" readonly></textarea>
+    <button class="primary" id="dlBundle">Download configured profile (.zip)</button>
+    <p class="md-hint">The profile ZIP contains README.md, matching SVGs in assets/, and docs/config.json. Extract it into the target repository. The profile workflow can refresh GitHub statistics after upload.</p>
+    <p class="md-hint" id="bundleStatus" role="status"></p>
     <div class="grid2">
       <button class="primary" id="copyMd">Copy Markdown</button>
       <button id="dlMd">Download README.md</button>
@@ -366,7 +376,7 @@
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.2.2"></script>
+<script src="render.js?v=2.2.3"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -389,17 +399,10 @@ let c={
   discord:'',portrait:'',portraitImg:'',counter:'',
   widgets:[...PRESETS.mono.widgets]
 };
-const sampleWeeks=Array.from({length:53},(_,x)=>Array.from({length:7},(_,y)=>((x*7+y*3)%7===0?0:(x*5+y*3)%6)));
-let D={
-  repos:24,stars:186,followers:92,weeks:sampleWeeks,
-  langs:[['Python',48],['JavaScript',32],['TypeScript',22],['HTML',10],['CSS',7],['Go',5]],
-  latest:[
-    {name:'pixel-profile',days:1,stars:64,lang:'JavaScript'},
-    {name:'neural-sketch',days:3,stars:41,lang:'Python'},
-    {name:'motion-kit',days:8,stars:29,lang:'TypeScript'},
-    {name:'cli-forge',days:19,stars:18,lang:'Go'}
-  ]
-};
+const initialConfig=JSON.parse(JSON.stringify(c));
+const emptyData=()=>({githubAvailable:false,contributionsAvailable:false,repos:0,stars:0,followers:0,weeks:[],langs:[],latest:[],discord:null});
+let D=emptyData(),repoConfig=null,configReady=false;
+const draftKey='profile-studio-v2-draft';
 
 function toast(msg){
   const el=$('toast');el.textContent=msg;el.classList.add('show');
@@ -484,6 +487,8 @@ function ensurePlan(){
 
 function draw(useFlip=true){
   ensurePlan();
+  saveDraft();
+  if($('mdDialog').open) updateBundleStatus();
   const view=$('view');
   const first=new Map();
   if(useFlip) view.querySelectorAll('.slot[data-w]').forEach(el=>first.set(el.dataset.w,el.getBoundingClientRect()));
@@ -608,16 +613,24 @@ function updateMd(){
   if(mode==='raw'){
     ready=!!(owner&&repo);
     if(ready) base=Pixel.githubAssetsUrl(owner,repo,$('mdBranch').value);
-    $('mdHint').textContent='Use the public repository and branch containing the generated assets folder. Download the SVG ZIP and add its assets folder there, or run the profile workflow.';
+    $('mdHint').textContent='Raw URLs show files already published in this public repository and branch. To publish your current settings, upload the matching assets from the profile ZIP.';
   }else if(mode==='custom'){
     base=$('mdCustom').value.trim();
     ready=!!base;
     $('mdHint').textContent='Enter the URL of the folder that contains the SVG files.';
   }else{
-    $('mdHint').textContent='Place the downloaded assets folder beside README.md in the same repository.';
+    $('mdHint').textContent='Use the profile ZIP to keep README.md and its matching assets/ folder together in the repository.';
   }
-  $('mdOut').value=ready?genMarkdown(c,{baseUrl:base}):'';
-  $('copyMd').disabled=$('dlMd').disabled=!ready;
+  $('mdOut').value=ready&&configReady?genMarkdown(c,{baseUrl:base}):'';
+  $('copyMd').disabled=$('dlMd').disabled=!(ready&&configReady);
+  updateBundleStatus();
+}
+function updateBundleStatus(){
+  const notes=[];
+  if(!D.githubAvailable) notes.push('GitHub data is unavailable. The workflow can fill in GitHub cards after upload.');
+  if(!D.contributionsAvailable&&c.widgets.some(n=>['streak','activity','heatmap_3d','commit_pulse','calendar_mini'].includes(n)))
+    notes.push('Contribution cards need the profile workflow to refresh their data.');
+  $('bundleStatus').textContent=notes.join(' ');
 }
 
 async function presence(){
@@ -629,18 +642,28 @@ async function presence(){
 }
 
 async function loadGitHub(){
+  const requested=c.user;
+  D=emptyData();$('note').textContent='Loading GitHub…';draw(false);
   try{
     const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json();};
-    const base='https://api.github.com/users/'+encodeURIComponent(c.user);
-    D={...Pixel.toData(await get(base),await get(base+'/repos?per_page=100'),sampleWeeks),discord:D.discord};
+    const base='https://api.github.com/users/'+encodeURIComponent(requested);
+    const user=await get(base),repos=[];
+    for(let page=1;;page++){
+      const batch=await get(base+'/repos?per_page=100&page='+page);
+      repos.push(...batch);if(batch.length<100) break;
+    }
+    if(requested!==c.user) return;
+    D={...Pixel.toData(user,repos,[]),discord:D.discord};
     $('note').textContent='Live GitHub';
   }catch{
-    $('note').textContent='Sample data';
+    if(requested!==c.user) return;
+    $('note').textContent='GitHub unavailable';
   }
   draw(false);
 }
 
 function bindFields(){
+  $('fields').replaceChildren();
   const fields=[
     ['user','GitHub username'],['name','Display name'],['tagline','Tagline'],
     ['location','Location'],['texts','Rotating texts (comma sep.)'],
@@ -668,9 +691,31 @@ function shuffleRows(){
   toast('Rows: '+c.rowPlan.join(' • '));
 }
 
-function start(){
+let lastConfigState='';
+function saveDraft(){
+  if(!configReady) return;
+  const state=JSON.stringify(c);
+  if(state===lastConfigState) return;
+  lastConfigState=state;
+  try{
+    localStorage.setItem(draftKey,state);
+    $('configStatus').textContent='Changes saved in this browser.';
+  }catch{
+    $('configStatus').textContent='Browser storage unavailable. Download config to keep your changes.';
+  }
+}
+function validConfig(value){
+  return !!value&&typeof value==='object'&&typeof value.user==='string'&&Array.isArray(value.widgets);
+}
+function applyConfig(value){
+  c={...JSON.parse(JSON.stringify(initialConfig)),...value};
+  configReady=true;
+  c.widgets=c.widgets.filter(n=>ALL.includes(n));
+  mdOwnerEdited=false;mdRepoEdited=false;
+}
+function refreshEditor(){
   c.widgets=(c.widgets||[]).filter(n=>ALL.includes(n));
-  if(!c.widgets.length) c.widgets=[...PRESETS.mono.widgets];
+  ensurePlan();lastConfigState=JSON.stringify(c);
   bindFields();renderCats();
   $('accent').value=c.accent||(Pixel.THEMES[c.theme]||Pixel.THEMES.mono).ac;
   $('animStyle').value=c.animStyle||'random';
@@ -681,7 +726,33 @@ function start(){
   $('charSet').value=c.charSet||'symbols';
   $('layout').value=c.layout||'mixed';
   syncMdDefaults();
-  applyThemeVars();draw(false);loadGitHub().then(presence);setInterval(presence,15000);
+  applyThemeVars();draw(false);loadGitHub().then(presence);
+}
+async function initialize(){
+  try{
+    const response=await fetch('config.json?v=2.2.3');
+    if(!response.ok) throw new Error('Config unavailable');
+    const value=await response.json();
+    if(validConfig(value)) repoConfig=value;
+  }catch{}
+  let draft=null;
+  try{const value=JSON.parse(localStorage.getItem(draftKey));if(validConfig(value)) draft=value;}catch{}
+  $('resetCfg').disabled=!repoConfig;
+  if(draft||repoConfig){
+    applyConfig(draft||repoConfig);
+    $('configStatus').textContent=draft?'Browser draft restored.':'Repository settings loaded.';
+  }else{
+    $('configStatus').textContent='Could not load config.json. Load your saved config or use the initial settings.';
+    $('useDefaults').hidden=false;
+  }
+  refreshEditor();setInterval(presence,15000);
+}
+
+function useConfig(value,save){
+  applyConfig(value);
+  $('useDefaults').hidden=true;
+  refreshEditor();
+  if(save){lastConfigState='';saveDraft();}
 }
 
 $('accent').onchange=e=>{c.accent=e.target.value;applyThemeVars();draw(false);};
@@ -754,13 +825,30 @@ $('file').onchange=e=>{
 };
 $('clear').onclick=()=>{c.portrait='';c.portraitImg='';$('file').value='';draw(false);toast('Avatar reset');};
 
-const openMd=()=>{updateMd();$('mdDialog').showModal();};
+const openMd=()=>{
+  if(!configReady){toast('Load a config first');return;}
+  updateMd();$('mdDialog').showModal();
+};
 $('openMd').onclick=openMd;$('topMd').onclick=openMd;
 $('closeMd').onclick=()=>$('mdDialog').close();
 ['mdMode','mdBranch','mdCustom'].forEach(id=>$(id).addEventListener('input',updateMd));
 $('mdOwner').addEventListener('input',()=>{mdOwnerEdited=true;updateMd();});
 $('mdRepo').addEventListener('input',()=>{mdRepoEdited=true;updateMd();});
-$('copyMd').onclick=()=>navigator.clipboard.writeText($('mdOut').value).then(()=>toast('Copied .md'));
+async function copyText(value){
+  try{
+    if(!navigator.clipboard) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(value);
+  }catch{
+    const field=document.createElement('textarea');
+    field.value=value;field.style.position='fixed';field.style.opacity='0';
+    document.body.append(field);field.select();
+    const copied=document.execCommand('copy');field.remove();
+    if(!copied) throw new Error('Copy unavailable');
+  }
+}
+$('copyMd').onclick=()=>copyText($('mdOut').value).then(()=>toast('Copied .md')).catch(()=>{
+  $('mdOut').focus();$('mdOut').select();toast('Select and copy the Markdown');
+});
 $('dlMd').onclick=()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([$('mdOut').value],{type:'text/markdown'}));
@@ -774,14 +862,38 @@ $('dlAssets').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(url),1000);
   toast('Downloaded SVG assets');
 };
+$('dlBundle').onclick=()=>{
+  if(!configReady) return;
+  ensurePlan();
+  const zip=Pixel.generateProfileBundle(c,D);
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([zip],{type:'application/zip'}));
+  a.href=url;a.download='configured-profile.zip';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('loadCfg').onclick=()=>$('configFile').click();
+$('configFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file) return;
+  try{
+    const value=JSON.parse(await file.text());
+    if(!validConfig(value)) throw new Error('Invalid config');
+    useConfig(value,true);toast('Config loaded');
+  }catch{toast('Could not load config.json');}
+  finally{e.target.value='';}
+};
+$('resetCfg').onclick=()=>{
+  if(!repoConfig||!confirm('Restore repository settings and clear the browser draft?')) return;
+  try{localStorage.removeItem(draftKey);}catch{}
+  useConfig(repoConfig,false);$('configStatus').textContent='Repository settings restored.';
+};
+$('useDefaults').onclick=()=>{useConfig(initialConfig,true);};
 $('saveCfg').onclick=()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)],{type:'application/json'}));
   a.download='config.json';a.click();toast('Downloaded config.json');
 };
-$('copyCfg').onclick=()=>navigator.clipboard.writeText(JSON.stringify(c,null,2)).then(()=>toast('Copied config.json'));
+$('copyCfg').onclick=()=>copyText(JSON.stringify(c,null,2)).then(()=>toast('Copied config.json')).catch(()=>toast('Copy unavailable. Download config instead.'));
 
-fetch('config.json?v=2.2.1').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(start);
+initialize();
 </script>
 </body>
 </html>

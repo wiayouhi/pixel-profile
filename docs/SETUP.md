@@ -7,9 +7,11 @@
 
 ## Exporting a README from the editor
 
-In **Generate README .md**, choose the repository owner, repository and branch that contain the SVG files. Raw GitHub URLs require a public repository. If README.md and the SVGs are in the same repository, choose **Relative (./assets)**.
+In **Generate README .md**, use **Download configured profile (.zip)** to export the current settings. Extract the ZIP into the target repository. It contains README.md, matching SVGs in assets/, and docs/config.json for the workflow. Check any existing README before replacing it.
 
-Use **Download SVG assets (.zip)** to get the files for the current layout. Extract the ZIP and place its `assets/` folder beside README.md, or in the repository and branch selected for raw URLs. The profile workflow can also generate the SVGs from `docs/config.json`.
+The editor saves changes as a browser draft. Use **Load config** to open a saved config.json or **Restore repo config** to return to the repository settings. The profile workflow refreshes GitHub statistics and contribution cards from docs/config.json after upload.
+
+For a separate image repository, choose Raw GitHub URL and select the public repository and branch containing the uploaded SVGs. Raw URLs show the files already published there.
 
 ## Discord status
 1. Join [discord.gg/lanyard](https://discord.gg/lanyard) and stay in the server.
