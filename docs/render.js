@@ -71,7 +71,28 @@ const META={
   badges:     {cat:'visual',  label:'Shiny Badges',desc:'Metallic achievement badges with diagonal gleam',h:176,wide:true},
   weather:    {cat:'visual',  label:'Coding Vibe',desc:'Liquid energy meters: focus, flow & caffeine',h:210,wide:false},
   ascii_card: {cat:'visual',  label:'Glyph Matrix',desc:'Box-drawing cyber card with animated unicode',h:220,wide:false},
-  footer:     {cat:'visual',  label:'Wave Footer',desc:'Layered animated sine-wave sign-off footer',h:150,wide:true}
+  footer:     {cat:'visual',  label:'Wave Footer',desc:'Layered animated sine-wave sign-off footer',h:150,wide:true},
+  // 20 NEW WIDGETS (29–48)
+  id_card:      {cat:'identity',label:'Dev ID Badge',desc:'Digital access badge with clear portrait & QR chip',h:240,wide:false},
+  metrics_bar:  {cat:'stats',   label:'Metrics Ribbon',desc:'Sleek horizontal KPI strip with pulse dividers',h:126,wide:true},
+  commit_pulse: {cat:'stats',   label:'Commit Waveform',desc:'Animated ECG-style weekly activity pulse line',h:200,wide:true},
+  focus_ring:   {cat:'stats',   label:'Concentric Rings',desc:'Apple-style nested rings for coding metrics',h:240,wide:false},
+  calendar_mini:{cat:'stats',   label:'Mini Calendar',desc:'Compact recent 16-week contribution grid',h:210,wide:false},
+  skills_bars:  {cat:'langs',   label:'Skills Bars v2',desc:'Modern sleek proficiency bars (replaces old skills)',h:240,wide:false},
+  skills_pills: {cat:'langs',   label:'Logo Pills',desc:'Clean capsule strip of tools with inline SVG logos',h:190,wide:true},
+  roadmap:      {cat:'code',    label:'Dev Roadmap',desc:'Active goals & milestones with status checkboxes',h:230,wide:false},
+  now_building: {cat:'code',    label:'Now Building',desc:'Spotlight project card with progress shimmer',h:220,wide:false},
+  tech_orbit:   {cat:'langs',   label:'Tech Orbit',desc:'Language logos orbiting smoothly around your core',h:280,wide:false},
+  binary_wave:  {cat:'visual',  label:'Binary Wave',desc:'Minimalist flowing 0/1 dot-matrix wave ribbon',h:160,wide:true},
+  sound_bars:   {cat:'visual',  label:'Audio Spectrum',desc:'Wide sleek equalizer visualizer with gloss',h:168,wide:true},
+  mini_stats:   {cat:'stats',   label:'Compact Stats',desc:'Ultra-clean minimalist summary card for 2-col',h:220,wide:false},
+  pinned_duo:   {cat:'code',    label:'Pinned Duo',desc:'Top 2 featured repos displayed side by side',h:200,wide:true},
+  trophy_row:   {cat:'stats',   label:'Trophy Shelf',desc:'Metallic milestone trophy cards with gleam',h:186,wide:true},
+  git_branch:   {cat:'code',    label:'Git Branches',desc:'Visual branching diagram from main to release',h:210,wide:true},
+  availability: {cat:'social',  label:'Open Beacon',desc:'Bold availability card with pulsing radar ring',h:200,wide:false},
+  contact_card: {cat:'social',  label:'Contact Card',desc:'Clean business-card layout with links & location',h:220,wide:false},
+  code_snippet: {cat:'code',    label:'Profile Code',desc:'Minimal JSON/JS developer profile snippet card',h:240,wide:false},
+  divider_glow: {cat:'visual',  label:'Glow Divider',desc:'Luminous animated section divider bar',h:84,wide:true}
 };
 
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -175,12 +196,18 @@ function card(h,t,title,body,opts={}){
   const sp=t.sp||1;
   const d=(s)=>(s*sp).toFixed(2)+'s';
   const gloss=t.gloss!==false&&!off;
+  const animList=['gloss','breathe','float','wave','pulse','neon','glitch'];
+  const animStyle=t.animStyle==='random'
+    ? animList[hashStr(id)%animList.length]
+    : (t.animStyle||'gloss');
+  const rootCls=off?'':(animStyle==='breathe'?'fx-breathe':animStyle==='float'?'fx-float':animStyle==='glitch'?'fx-glitch':animStyle==='neon'?'fx-neon':'');
   const badge=opts.badge?tx(870,36,opts.badge,t.ac,12,'text-anchor="end" font-weight="700" letter-spacing="1.2"'):'';
   const glossOp=t.light?0.35:0.13;
   const glossLayer=gloss?`
     <g clip-path="url(#cp-${id})" pointer-events="none">
       <rect class="gloss-beam" x="-260" y="-40" width="180" height="${h+80}" fill="url(#gl-${id})" transform="skewX(-22)"/>
       <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-${id})" opacity="0.9"/>
+      ${animStyle==='neon'?`<rect x="1.5" y="1.5" width="897" height="${h-3}" rx="18" fill="none" stroke="${t.ac}" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>`:''}
     </g>`:'';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${h}" viewBox="0 0 900 ${h}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
@@ -251,9 +278,28 @@ function card(h,t,title,body,opts={}){
   @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
   .scan{animation:scan ${d(4.8)} linear infinite}
   @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
-  ${off?'*{animation:none!important}.m-ch{opacity:0!important}':''}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch{opacity:0!important}}
+  .fx-breathe{transform-box:fill-box;transform-origin:center;animation:fxb ${d(5.2)} ease-in-out infinite}
+  @keyframes fxb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.92;transform:scale(.992)}}
+  .fx-float{animation:fxf ${d(4.8)} ease-in-out infinite}
+  @keyframes fxf{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .fx-glitch{animation:fxg ${d(6.2)} steps(1) infinite}
+  @keyframes fxg{0%,92%,100%{transform:translateX(0)}93%{transform:translateX(3px)}95%{transform:translateX(-2px)}97%{transform:translateX(1px)}}
+  .neon-run{animation:nrun ${d(4.6)} linear infinite}
+  @keyframes nrun{to{stroke-dashoffset:-1040}}
+  .cyc-1{animation:c1 ${d(9.6)} ease-in-out infinite}
+  @keyframes c1{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+  .cyc-2{animation:c2 ${d(9.6)} ease-in-out infinite}
+  @keyframes c2{0%,28%{opacity:0}34%,62%{opacity:1}68%,100%{opacity:0}}
+  .cyc-3{animation:c3 ${d(9.6)} ease-in-out infinite}
+  @keyframes c3{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:orbccw ${d(14)} linear infinite}
+  @keyframes orbccw{to{transform:rotate(-360deg)}}
+  .stroke-pulse{stroke-dasharray:8 6;animation:spulse ${d(2.4)} linear infinite}
+  @keyframes spulse{to{stroke-dashoffset:-28}}
+  ${off?'*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}':''}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
+<g class="${rootCls}">
 ${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="18" stroke="${t.line}" stroke-width="1.2"`)}
 <g clip-path="url(#cp-${id})">
   ${rect(0,0,900,h,`url(#aw-${id})`)}
@@ -263,6 +309,7 @@ ${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="18" stroke="${t.line}" stroke-width="1.
   ${body}
 </g>
 ${glossLayer}
+</g>
 </svg>`;
 }
 
@@ -300,45 +347,110 @@ function samplePortrait(p,W,H,x,y){
   return 0;
 }
 
-// Upgraded artistic Portrait renderer: morphs between Rounded Squares & Special Unicode Characters!
-function renderPortrait(p,t,ox,oy,W=28,H=32,S=7,mode='morph',charSet='symbols',id='pt'){
+// Clear, recognizable stylized developer avatar (used when no custom photo is uploaded)
+function drawClearAvatar(fx,fy,fw,fh,t){
+  const cx=fx+fw/2, cy=fy+fh/2, s=Math.min(fw,fh)/200;
+  const g=inner=>`<g transform="translate(${(cx-100*s).toFixed(1)},${(cy-100*s).toFixed(1)}) scale(${s.toFixed(3)})">${inner}</g>`;
+  const bg1=t.light?'#e5e4de':'#121216', bg2=t.light?'#d4d2c9':'#1e1e26';
+  const skin=t.mono?(t.light?'#2c2c34':'#d8d8de'):'#f2c9b0';
+  const skinD=t.mono?(t.light?'#1d1d22':'#a6a6b0'):'#d69d7e';
+  const hair=t.mono?(t.light?'#111115':'#23232a'):'#1f1d28';
+  const hoodie=t.mono?(t.light?'#202026':'#2c2c35'):t.card2;
+  return g(`
+    <rect width="200" height="200" fill="${bg1}"/>
+    <circle cx="100" cy="86" r="76" fill="${bg2}" opacity="0.9"/>
+    <circle cx="100" cy="86" r="68" fill="none" stroke="${t.ac}" stroke-width="1.2" opacity="0.35"/>
+    <!-- Shoulders & Hoodie -->
+    <path d="M26 206 C28 158 58 142 100 142 C142 142 172 158 174 206 Z" fill="${hoodie}" stroke="${t.ac}" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M74 146 L100 172 L126 146" fill="none" stroke="${t.ac}" stroke-width="2.2" opacity="0.65"/>
+    <line x1="88" y1="166" x2="88" y2="196" stroke="${t.ac}" stroke-width="1.8" opacity="0.45"/>
+    <line x1="112" y1="166" x2="112" y2="196" stroke="${t.ac}" stroke-width="1.8" opacity="0.45"/>
+    <!-- Neck -->
+    <rect x="85" y="122" width="30" height="30" rx="12" fill="${skinD}"/>
+    <!-- Ears -->
+    <circle cx="57" cy="96" r="9" fill="${skinD}"/>
+    <circle cx="143" cy="96" r="9" fill="${skinD}"/>
+    <!-- Head / Face -->
+    <rect x="60" y="48" width="80" height="86" rx="38" fill="${skin}"/>
+    <!-- Hair back + styled bangs -->
+    <path d="M56 88 C52 48 76 30 104 32 C134 34 148 56 144 90 C138 72 126 62 114 60 C102 68 82 70 66 64 C60 72 58 80 56 88 Z" fill="${hair}"/>
+    <path d="M62 66 C74 52 96 44 120 48 C134 52 140 60 142 70" fill="none" stroke="${t.ac}" stroke-width="1.6" opacity="0.5"/>
+    <!-- Eyebrows -->
+    <path d="M72 84 Q81 80 89 83" fill="none" stroke="${hair}" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M111 83 Q119 80 128 84" fill="none" stroke="${hair}" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Glasses -->
+    <rect x="68" y="88" width="26" height="17" rx="5" fill="${t.ac}" fill-opacity="0.1" stroke="${t.ac}" stroke-width="2.2"/>
+    <rect x="106" y="88" width="26" height="17" rx="5" fill="${t.ac}" fill-opacity="0.1" stroke="${t.ac}" stroke-width="2.2"/>
+    <line x1="94" y1="95" x2="106" y2="95" stroke="${t.ac}" stroke-width="2.2"/>
+    <!-- Eyes -->
+    <circle cx="81" cy="96" r="3.4" fill="${hair}"/>
+    <circle cx="119" cy="96" r="3.4" fill="${hair}"/>
+    <circle cx="82.3" cy="94.7" r="1.1" fill="#fff"/>
+    <circle cx="120.3" cy="94.7" r="1.1" fill="#fff"/>
+    <!-- Nose & Subtle Smile -->
+    <path d="M100 98 L98 110 L103 111" fill="none" stroke="${skinD}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 120 Q100 128 112 120" fill="none" stroke="${skinD}" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Subtle Headphones Rim -->
+    <path d="M52 94 C52 54 74 36 100 36 C126 36 148 54 148 94" fill="none" stroke="${t.ac}" stroke-width="3.2" opacity="0.55"/>
+    <rect x="46" y="84" width="12" height="26" rx="5" fill="${hoodie}" stroke="${t.ac}" stroke-width="1.6"/>
+    <rect x="142" y="84" width="12" height="26" rx="5" fill="${hoodie}" stroke="${t.ac}" stroke-width="1.6"/>
+  `);
+}
+
+// Upgraded artistic Portrait renderer: clearly recognizable face + morph / random cycle modes!
+function renderPortrait(p,t,ox,oy,W=28,H=32,S=7,mode='clear_morph',charSet='symbols',id='pt',photoData=''){
   const glyphs=CHAR_SETS[charSet]||CHAR_SETS.symbols;
   const fw=W*S+18, fh=H*S+18, fx=ox-9, fy=oy-9;
+  const hasPhoto=!!photoData&&String(photoData).startsWith('data:image/');
+
+  // Crisp photo / clear avatar layer (immediately recognizable!)
+  const clearLayer=hasPhoto
+    ? `<image href="${photoData}" x="${fx}" y="${fy}" width="${fw}" height="${fh}" preserveAspectRatio="xMidYMid slice"${t.mono?' style="filter:grayscale(1) contrast(1.12) brightness(1.04)"':''}/>`
+    : drawClearAvatar(fx,fy,fw,fh,t);
+
+  // Build mosaic/glyph/halftone layers only when needed
   let sqLayer='', chLayer='', htLayer='';
-  for(let y=0;y<H;y++){
-    const d=(y*0.045).toFixed(2);
-    let sqRow='', chRow='', htRow='';
-    for(let x=0;x<W;x++){
-      let v=samplePortrait(p,W,H,x,y);
-      if(t.light&&p) v=9-v;
-      if(!v) continue;
-      // If custom photo is 44x52 map it cleanly
-      if(p&&p.length===44*52){
-        const sx=Math.min(43,Math.floor(x/W*44)), sy=Math.min(51,Math.floor(y/H*52));
-        v=+p[sy*44+sx]||0;
-        if(t.light) v=9-v;
+  const needGrid=mode!=='photo_frame';
+  if(needGrid){
+    for(let y=0;y<H;y++){
+      const d=(y*0.032).toFixed(2);
+      let sqRow='', chRow='', htRow='';
+      for(let x=0;x<W;x++){
+        let v=samplePortrait(p,W,H,x,y);
+        if(p&&p.length===44*52){
+          const sx=Math.min(43,Math.floor(x/W*44)), sy=Math.min(51,Math.floor(y/H*52));
+          v=+p[sy*44+sx]||0;
+        }
+        if(t.light&&p) v=9-v;
         if(!v) continue;
+        // Boost contrast slightly for sharper recognition
+        const frac=Math.min(1,Math.max(0.1,(v/9-0.08)*1.18));
+        const px=ox+x*S, py=oy+y*S;
+        const col=v>=7?(t.ac2||t.ac):t.ac;
+        const op=(0.38+frac*0.62).toFixed(2);
+        if(mode==='morph'||mode==='squares'||mode==='random'){
+          const sz=Math.max(2,S*(0.42+frac*0.56)), off=(S-sz)/2;
+          sqRow+=`<rect x="${(px+off).toFixed(1)}" y="${(py+off).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz*0.26).toFixed(1)}" fill="${col}" opacity="${op}"/>`;
+        }
+        if(mode==='morph'||mode==='chars'||mode==='random'||mode==='clear_morph'){
+          const gi=Math.min(glyphs.length-1,Math.max(1,Math.round(frac*(glyphs.length-1))));
+          chRow+=`<text x="${(px+S/2).toFixed(1)}" y="${(py+S*0.84).toFixed(1)}" fill="${col}" font-size="${(S*1.12).toFixed(1)}" text-anchor="middle" opacity="${op}" font-weight="${v>=7?'800':'500'}">${e(glyphs[gi])}</text>`;
+        }
+        if(mode==='halftone'){
+          htRow+=`<circle cx="${(px+S/2).toFixed(1)}" cy="${(py+S/2).toFixed(1)}" r="${(0.9+frac*S*0.44).toFixed(1)}" fill="${col}" opacity="${op}"/>`;
+        }
       }
-      const px=ox+x*S, py=oy+y*S, frac=v/9;
-      const col=v>=7?(t.ac2||t.ac):t.ac;
-      const op=(0.32+frac*0.68).toFixed(2);
-      if(mode==='morph'||mode==='squares'){
-        const sz=Math.max(2,S*(0.36+frac*0.56)), off=(S-sz)/2;
-        sqRow+=`<rect x="${(px+off).toFixed(1)}" y="${(py+off).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz*0.28).toFixed(1)}" fill="${col}" opacity="${op}"/>`;
-      }
-      if(mode==='morph'||mode==='chars'){
-        const gi=Math.min(glyphs.length-1,Math.max(1,Math.round(frac*(glyphs.length-1))));
-        const gch=glyphs[gi];
-        chRow+=`<text x="${(px+S/2).toFixed(1)}" y="${(py+S*0.82).toFixed(1)}" fill="${col}" font-size="${(S*1.12).toFixed(1)}" text-anchor="middle" opacity="${op}" font-weight="${v>=7?'700':'400'}">${e(gch)}</text>`;
-      }
-      if(mode==='halftone'){
-        htRow+=`<circle cx="${(px+S/2).toFixed(1)}" cy="${(py+S/2).toFixed(1)}" r="${(0.8+frac*S*0.42).toFixed(1)}" fill="${col}" opacity="${op}"/>`;
-      }
+      if(sqRow) sqLayer+=`<g class="${mode==='morph'?'m-sq':mode==='random'?'cyc-2':'f'}" style="animation-delay:${mode==='random'?0:d}s">${sqRow}</g>`;
+      if(chRow) chLayer+=`<g class="${(mode==='morph'||mode==='clear_morph')?'m-ch':mode==='random'?'cyc-3':'f'}" style="animation-delay:${mode==='random'?0:d}s">${chRow}</g>`;
+      if(htRow) htLayer+=`<g class="f" style="animation-delay:${d}s">${htRow}</g>`;
     }
-    if(sqRow) sqLayer+=`<g ${mode==='morph'?`class="m-sq" style="animation-delay:${d}s"`:`class="f" style="animation-delay:${d}s"`}>${sqRow}</g>`;
-    if(chRow) chLayer+=`<g ${mode==='morph'?`class="m-ch" style="animation-delay:${d}s"`:`class="f" style="animation-delay:${d}s"`}>${chRow}</g>`;
-    if(htRow) htLayer+=`<g class="f" style="animation-delay:${d}s">${htRow}</g>`;
   }
+
+  let body='';
+  if(mode==='photo_frame') body=clearLayer;
+  else if(mode==='clear_morph') body=`<g class="m-sq">${clearLayer}</g>${chLayer}`;
+  else if(mode==='random') body=`<g class="cyc-1">${clearLayer}</g>${sqLayer}${chLayer}`;
+  else body=`${rect(fx,fy,fw,fh,`url(#aw-${id})`,'opacity="0.7"')}${sqLayer}${chLayer}${htLayer}`;
 
   const corners=`
     <path d="M${fx-4} ${fy+14}V${fy-4}H${fx+14}" fill="none" stroke="${t.ac}" stroke-width="2.2" stroke-linecap="round"/>
@@ -350,9 +462,8 @@ function renderPortrait(p,t,ox,oy,W=28,H=32,S=7,mode='morph',charSet='symbols',i
     <clipPath id="pcp-${id}">${rect(fx,fy,fw,fh,'#000','rx="14"')}</clipPath>
     ${rect(fx,fy,fw,fh,t.bg,`rx="14" stroke="${t.line}" stroke-width="1.2"`)}
     <g clip-path="url(#pcp-${id})">
-      ${rect(fx,fy,fw,fh,`url(#aw-${id})`,'opacity="0.7"')}
-      ${sqLayer}${chLayer}${htLayer}
-      <rect class="scan" x="${fx}" y="${fy-20}" width="${fw}" height="14" fill="url(#ed-${id})" opacity="0.28"/>
+      ${body}
+      <rect class="scan" x="${fx}" y="${fy-20}" width="${fw}" height="14" fill="url(#ed-${id})" opacity="0.24"/>
     </g>
     ${corners}
   </g>`;
@@ -393,8 +504,8 @@ const widgets={
   hero(c,D,t){
     const name=(c.name||c.user||'CREATOR').slice(0,11);
     const k=Math.min(10,Math.floor(540/(name.length*8)));
-    const pMode=c.portraitStyle||'morph', cSet=c.charSet||'symbols';
-    const port=renderPortrait(c.portrait,t,38,44,28,32,7,pMode,cSet,'hero');
+    const pMode=c.portraitStyle||'clear_morph', cSet=c.charSet||'symbols';
+    const port=renderPortrait(c.portrait,t,38,44,28,32,7,pMode,cSet,'hero',c.portraitImg);
     const x=282;
     const say=(c.texts&&c.texts.length?c.texts:[c.tagline||'Developer & Creator']).slice(0,3);
     const badge=c.location?`● ${c.location.toUpperCase()}`:'● AVAILABLE';
@@ -414,10 +525,10 @@ const widgets={
 
   // 2. PORTRAIT STUDIO (Dedicated morphing special-char <-> square portrait)
   portrait(c,D,t){
-    const pMode=c.portraitStyle||'morph', cSet=c.charSet||'symbols';
-    const port=renderPortrait(c.portrait,t,44,58,34,36,6.8,pMode,cSet,'pstudio');
+    const pMode=c.portraitStyle||'clear_morph', cSet=c.charSet||'symbols';
+    const port=renderPortrait(c.portrait,t,44,58,34,36,6.8,pMode,cSet,'pstudio',c.portraitImg);
     const rx=330;
-    const modeLabel={morph:'SQUARES ⇄ GLYPHS',squares:'PIXEL MOSAIC',chars:'SPECIAL GLYPHS',halftone:'HALFTONE DOTS'}[pMode]||'MORPH';
+    const modeLabel={clear_morph:'CLEAR ⇄ GLYPHS',photo_frame:'CLEAR PHOTO',random:'AUTO CYCLE',morph:'SQUARES ⇄ GLYPHS',squares:'PIXEL MOSAIC',chars:'SPECIAL GLYPHS',halftone:'HALFTONE DOTS'}[pMode]||'MORPH';
     const chips=getStackList(c).slice(0,4).map((s,i)=>rect(rx,196+i*27,180,22,t.bg,`rx="6" stroke="${t.line}"`)+langLogo(s,rx+5,199+i*27,16,t)+tx(rx+28,211+i*27,s.slice(0,16),t.fg,11)).join('');
     return card(340,t,'portrait // morph studio',
       port
@@ -475,29 +586,29 @@ const widgets={
       + rect(34,234,832,3,t.line,'rx="2"') + rect(34,234,832,3,'url(#ac-show)','rx="2" class="gr"'),{id:'show'});
   },
 
-  // 5. DISCORD LIVE
+  // 5. DISCORD LIVE (balanced 220px height to align cleanly with paired 2-col cards!)
   discord(c,D,t){
     const d=D.discord;
-    if(!d) return card(186,t,'discord presence',
-      `<circle cx="96" cy="110" r="38" fill="${t.bg}" stroke="${t.line}" stroke-width="2"/>`
-      + `<circle cx="96" cy="110" r="44" fill="none" stroke="${t.ac}" stroke-width="1.4" stroke-dasharray="6 6" class="spin"/>`
-      + tx(96,116,'D',t.ac,28,'text-anchor="middle" font-weight="800"')
-      + tx(168,94,'Connect your Discord ID',t.fg,22,'font-weight="700"')
-      + tx(168,122,'Join discord.gg/lanyard & paste your user ID',t.dim,14)
-      + rect(168,136,120,24,t.bg,`rx="12" stroke="${t.line}"`)+`<circle cx="184" cy="148" r="4" fill="#80848e" class="sh"/>`+tx(198,152,'OFFLINE',t.dim,11,'font-weight="700"'),
+    if(!d) return card(220,t,'discord presence',
+      `<circle cx="102" cy="126" r="42" fill="${t.bg}" stroke="${t.line}" stroke-width="2"/>`
+      + `<circle cx="102" cy="126" r="50" fill="none" stroke="${t.ac}" stroke-width="1.4" stroke-dasharray="6 6" class="spin"/>`
+      + tx(102,134,'D',t.ac,32,'text-anchor="middle" font-weight="800"')
+      + tx(184,106,'Connect your Discord ID',t.fg,24,'font-weight="700"')
+      + tx(184,136,'Join discord.gg/lanyard & paste your user ID',t.dim,15)
+      + rect(184,154,130,28,t.bg,`rx="14" stroke="${t.line}"`)+`<circle cx="202" cy="168" r="4" fill="#80848e" class="sh"/>`+tx(216,172,'OFFLINE',t.dim,11,'font-weight="700"'),
       {id:'discord',badge:'LANYARD'}
     );
     const img=(u,x,y,z,r)=>u?`<clipPath id="dc-${x}"><rect x="${x}" y="${y}" width="${z}" height="${z}" rx="${r}"/></clipPath><image href="${e(u)}" x="${x}" y="${y}" width="${z}" height="${z}" clip-path="url(#dc-${x})"/>`:'';
     const col={online:'#3ba55d',idle:'#faa81a',dnd:'#ed4245'}[d.status]||'#80848e', cut=v=>String(v||'').slice(0,42);
-    return card(186,t,'discord presence',
-      `<circle cx="76" cy="108" r="52" fill="none" stroke="${col}" stroke-width="2" class="pulse-ring"/>`
-      + (d.avatar?img(d.avatar,28,60,96,48):`<circle cx="76" cy="108" r="48" fill="${t.bg}"/>`)
-      + rect(100,132,22,22,col,'rx="11" class="sh" stroke="#000" stroke-width="2"')
-      + img(d.large,160,54,108,14)
-      + tx(296,82,cut(d.name),t.fg,26,'font-weight="800"')
-      + tx(296,112,cut(d.title||d.status),t.ac,17,'font-weight="700"')
-      + tx(296,138,cut(d.details),t.dim,14)
-      + tx(296,160,cut(d.state),t.dim,13),
+    return card(220,t,'discord presence',
+      `<circle cx="84" cy="124" r="56" fill="none" stroke="${col}" stroke-width="2" class="pulse-ring"/>`
+      + (d.avatar?img(d.avatar,32,72,104,52):`<circle cx="84" cy="124" r="52" fill="${t.bg}"/>`)
+      + rect(108,148,24,24,col,'rx="12" class="sh" stroke="#000" stroke-width="2"')
+      + img(d.large,168,66,116,16)
+      + tx(312,98,cut(d.name),t.fg,28,'font-weight="800"')
+      + tx(312,130,cut(d.title||d.status),t.ac,18,'font-weight="700"')
+      + tx(312,158,cut(d.details),t.dim,15)
+      + tx(312,182,cut(d.state),t.dim,14),
       {id:'discord',badge:String(d.status||'LIVE').toUpperCase()}
     );
   },
@@ -878,8 +989,277 @@ const widgets={
       + `<circle cx="140" cy="44" r="3" fill="${t.ac}" class="float"/><circle cx="760" cy="38" r="2.5" fill="${t.ac2||t.ac}" class="sh"/>`,
       {id:'footer'}
     );
+  },
+
+  // 29. DEV ID BADGE
+  id_card(c,D,t){
+    const port=renderPortrait(c.portrait,t,46,66,22,22,6.2,c.portraitStyle||'clear_morph',c.charSet||'symbols','idcard',c.portraitImg);
+    let qr='';for(let r=0;r<5;r++)for(let col=0;col<5;col++)if((r*7+col*3+hashStr(c.user))%2===0)qr+=rect(778+col*13,128+r*13,10,10,t.ac,'rx="2" opacity="0.85"');
+    return card(240,t,'developer access // id',
+      port
+      + tx(226,88,(c.name||c.user).toUpperCase().slice(0,18),t.fg,30,'font-weight="900" letter-spacing="1"')
+      + tx(226,114,'@'+(c.user||'creator'),t.ac,15,'font-weight="700"')
+      + tx(226,144,(c.tagline||'Full-stack creator').slice(0,40),t.dim,14)
+      + rect(226,164,170,28,t.bg,`rx="14" stroke="${t.ac}" stroke-opacity=".5"`)+`<circle cx="242" cy="178" r="4" fill="${t.ac}" class="sh"/>`+tx(256,182,'VERIFIED DEV',t.ac,11,'font-weight="700" letter-spacing="0.8"')
+      + tx(226,214,`ID: ${hashStr(c.user).toString(16).toUpperCase().padStart(8,'0')}`,t.dim,11,'letter-spacing="1.2"')
+      + rect(770,120,82,82,t.bg,`rx="10" stroke="${t.line}"`)+qr,
+      {id:'id_card',badge:'PASS'}
+    );
+  },
+
+  // 30. METRICS RIBBON
+  metrics_bar(c,D,t){
+    const items=[['REPOS',D.repos||0],['STARS',D.stars||0],['FOLLOWERS',D.followers||0],['LANGS',getTopLangs(D,10).length]];
+    return card(126,t,'',items.map(([l,v],i)=>{
+      const x=34+i*214;
+      return (i?`<line x1="${x-12}" y1="30" x2="${x-12}" y2="96" stroke="${t.line}"/>`:'')
+        + tx(x+90,62,v,t.fg,34,'text-anchor="middle" font-weight="900"')
+        + tx(x+90,88,l,t.dim,11,'text-anchor="middle" font-weight="700" letter-spacing="1.4"')
+        + rect(x+60,98,60,3,t.ac,'rx="1.5" class="gr"');
+    }).join(''),{id:'metrics_bar'});
+  },
+
+  // 31. COMMIT WAVEFORM
+  commit_pulse(c,D,t){
+    const weeks=(D.weeks||[]).slice(-32);
+    const vals=weeks.map(w=>w.reduce((a,b)=>a+b,0));
+    const max=Math.max(1,...vals);
+    const pts=vals.map((v,i)=>`${(36+i*(828/Math.max(1,vals.length-1))).toFixed(1)},${(162-v/max*96).toFixed(1)}`).join(' ');
+    const area=`36,172 ${pts} 864,172`;
+    return card(200,t,'commit waveform // pulse',
+      `<polygon points="${area}" fill="${t.ac}" opacity="0.12"/>`
+      + `<polyline points="${pts}" fill="none" stroke="${t.ac}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="draw" stroke-dasharray="1400"/>`
+      + vals.map((v,i)=>v===max?`<circle cx="${(36+i*(828/Math.max(1,vals.length-1))).toFixed(1)}" cy="${(162-v/max*96).toFixed(1)}" r="6" fill="${t.ac}" class="pulse-ring"/>`:'').join('')
+      + `<line x1="36" y1="172" x2="864" y2="172" stroke="${t.line}"/>`,
+      {id:'commit_pulse',badge:'PULSE'}
+    );
+  },
+
+  // 32. CONCENTRIC RINGS
+  focus_ring(c,D,t){
+    const rings=[['CODE',96,0.88,t.ac],['DESIGN',74,0.78,t.ac2||t.ac],['SHIP',52,0.92,t.fg]];
+    const cx=175, cy=132;
+    return card(240,t,'focus rings',
+      rings.map(([l,r,f,col],i)=>{
+        const circ=2*Math.PI*r, off=(circ*(1-f)).toFixed(1);
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${t.line}" stroke-width="14"/>`
+          + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 ${cx} ${cy})" class="draw"/>`
+          + tx(360,96+i*44,l,t.dim,13,'font-weight="700" letter-spacing="1"')
+          + tx(540,96+i*44,Math.round(f*100)+'%',t.fg,24,'font-weight="800"')
+          + rect(630,84+i*44,210,8,t.line,'rx="4"')+rect(630,84+i*44,210*f,8,col,'rx="4" class="gr"');
+      }).join(''),
+      {id:'focus_ring',badge:'RINGS'}
+    );
+  },
+
+  // 33. MINI CALENDAR
+  calendar_mini(c,D,t){
+    const weeks=(D.weeks||[]).slice(-16), max=Math.max(1,...weeks.flat());
+    return card(210,t,'recent 16 weeks',
+      weeks.map((w,x)=>w.map((n,y)=>rect(44+x*51,58+y*19,42,13,n?t.ac:t.line,`rx="3" class="f" ${dl((x+y)*.02)} opacity="${n?(0.28+0.72*n/max).toFixed(2):0.35}"`)).join('')).join(''),
+      {id:'calendar_mini',badge:'16W'}
+    );
+  },
+
+  // 34. SKILLS BARS V2 (modern replacement for old skills.svg!)
+  skills_bars(c,D,t){
+    const s=getStackList(c).slice(0,5);
+    return card(240,t,'skills // proficiency',s.map((n,i)=>{
+      const pct=94-i*7, y=58+i*35, col=seriesColor(n,i,t);
+      return langLogo(n,32,y-2,22,t)+tx(64,y+14,n.slice(0,14),t.fg,14,'font-weight="600"')
+        + rect(220,y+4,560,9,t.line,'rx="4.5"')+rect(220,y+4,560*pct/100,9,col,`rx="4.5" class="gr" ${dl(i*0.1)}`)
+        + tx(864,y+14,pct+'%',t.dim,13,'text-anchor="end" font-weight="700"');
+    }).join(''),{id:'skills_bars',badge:'SKILLS'});
+  },
+
+  // 35. LOGO PILLS
+  skills_pills(c,D,t){
+    const s=getStackList(c).slice(0,10);
+    return card(190,t,'toolbox // logos',s.map((n,i)=>{
+      const x=28+(i%5)*170, y=58+Math.floor(i/5)*58;
+      return `<g class="in" ${dl(i*0.06)}>${rect(x,y,158,44,t.bg,`rx="22" stroke="${t.line}"`)}${langLogo(n,x+10,y+10,24,t)}${tx(x+44,y+27,n.slice(0,11),t.fg,13,'font-weight="600"')}</g>`;
+    }).join(''),{id:'skills_pills',badge:'STACK'});
+  },
+
+  // 36. DEV ROADMAP
+  roadmap(c,D,t){
+    const goals=[['Profile Studio v2','DONE',1],['Custom SVG Animations','ACTIVE',0.82],['Open Source Tooling','NEXT',0.45],['AI Workflow Kit','PLANNED',0.2]];
+    return card(230,t,'roadmap // focus',goals.map(([g,st,p],i)=>{
+      const y=60+i*40;
+      return rect(32,y,836,30,t.bg,`rx="8" stroke="${t.line}"`)
+        + `<circle cx="52" cy="${y+15}" r="5" fill="${p===1?t.ac:t.line}" ${p===0.82?'class="sh"':''}/>`
+        + tx(68,y+20,g,t.fg,13,'font-weight="600"')
+        + rect(560,y+11,200,8,t.line,'rx="4"')+rect(560,y+11,200*p,8,t.ac,'rx="4" class="gr"')
+        + tx(852,y+20,st,t.ac,11,'text-anchor="end" font-weight="700"');
+    }).join(''),{id:'roadmap',badge:'GOALS'});
+  },
+
+  // 37. NOW BUILDING
+  now_building(c,D,t){
+    const p=getLatest(D,1)[0];
+    return card(220,t,'currently building',
+      `<circle cx="62" cy="118" r="24" fill="none" stroke="${t.ac}" stroke-width="2" class="pulse-ring"/>`
+      + langLogo(p.lang||'JavaScript',42,98,40,t)
+      + tx(108,108,p.name.slice(0,28),t.fg,30,'font-weight="900"')
+      + tx(108,136,`Active development • ${p.days?p.days+'d since push':'updated today'}`,t.dim,14)
+      + rect(42,168,816,10,t.line,'rx="5"')+rect(42,168,620,10,'url(#ac-now_building)','rx="5" class="gr"')
+      + tx(42,196,'BUILD PROGRESS',t.dim,11,'font-weight="700" letter-spacing="1"')
+      + tx(858,196,'76%',t.ac,12,'text-anchor="end" font-weight="800"'),
+      {id:'now_building',badge:'SHIPPING'}
+    );
+  },
+
+  // 38. TECH ORBIT
+  tech_orbit(c,D,t){
+    const cx=450, cy=150, s=getStackList(c).slice(0,6);
+    const orbit=s.map((n,i)=>{
+      const a=(i*360/s.length)*Math.PI/180, x=cx+Math.cos(a)*102-16, y=cy+Math.sin(a)*82-16;
+      return langLogo(n,x,y,32,t);
+    }).join('');
+    return card(280,t,'tech orbit',
+      `<ellipse cx="${cx}" cy="${cy}" rx="102" ry="82" fill="none" stroke="${t.line}" stroke-width="1.5" class="stroke-pulse"/>`
+      + `<ellipse cx="${cx}" cy="${cy}" rx="154" ry="98" fill="none" stroke="${t.line}" stroke-width="1" stroke-dasharray="4 8" opacity="0.6"/>`
+      + `<circle cx="${cx}" cy="${cy}" r="36" fill="${t.bg}" stroke="${t.ac}" stroke-width="2"/>`
+      + tx(cx,cy+7,(c.name||c.user).slice(0,2).toUpperCase(),t.fg,22,'text-anchor="middle" font-weight="900"')
+      + orbit,
+      {id:'tech_orbit',badge:'ORBIT'}
+    );
+  },
+
+  // 39. BINARY WAVE
+  binary_wave(c,D,t){
+    let out='';
+    for(let x=0;x<42;x++)for(let y=0;y<4;y++){
+      const bit=((x+y)%3===0)?'1':'0';
+      out+=tx(42+x*19.8,66+y*22,bit,((x+y)%5===0)?t.ac:t.dim,13,`text-anchor="middle" class="sh" ${dl((x*0.04)+(y*0.1))} opacity="${((x+y)%5===0)?0.95:0.3}"`);
+    }
+    return card(160,t,'binary signal',out,{id:'binary_wave',badge:'0101'});
+  },
+
+  // 40. AUDIO SPECTRUM
+  sound_bars(c,D,t){
+    let bars='';
+    for(let i=0;i<36;i++){
+      const h=20+Math.abs(Math.sin(i*0.45))*68;
+      bars+=rect(40+i*22.8,136-h,12,h,i%3===0?t.ac:t.dim,`rx="6" class="eq" ${dl(i*0.07)} opacity="${i%3===0?0.95:0.45}"`);
+    }
+    return card(168,t,'spectrum // ambient',bars,{id:'sound_bars',badge:'AUDIO'});
+  },
+
+  // 41. COMPACT STATS (220px tall, pairs cleanly with discord!)
+  mini_stats(c,D,t){
+    return card(220,t,'snapshot',
+      tx(36,96,D.repos||0,t.fg,48,'font-weight="900"')+tx(36,120,'REPOSITORIES',t.dim,11,'font-weight="700" letter-spacing="1"')
+      + tx(320,96,D.stars||0,t.ac,48,'font-weight="900"')+tx(320,120,'TOTAL STARS',t.dim,11,'font-weight="700" letter-spacing="1"')
+      + tx(610,96,D.followers||0,t.fg,48,'font-weight="900"')+tx(610,120,'FOLLOWERS',t.dim,11,'font-weight="700" letter-spacing="1"')
+      + rect(36,154,828,6,t.line,'rx="3"')+rect(36,154,640,6,'url(#ac-mini_stats)','rx="3" class="gr"')
+      + tx(36,184,`@${c.user} • Active open-source developer`,t.dim,13),
+      {id:'mini_stats',badge:'STATS'}
+    );
+  },
+
+  // 42. PINNED DUO
+  pinned_duo(c,D,t){
+    const top=getLatest(D,2);
+    return card(200,t,'pinned repositories',top.map((p,i)=>{
+      const x=28+i*428;
+      return rect(x,54,416,124,t.bg,`rx="14" stroke="${t.line}"`)
+        + langLogo(p.lang||'JavaScript',x+20,76,30,t)
+        + tx(x+62,92,p.name.slice(0,22),t.fg,19,'font-weight="800"')
+        + tx(x+62,114,p.lang||'Code',t.dim,13)
+        + tx(x+20,152,`★ ${p.stars||18} stars`,t.ac,13,'font-weight="700"')
+        + tx(x+394,152,p.days?p.days+'d ago':'today',t.dim,12,'text-anchor="end"');
+    }).join(''),{id:'pinned_duo',badge:'TOP 2'});
+  },
+
+  // 43. TROPHY SHELF
+  trophy_row(c,D,t){
+    const tr=[['★','STARS',D.stars||0],['◈','REPOS',D.repos||0],['◉','FOLLOW',D.followers||0],['◆','LANGS',getTopLangs(D,9).length]];
+    return card(186,t,'milestones',tr.map(([sym,l,v],i)=>{
+      const x=28+i*214;
+      return rect(x,54,202,108,t.bg,`rx="14" stroke="${t.line}"`)
+        + tx(x+101,88,sym,t.ac,26,'text-anchor="middle" class="sh"')
+        + tx(x+101,122,v,t.fg,24,'text-anchor="middle" font-weight="900"')
+        + tx(x+101,144,l,t.dim,11,'text-anchor="middle" font-weight="700" letter-spacing="1.2"');
+    }).join(''),{id:'trophy_row',badge:'RANK'});
+  },
+
+  // 44. GIT BRANCHES
+  git_branch(c,D,t){
+    return card(210,t,'git graph // flow',
+      `<path d="M90 96 H810" stroke="${t.ac}" stroke-width="3" fill="none"/>`
+      + `<path d="M220 96 C260 96 270 148 320 148 H580 C630 148 640 96 680 96" stroke="${t.dim}" stroke-width="2.5" fill="none" class="stroke-pulse"/>`
+      + [[90,96,'init'],[220,96,'main'],[390,148,'feat/ui'],[530,148,'morph'],[680,96,'merge'],[810,96,'v2.0']].map(([x,y,l],i)=>
+        `<circle cx="${x}" cy="${y}" r="9" fill="${t.card}" stroke="${i===5?t.ac:t.fg}" stroke-width="3" ${i===5?'class="sh"':''}/>`
+        + tx(x,y+(y>100?28:-18),l,i===5?t.ac:t.dim,12,'text-anchor="middle" font-weight="700"')
+      ).join(''),
+      {id:'git_branch',badge:'FLOW'}
+    );
+  },
+
+  // 45. OPEN BEACON
+  availability(c,D,t){
+    return card(200,t,'availability',
+      `<circle cx="110" cy="116" r="34" fill="none" stroke="${t.ac}" stroke-width="2.5" class="pulse-ring"/>`
+      + `<circle cx="110" cy="116" r="14" fill="${t.ac}" class="sh"/>`
+      + tx(184,108,'Open for Collaboration',t.fg,30,'font-weight="900"')
+      + tx(184,140,'Freelance • Open Source • Creative Dev',t.dim,15)
+      + tx(184,168,'Response time: usually < 24h',t.ac,12,'font-weight="700"'),
+      {id:'availability',badge:'OPEN'}
+    );
+  },
+
+  // 46. CONTACT CARD
+  contact_card(c,D,t){
+    return card(220,t,'contact card',
+      rect(34,58,832,134,t.bg,`rx="14" stroke="${t.line}"`)
+      + tx(62,102,(c.name||c.user).toUpperCase().slice(0,22),t.fg,30,'font-weight="900" letter-spacing="1"')
+      + tx(62,132,(c.tagline||'Developer & Creator').slice(0,48),t.dim,14)
+      + tx(62,166,`github.com/${c.user}`,t.ac,14,'font-weight="700"')
+      + tx(840,102,c.location||'Remote',t.dim,14,'text-anchor="end"')
+      + tx(840,166,c.discord?'Discord Linked':'DM on GitHub',t.dim,13,'text-anchor="end"'),
+      {id:'contact_card',badge:'INFO'}
+    );
+  },
+
+  // 47. PROFILE CODE SNIPPET
+  code_snippet(c,D,t){
+    const lines=[
+      ['const',` dev = {`],
+      ['  name:',` "${c.name||c.user}",`],
+      ['  role:',` "${(c.tagline||'Creator').slice(0,30)}",`],
+      ['  stack:',` [${getStackList(c).slice(0,3).map(s=>`"${s}"`).join(', ')}],`],
+      ['  loc:',` "${c.location||'Earth'}"`]
+    ];
+    return card(240,t,'profile.config.js',
+      lines.map(([k,v],i)=>tx(42,76+i*30,k,t.ac,14,'font-weight="700"')+tx(118,76+i*30,v,t.fg,14)).join('')
+      + tx(42,226,'};',t.dim,14),
+      {id:'code_snippet',badge:'CODE'}
+    );
+  },
+
+  // 48. GLOW DIVIDER
+  divider_glow(c,D,t){
+    return card(84,t,'',
+      `<line x1="60" y1="42" x2="840" y2="42" stroke="${t.line}" stroke-width="2"/>`
+      + rect(240,40,420,4,'url(#ac-divider_glow)','rx="2" class="gr"')
+      + `<polygon points="450,30 462,42 450,54 438,42" fill="${t.ac}" class="sh"/>`,
+      {id:'divider_glow'}
+    );
   }
 };
+
+// Pad an SVG cleanly to match a target height (strict equal heights for 2-column rows!)
+function matchSvgHeight(svgStr,targetH,t){
+  const m=svgStr.match(/viewBox="0 0 900 (\d+(?:\.\d+)?)"/);
+  if(!m) return svgStr;
+  const h=parseFloat(m[1]);
+  if(!targetH||h>=targetH-0.5) return svgStr;
+  const padY=((targetH-h)/2).toFixed(1);
+  const bg=t?t.card:'#0f0f12', ln=t?t.line:'#27272e';
+  const inner=svgStr.replace(/width="900" height="[^"]+" viewBox="0 0 900 [^"]+"/,'width="900" height="'+targetH+'" viewBox="0 0 900 '+targetH+'"');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${targetH}" viewBox="0 0 900 ${targetH}">${rect(1,1,898,targetH-2,bg,`rx="18" stroke="${ln}" stroke-width="1.2"`)}<svg x="0" y="${padY}" width="900" height="${h}" viewBox="0 0 900 ${h}">${inner.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></svg>`;
+}
 
 // Balanced random row layout generator (every row is strictly 1 or 2 columns summing to 100%)
 function generateRowPlan(count,mode='mixed',seed){
@@ -989,11 +1369,11 @@ for(const n in widgets){
   wrapped[n]=(c,D)=>{
     const base=THEMES[c.theme]||THEMES.mono;
     const isCustom=!!(c.accent&&c.accent.toLowerCase()!==base.ac.toLowerCase());
-    const t={...base,...(isCustom?{ac:c.accent,mono:0}:{}),off:c.anim===false,gloss:c.gloss!==false,sp:speedMul(c)};
+    const t={...base,...(isCustom?{ac:c.accent,mono:0}:{}),off:c.anim===false,gloss:c.gloss!==false,sp:speedMul(c),animStyle:c.animStyle||'gloss'};
     return widgets[n](c,D,t);
   };
 }
 
-root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown};
+root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight};
 if(typeof module!=='undefined') module.exports=root.Pixel;
 })(typeof window!=='undefined'?window:globalThis);

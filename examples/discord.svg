@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="186" viewBox="0 0 900 186" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <defs>
-  <clipPath id="cp-discord"><rect x="1.0" y="1.0" width="898.0" height="184.0" fill="#000" rx="18"/></clipPath>
+  <clipPath id="cp-discord"><rect x="1.0" y="1.0" width="898.0" height="218.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-discord" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#17171c"/>
     <stop offset="100%" stop-color="#0f0f12"/>
@@ -66,20 +66,41 @@
   @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
   .scan{animation:scan 4.80s linear infinite}
   @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
+  .fx-breathe{transform-box:fill-box;transform-origin:center;animation:fxb 5.20s ease-in-out infinite}
+  @keyframes fxb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.92;transform:scale(.992)}}
+  .fx-float{animation:fxf 4.80s ease-in-out infinite}
+  @keyframes fxf{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .fx-glitch{animation:fxg 6.20s steps(1) infinite}
+  @keyframes fxg{0%,92%,100%{transform:translateX(0)}93%{transform:translateX(3px)}95%{transform:translateX(-2px)}97%{transform:translateX(1px)}}
+  .neon-run{animation:nrun 4.60s linear infinite}
+  @keyframes nrun{to{stroke-dashoffset:-1040}}
+  .cyc-1{animation:c1 9.60s ease-in-out infinite}
+  @keyframes c1{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+  .cyc-2{animation:c2 9.60s ease-in-out infinite}
+  @keyframes c2{0%,28%{opacity:0}34%,62%{opacity:1}68%,100%{opacity:0}}
+  .cyc-3{animation:c3 9.60s ease-in-out infinite}
+  @keyframes c3{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:orbccw 14.00s linear infinite}
+  @keyframes orbccw{to{transform:rotate(-360deg)}}
+  .stroke-pulse{stroke-dasharray:8 6;animation:spulse 2.40s linear infinite}
+  @keyframes spulse{to{stroke-dashoffset:-28}}
   
-  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch{opacity:0!important}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
-<rect x="1.0" y="1.0" width="898.0" height="184.0" fill="url(#bg-discord)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<g class="fx-neon">
+<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-discord)" rx="18" stroke="#27272e" stroke-width="1.2"/>
 <g clip-path="url(#cp-discord)">
-  <rect x="0.0" y="0.0" width="900.0" height="186.0" fill="url(#aw-discord)" />
-  <rect x="0.0" y="0.0" width="900.0" height="186.0" fill="url(#aw2-discord)" />
+  <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw-discord)" />
+  <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw2-discord)" />
   <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">discord presence</text>
   <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">LANYARD</text>
-  <circle cx="96" cy="110" r="38" fill="#070708" stroke="#27272e" stroke-width="2"/><circle cx="96" cy="110" r="44" fill="none" stroke="#f4f4f5" stroke-width="1.4" stroke-dasharray="6 6" class="spin"/><text x="96.0" y="116.0" fill="#f4f4f5" font-size="28" text-anchor="middle" font-weight="800">D</text><text x="168.0" y="94.0" fill="#f4f4f5" font-size="22" font-weight="700">Connect your Discord ID</text><text x="168.0" y="122.0" fill="#8a8a95" font-size="14" >Join discord.gg/lanyard &amp; paste your user ID</text><rect x="168.0" y="136.0" width="120.0" height="24.0" fill="#070708" rx="12" stroke="#27272e"/><circle cx="184" cy="148" r="4" fill="#80848e" class="sh"/><text x="198.0" y="152.0" fill="#8a8a95" font-size="11" font-weight="700">OFFLINE</text>
+  <circle cx="102" cy="126" r="42" fill="#070708" stroke="#27272e" stroke-width="2"/><circle cx="102" cy="126" r="50" fill="none" stroke="#f4f4f5" stroke-width="1.4" stroke-dasharray="6 6" class="spin"/><text x="102.0" y="134.0" fill="#f4f4f5" font-size="32" text-anchor="middle" font-weight="800">D</text><text x="184.0" y="106.0" fill="#f4f4f5" font-size="24" font-weight="700">Connect your Discord ID</text><text x="184.0" y="136.0" fill="#8a8a95" font-size="15" >Join discord.gg/lanyard &amp; paste your user ID</text><rect x="184.0" y="154.0" width="130.0" height="28.0" fill="#070708" rx="14" stroke="#27272e"/><circle cx="202" cy="168" r="4" fill="#80848e" class="sh"/><text x="216.0" y="172.0" fill="#8a8a95" font-size="11" font-weight="700">OFFLINE</text>
 </g>
 
     <g clip-path="url(#cp-discord)" pointer-events="none">
-      <rect class="gloss-beam" x="-260" y="-40" width="180" height="266" fill="url(#gl-discord)" transform="skewX(-22)"/>
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="300" fill="url(#gl-discord)" transform="skewX(-22)"/>
       <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-discord)" opacity="0.9"/>
+      <rect x="1.5" y="1.5" width="897" height="217" rx="18" fill="none" stroke="#f4f4f5" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
     </g>
+</g>
 </svg>

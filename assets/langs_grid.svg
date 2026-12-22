@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="142" viewBox="0 0 900 142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="218" viewBox="0 0 900 218" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <defs>
-  <clipPath id="cp-langs_grid"><rect x="1.0" y="1.0" width="898.0" height="140.0" fill="#000" rx="18"/></clipPath>
+  <clipPath id="cp-langs_grid"><rect x="1.0" y="1.0" width="898.0" height="216.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-langs_grid" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#17171c"/>
     <stop offset="100%" stop-color="#0f0f12"/>
@@ -66,20 +66,41 @@
   @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
   .scan{animation:scan 4.80s linear infinite}
   @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
+  .fx-breathe{transform-box:fill-box;transform-origin:center;animation:fxb 5.20s ease-in-out infinite}
+  @keyframes fxb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.92;transform:scale(.992)}}
+  .fx-float{animation:fxf 4.80s ease-in-out infinite}
+  @keyframes fxf{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .fx-glitch{animation:fxg 6.20s steps(1) infinite}
+  @keyframes fxg{0%,92%,100%{transform:translateX(0)}93%{transform:translateX(3px)}95%{transform:translateX(-2px)}97%{transform:translateX(1px)}}
+  .neon-run{animation:nrun 4.60s linear infinite}
+  @keyframes nrun{to{stroke-dashoffset:-1040}}
+  .cyc-1{animation:c1 9.60s ease-in-out infinite}
+  @keyframes c1{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+  .cyc-2{animation:c2 9.60s ease-in-out infinite}
+  @keyframes c2{0%,28%{opacity:0}34%,62%{opacity:1}68%,100%{opacity:0}}
+  .cyc-3{animation:c3 9.60s ease-in-out infinite}
+  @keyframes c3{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:orbccw 14.00s linear infinite}
+  @keyframes orbccw{to{transform:rotate(-360deg)}}
+  .stroke-pulse{stroke-dasharray:8 6;animation:spulse 2.40s linear infinite}
+  @keyframes spulse{to{stroke-dashoffset:-28}}
   
-  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch{opacity:0!important}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
-<rect x="1.0" y="1.0" width="898.0" height="140.0" fill="url(#bg-langs_grid)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<g class="fx-neon">
+<rect x="1.0" y="1.0" width="898.0" height="216.0" fill="url(#bg-langs_grid)" rx="18" stroke="#27272e" stroke-width="1.2"/>
 <g clip-path="url(#cp-langs_grid)">
-  <rect x="0.0" y="0.0" width="900.0" height="142.0" fill="url(#aw-langs_grid)" />
-  <rect x="0.0" y="0.0" width="900.0" height="142.0" fill="url(#aw2-langs_grid)" />
+  <rect x="0.0" y="0.0" width="900.0" height="218.0" fill="url(#aw-langs_grid)" />
+  <rect x="0.0" y="0.0" width="900.0" height="218.0" fill="url(#aw2-langs_grid)" />
   <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">languages // icon grid</text>
   <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">LOGOS</text>
-  <g class="in" style="animation-delay:0.00s"><rect x="28.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><g transform="translate(42.0,70.0) scale(1.333)"><polygon points="4,3 20,3 18.5,18.5 12,21 5.5,18.5" fill="#E34F26"/><polygon points="12,4.5 18.3,4.5 17.1,17.3 12,19" fill="#EF652A"/><path d="M7.5 7.5h9l-.3 2.5H10l.2 2h5.8l-.5 4.8L12 18l-3.5-1.2-.2-2.6h2.2l.1 1 1.4.5 1.4-.5.2-1.4H8.2z" fill="#fff"/></g></g><text x="86.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">HTML</text><text x="86.0" y="102.0" fill="#f4f4f5" font-size="12" font-weight="700">67.4%</text></g><g class="in" style="animation-delay:0.09s"><rect x="242.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="256.0" y="70.0" width="32.0" height="32.0" fill="#3178C6" rx="7.68"/><text x="283.5" y="96.2" fill="#ffffff" font-size="15" text-anchor="end" font-weight="800">TS</text></g><text x="300.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">TypeScript</text><text x="300.0" y="102.0" fill="#d4d4d8" font-size="12" font-weight="700">27.4%</text></g><g class="in" style="animation-delay:0.18s"><rect x="456.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="470.0" y="70.0" width="32.0" height="32.0" fill="#F7DF1E" rx="7.68"/><text x="497.5" y="96.2" fill="#18181b" font-size="15" text-anchor="end" font-weight="800">JS</text></g><text x="514.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">JavaScript</text><text x="514.0" y="102.0" fill="#a1a1aa" font-size="12" font-weight="700">4.1%</text></g><g class="in" style="animation-delay:0.27s"><rect x="670.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><ellipse cx="700" cy="86" rx="15.5" ry="11.5" fill="#777BB4"/><text x="700.0" y="90.5" fill="#ffffff" font-size="9" text-anchor="middle" font-weight="800">PHP</text></g><text x="728.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">PHP</text><text x="728.0" y="102.0" fill="#71717a" font-size="12" font-weight="700">1.1%</text></g>
+  <g class="in" style="animation-delay:0.00s"><rect x="28.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><g transform="translate(42.0,70.0) scale(1.333)"><path d="M11.9 3C8.2 3 8.5 4.6 8.5 4.6v1.7h3.5v.5H7S4.5 6.5 4.5 10.2s2.2 3.5 2.2 3.5H8v-1.7s-.1-2.2 2.2-2.2h3.7s2.1 0 2.1-2V5.3S16.3 3 11.9 3zm-2 1.3a.7.7 0 110 1.4.7.7 0 010-1.4z" fill="#3776AB"/><path d="M12.1 21c3.7 0 3.4-1.6 3.4-1.6v-1.7H12v-.5h5s2.5.3 2.5-3.4-2.2-3.5-2.2-3.5H16V12s.1 2.2-2.2 2.2h-3.7s-2.1 0-2.1 2v2.5S7.7 21 12.1 21zm2-1.3a.7.7 0 110-1.4.7.7 0 010 1.4z" fill="#FFD43B"/></g></g><text x="86.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">Python</text><text x="86.0" y="102.0" fill="#f4f4f5" font-size="12" font-weight="700">38.7%</text></g><g class="in" style="animation-delay:0.09s"><rect x="242.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="256.0" y="70.0" width="32.0" height="32.0" fill="#F7DF1E" rx="7.68"/><text x="283.5" y="96.2" fill="#18181b" font-size="15" text-anchor="end" font-weight="800">JS</text></g><text x="300.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">JavaScript</text><text x="300.0" y="102.0" fill="#d4d4d8" font-size="12" font-weight="700">25.8%</text></g><g class="in" style="animation-delay:0.18s"><rect x="456.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="470.0" y="70.0" width="32.0" height="32.0" fill="#3178C6" rx="7.68"/><text x="497.5" y="96.2" fill="#ffffff" font-size="15" text-anchor="end" font-weight="800">TS</text></g><text x="514.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">TypeScript</text><text x="514.0" y="102.0" fill="#a1a1aa" font-size="12" font-weight="700">17.7%</text></g><g class="in" style="animation-delay:0.27s"><rect x="670.0" y="54.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><g transform="translate(684.0,70.0) scale(1.333)"><polygon points="4,3 20,3 18.5,18.5 12,21 5.5,18.5" fill="#E34F26"/><polygon points="12,4.5 18.3,4.5 17.1,17.3 12,19" fill="#EF652A"/><path d="M7.5 7.5h9l-.3 2.5H10l.2 2h5.8l-.5 4.8L12 18l-3.5-1.2-.2-2.6h2.2l.1 1 1.4.5 1.4-.5.2-1.4H8.2z" fill="#fff"/></g></g><text x="728.0" y="84.0" fill="#f4f4f5" font-size="14" font-weight="700">HTML</text><text x="728.0" y="102.0" fill="#71717a" font-size="12" font-weight="700">8.1%</text></g><g class="in" style="animation-delay:0.36s"><rect x="28.0" y="130.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><g transform="translate(42.0,146.0) scale(1.333)"><polygon points="4,3 20,3 18.5,18.5 12,21 5.5,18.5" fill="#1572B6"/><polygon points="12,4.5 18.3,4.5 17.1,17.3 12,19" fill="#33A9DC"/><path d="M7.5 7.5h9l-.3 2.5H10l.2 2h5.8l-.5 4.8L12 18l-3.5-1.2-.2-2.6h2.2l.1 1 1.4.5 1.4-.5.2-1.4H8.2z" fill="#fff"/></g></g><text x="86.0" y="160.0" fill="#f4f4f5" font-size="14" font-weight="700">CSS</text><text x="86.0" y="178.0" fill="#52525b" font-size="12" font-weight="700">5.6%</text></g><g class="in" style="animation-delay:0.45s"><rect x="242.0" y="130.0" width="202.0" height="64.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="256.0" y="146.0" width="32.0" height="32.0" fill="#00ADD8" rx="7.68"/><text x="272.0" y="167.4" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="800">GO</text></g><text x="300.0" y="160.0" fill="#f4f4f5" font-size="14" font-weight="700">Go</text><text x="300.0" y="178.0" fill="#3f3f46" font-size="12" font-weight="700">4.0%</text></g>
 </g>
 
     <g clip-path="url(#cp-langs_grid)" pointer-events="none">
-      <rect class="gloss-beam" x="-260" y="-40" width="180" height="222" fill="url(#gl-langs_grid)" transform="skewX(-22)"/>
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="298" fill="url(#gl-langs_grid)" transform="skewX(-22)"/>
       <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-langs_grid)" opacity="0.9"/>
+      <rect x="1.5" y="1.5" width="897" height="215" rx="18" fill="none" stroke="#f4f4f5" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
     </g>
+</g>
 </svg>

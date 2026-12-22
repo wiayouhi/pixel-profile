@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280"><rect x="1.0" y="1.0" width="898.0" height="278.0" fill="#0f0f12" rx="18" stroke="#27272e" stroke-width="1.2"/><svg x="0" y="30.0" width="900" height="220" viewBox="0 0 900 220">
+<defs>
+  <clipPath id="cp-now_building"><rect x="1.0" y="1.0" width="898.0" height="218.0" fill="#000" rx="18"/></clipPath>
+  <linearGradient id="bg-now_building" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#17171c"/>
+    <stop offset="100%" stop-color="#0f0f12"/>
+  </linearGradient>
+  <linearGradient id="ac-now_building" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5"/>
+    <stop offset="100%" stop-color="#a1a1aa"/>
+  </linearGradient>
+  <linearGradient id="gl-now_building" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
+    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="ed-now_building" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="aw-now_building" cx="85%" cy="15%" r="55%">
+    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="aw2-now_building" cx="15%" cy="90%" r="50%">
+    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<style>
+  .in,.f{transform-box:fill-box;transform-origin:center;animation:z 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes z{0%{opacity:0;transform:scale(.72) translateY(6px)}10%{opacity:1;transform:scale(1.03) translateY(0)}14%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.94)}}
+  .sh{transform-box:fill-box;transform-origin:center;animation:sh 2.60s ease-in-out infinite}
+  @keyframes sh{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+  .pulse-ring{transform-box:fill-box;transform-origin:center;animation:pr 2.80s ease-out infinite}
+  @keyframes pr{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(1.5)}}
+  .cur{animation:cur 1.00s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+  .fl{transform-box:fill-box;transform-origin:center;animation:fl 8.00s ease-in-out infinite both}
+  @keyframes fl{0%{transform:scaleY(0)}7%{transform:scaleY(1.12)}11%,90%{transform:none}96%,100%{transform:scaleY(0)}}
+  .gr{transform-box:fill-box;transform-origin:left;animation:gr 7.50s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes gr{0%{transform:scaleX(0)}18%,88%{transform:none}98%,100%{transform:scaleX(0)}}
+  .roll{animation:roll 4.40s cubic-bezier(.45,0,.2,1) infinite alternate}@keyframes roll{0%{transform:translateY(0)}}
+  .sc{animation:sc 12.00s cubic-bezier(.4,0,.2,1) infinite both}
+  @keyframes sc{0%{opacity:0;transform:translateY(8px)}4%,29%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}
+  .it{transform-box:fill-box;transform-origin:center;animation:it 12.00s cubic-bezier(.22,1,.36,1) infinite both}
+  @keyframes it{0%{opacity:0;transform:scale(.75)}5%{opacity:1;transform:scale(1.04)}8%,100%{opacity:1;transform:none}}
+  .gloss-beam{animation:gloss 6.80s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes gloss{0%{transform:translateX(-120px) skewX(-22deg)}45%,100%{transform:translateX(1320px) skewX(-22deg)}}
+  .edge-beam{animation:edge 5.20s ease-in-out infinite}
+  @keyframes edge{0%{transform:translateX(-240px);opacity:0}18%,72%{opacity:.95}100%{transform:translateX(960px);opacity:0}}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 10.00s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .float{animation:flt 4.20s ease-in-out infinite}
+  @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .wave{animation:wv 6.00s ease-in-out infinite alternate}
+  @keyframes wv{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+  .eq{transform-box:fill-box;transform-origin:bottom;animation:eq 1.10s ease-in-out infinite alternate}
+  @keyframes eq{0%{transform:scaleY(.22)}100%{transform:scaleY(1)}}
+  .m-sq{transform-box:fill-box;transform-origin:center;animation:msq 6.40s ease-in-out infinite}
+  @keyframes msq{0%,34%{opacity:1;transform:scale(1) rotate(0deg)}46%,84%{opacity:0;transform:scale(.25) rotate(24deg)}96%,100%{opacity:1;transform:scale(1) rotate(0deg)}}
+  .m-ch{transform-box:fill-box;transform-origin:center;animation:mch 6.40s ease-in-out infinite}
+  @keyframes mch{0%,34%{opacity:0;transform:scale(.35) rotate(-18deg)}46%,84%{opacity:1;transform:scale(1) rotate(0deg)}96%,100%{opacity:0;transform:scale(.35) rotate(-18deg)}}
+  .draw{animation:draw 6.50s ease-in-out infinite both}
+  @keyframes draw{0%{stroke-dashoffset:600}32%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:600}}
+  .scan{animation:scan 4.80s linear infinite}
+  @keyframes scan{0%{transform:translateY(0);opacity:0}12%,88%{opacity:.65}100%{transform:translateY(260px);opacity:0}}
+  .fx-breathe{transform-box:fill-box;transform-origin:center;animation:fxb 5.20s ease-in-out infinite}
+  @keyframes fxb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.92;transform:scale(.992)}}
+  .fx-float{animation:fxf 4.80s ease-in-out infinite}
+  @keyframes fxf{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .fx-glitch{animation:fxg 6.20s steps(1) infinite}
+  @keyframes fxg{0%,92%,100%{transform:translateX(0)}93%{transform:translateX(3px)}95%{transform:translateX(-2px)}97%{transform:translateX(1px)}}
+  .neon-run{animation:nrun 4.60s linear infinite}
+  @keyframes nrun{to{stroke-dashoffset:-1040}}
+  .cyc-1{animation:c1 9.60s ease-in-out infinite}
+  @keyframes c1{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+  .cyc-2{animation:c2 9.60s ease-in-out infinite}
+  @keyframes c2{0%,28%{opacity:0}34%,62%{opacity:1}68%,100%{opacity:0}}
+  .cyc-3{animation:c3 9.60s ease-in-out infinite}
+  @keyframes c3{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:orbccw 14.00s linear infinite}
+  @keyframes orbccw{to{transform:rotate(-360deg)}}
+  .stroke-pulse{stroke-dasharray:8 6;animation:spulse 2.40s linear infinite}
+  @keyframes spulse{to{stroke-dashoffset:-28}}
+  
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
+</style>
+<g class="fx-breathe">
+<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-now_building)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<g clip-path="url(#cp-now_building)">
+  <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw-now_building)" />
+  <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw2-now_building)" />
+  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">currently building</text>
+  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">SHIPPING</text>
+  <circle cx="62" cy="118" r="24" fill="none" stroke="#f4f4f5" stroke-width="2" class="pulse-ring"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="42.0" y="98.0" width="40.0" height="40.0" fill="#F7DF1E" rx="9.6"/><text x="76.4" y="130.8" fill="#18181b" font-size="19" text-anchor="end" font-weight="800">JS</text></g><text x="108.0" y="108.0" fill="#f4f4f5" font-size="30" font-weight="900">pixel-profile</text><text x="108.0" y="136.0" fill="#8a8a95" font-size="14" >Active development • 1d since push</text><rect x="42.0" y="168.0" width="816.0" height="10.0" fill="#27272e" rx="5"/><rect x="42.0" y="168.0" width="620.0" height="10.0" fill="url(#ac-now_building)" rx="5" class="gr"/><text x="42.0" y="196.0" fill="#8a8a95" font-size="11" font-weight="700" letter-spacing="1">BUILD PROGRESS</text><text x="858.0" y="196.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="800">76%</text>
+</g>
+
+    <g clip-path="url(#cp-now_building)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="300" fill="url(#gl-now_building)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-now_building)" opacity="0.9"/>
+      
+    </g>
+</g>
+</svg></svg>

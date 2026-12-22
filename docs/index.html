@@ -194,7 +194,7 @@
 <aside>
   <div class="aside-head">
     <div class="brand"><span class="brand-dot"></span>Profile Studio</div>
-    <span class="badge" id="note">28 widgets</span>
+    <span class="badge" id="note">48 widgets</span>
   </div>
 
   <div class="tabs">
@@ -212,7 +212,7 @@
           <button class="sm" data-preset="mono">Mono Dark</button>
           <button class="sm" data-preset="bento">Bento</button>
           <button class="sm" data-preset="minimal">Minimal</button>
-          <button class="sm" data-preset="all">All 28</button>
+          <button class="sm" data-preset="all">All 48</button>
         </div>
       </div>
 
@@ -222,9 +222,19 @@
       </div>
 
       <div class="grid2">
-        <label>Custom Accent<input type="color" id="accent"></label>
+        <label>Loop Effect
+          <select id="animStyle">
+            <option value="random">Random Mix</option>
+            <option value="gloss">Gloss Sweep</option>
+            <option value="breathe">Breathe</option>
+            <option value="float">Float</option>
+            <option value="neon">Neon Border</option>
+            <option value="glitch">Cyber Glitch</option>
+          </select>
+        </label>
         <label>Speed<select id="speed"><option value="normal">Normal</option><option value="fast">Fast</option><option value="slow">Slow</option></select></label>
       </div>
+      <label>Custom Accent<input type="color" id="accent"></label>
 
       <div class="group">
         <label class="toggle"><span>Loop Animation</span><input type="checkbox" id="anim"></label>
@@ -250,10 +260,13 @@
         <div class="grid2">
           <label>Mode
             <select id="portraitStyle">
+              <option value="clear_morph">Clear Face ⇄ Glyphs</option>
+              <option value="photo_frame">Clear Photo Only</option>
+              <option value="random">Auto Cycle (Random)</option>
               <option value="morph">Squares ⇄ Glyphs</option>
-              <option value="squares">Squares</option>
+              <option value="squares">Rounded Squares</option>
               <option value="chars">Special Chars</option>
-              <option value="halftone">Halftone</option>
+              <option value="halftone">Halftone Dots</option>
             </select>
           </label>
           <label>Glyph Set
@@ -342,17 +355,17 @@
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.1.0"></script>
+<script src="render.js?v=2.2.0"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
 const THEME_NAMES=Object.keys(Pixel.THEMES);
 const CATS=['all','identity','langs','code','stats','social','visual'];
 const PRESETS={
-  mono:{theme:'mono',portraitStyle:'morph',charSet:'symbols',layout:'mixed',widgets:['hero','portrait','discord','langs_grid','numbers','repos_cards','stack','languages','donut','radar','activity','board','streak','quotes','footer']},
-  bento:{theme:'slate',portraitStyle:'morph',charSet:'blocks',layout:'random',widgets:['banner','hero','langs_grid','spotify','numbers','repos_cards','stack','donut','radar','heatmap_3d','badges','footer']},
-  minimal:{theme:'mono',portraitStyle:'squares',charSet:'blocks',layout:'mixed',widgets:['hero','numbers','languages','repos_cards','activity','stack','footer']},
-  all:{theme:'mono',portraitStyle:'morph',charSet:'symbols',layout:'mixed',widgets:[...ALL]}
+  mono:{theme:'mono',portraitStyle:'clear_morph',animStyle:'random',charSet:'symbols',layout:'mixed',widgets:['hero','id_card','discord','langs_grid','metrics_bar','repos_cards','skills_bars','donut','radar','mini_stats','activity','board','commit_pulse','tech_orbit','trophy_row','footer']},
+  bento:{theme:'slate',portraitStyle:'random',animStyle:'random',charSet:'blocks',layout:'random',widgets:['banner','hero','skills_pills','spotify','pinned_duo','now_building','focus_ring','code_snippet','heatmap_3d','git_branch','badges','footer']},
+  minimal:{theme:'mono',portraitStyle:'photo_frame',animStyle:'gloss',charSet:'blocks',layout:'mixed',widgets:['hero','metrics_bar','languages','pinned_duo','activity','stack','footer']},
+  all:{theme:'mono',portraitStyle:'clear_morph',animStyle:'random',charSet:'symbols',layout:'mixed',widgets:[...ALL]}
 };
 
 let activeCat='all', searchQ='', lastDiscord='';
@@ -361,8 +374,8 @@ let c={
   location:'Thailand',texts:['Python developer','Creator','Gamer'],
   stack:'Python, JavaScript, TypeScript, React, Node.js, Java, C++, Ruby, Docker, Git',
   theme:'mono',accent:'',columns:2,layout:'mixed',rowPlan:[],
-  anim:true,gloss:true,speed:'normal',portraitStyle:'morph',charSet:'symbols',
-  discord:'',portrait:'',counter:'',
+  anim:true,gloss:true,animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols',
+  discord:'',portrait:'',portraitImg:'',counter:'',
   widgets:[...PRESETS.mono.widgets]
 };
 const sampleWeeks=Array.from({length:53},(_,x)=>Array.from({length:7},(_,y)=>((x*7+y*3)%7===0?0:(x*5+y*3)%6)));
@@ -410,7 +423,14 @@ function applyThemeVars(ev){
   w.classList.remove('run');void w.offsetWidth;w.classList.add('run');
 }
 
-const svgSrc=n=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Pixel.widgets[n](c,D));
+const svgRaw=n=>Pixel.widgets[n](c,D);
+const svgSrc=(n,targetH)=>{
+  const raw=svgRaw(n);
+  const t=Pixel.THEMES[c.theme]||Pixel.THEMES.mono;
+  const out=(targetH&&typeof Pixel.matchSvgHeight==='function')?Pixel.matchSvgHeight(raw,targetH,t):raw;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(out);
+};
+const svgH=raw=>{const m=raw.match(/viewBox="0 0 900 (\d+(?:\.\d+)?)"/);return m?parseFloat(m[1]):220;};
 
 // Safe fallbacks in case a browser/CDN briefly serves a cached older render.js
 function genRowPlan(count,mode='mixed',seed){
@@ -462,10 +482,11 @@ function draw(useFlip=true){
   rows.forEach((row,ri)=>{
     const g=document.createElement('div');
     g.className='row-group '+(row.length===2?'c2':'c1');
+    const maxH=row.length===2?Math.max(...row.map(n=>svgH(svgRaw(n)))):0;
     row.forEach(n=>{
       const slot=document.createElement('div');
       slot.className='slot';slot.dataset.w=n;
-      const img=new Image();img.src=svgSrc(n);img.alt=n;
+      const img=new Image();img.src=svgSrc(n,maxH);img.alt=n;
       const tag=document.createElement('div');
       tag.className='slot-tag';tag.textContent=(Pixel.meta?.[n]?.label||n)+` • row ${ri+1}`;
       slot.append(img,tag);g.append(slot);
@@ -612,10 +633,11 @@ function start(){
   if(!c.widgets.length) c.widgets=[...PRESETS.mono.widgets];
   bindFields();renderCats();
   $('accent').value=c.accent||(Pixel.THEMES[c.theme]||Pixel.THEMES.mono).ac;
+  $('animStyle').value=c.animStyle||'random';
   $('speed').value=c.speed||'normal';
   $('anim').checked=c.anim!==false;
   $('gloss').checked=c.gloss!==false;
-  $('portraitStyle').value=c.portraitStyle||'morph';
+  $('portraitStyle').value=c.portraitStyle||'clear_morph';
   $('charSet').value=c.charSet||'symbols';
   $('layout').value=c.layout||'mixed';
   $('mdRepo').value='pixel-profile';
@@ -623,6 +645,7 @@ function start(){
 }
 
 $('accent').onchange=e=>{c.accent=e.target.value;applyThemeVars();draw(false);};
+$('animStyle').onchange=e=>{c.animStyle=e.target.value;draw(false);toast('Loop: '+e.target.value);};
 $('speed').onchange=e=>{c.speed=e.target.value;draw(false);};
 $('anim').onchange=e=>{c.anim=e.target.checked;draw(false);};
 $('gloss').onchange=e=>{c.gloss=e.target.checked;draw(false);};
@@ -637,18 +660,21 @@ $('replay').onclick=()=>{draw(false);toast('Replayed');};
 $('surprise').onclick=ev=>{
   const pool=['mono','slate',...THEME_NAMES];
   const t=pool[Math.floor(Math.random()*pool.length)];
-  const ps=['morph','squares','chars','halftone'];
+  const ps=['clear_morph','photo_frame','random','morph','squares','chars','halftone'];
+  const as=['random','gloss','breathe','float','neon','glitch'];
   const cs=['symbols','blocks','braille','cyber'];
   c.theme=t;c.accent='';
   c.portraitStyle=ps[Math.floor(Math.random()*ps.length)];
+  c.animStyle=as[Math.floor(Math.random()*as.length)];
   c.charSet=cs[Math.floor(Math.random()*cs.length)];
   c.layout='random';
   c.rowPlan=genRowPlan(c.widgets.length,'random',Date.now());
   $('accent').value=Pixel.THEMES[t].ac;
+  $('animStyle').value=c.animStyle;
   $('portraitStyle').value=c.portraitStyle;
   $('charSet').value=c.charSet;
   $('layout').value='random';
-  applyThemeVars(ev);draw(true);toast(`${t} • ${c.portraitStyle}`);
+  applyThemeVars(ev);draw(true);toast(`${t} • ${c.portraitStyle} • ${c.animStyle}`);
 };
 
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=ev=>{
@@ -667,16 +693,26 @@ $('file').onchange=e=>{
   const f=e.target.files[0];if(!f) return;
   const im=new Image();
   im.onload=()=>{
+    // 1) Crisp recognizable photo data URL (max 220x256 JPEG)
+    const cv2=document.createElement('canvas');cv2.width=220;cv2.height=256;
+    const g2=cv2.getContext('2d'), s2=Math.max(220/im.width,256/im.height);
+    g2.drawImage(im,(220-im.width*s2)/2,(256-im.height*s2)/2,im.width*s2,im.height*s2);
+    c.portraitImg=cv2.toDataURL('image/jpeg',0.82);
+    // 2) Contrast-boosted 44x52 grayscale matrix for glyph/square morph
     const cv=document.createElement('canvas');cv.width=44;cv.height=52;
     const g=cv.getContext('2d'), s=Math.max(44/im.width,52/im.height);
     g.drawImage(im,(44-im.width*s)/2,(52-im.height*s)/2,im.width*s,im.height*s);
     const p=g.getImageData(0,0,44,52).data;let o='';
-    for(let i=0;i<p.length;i+=4) o+=Math.round((.299*p[i]+.587*p[i+1]+.114*p[i+2])/255*(p[i+3]/255)*9);
-    c.portrait=o;draw(false);toast('Photo applied');
+    for(let i=0;i<p.length;i+=4){
+      const lum=(.299*p[i]+.587*p[i+1]+.114*p[i+2])/255*(p[i+3]/255);
+      const boost=Math.min(1,Math.max(0,(lum-0.12)*1.28));
+      o+=Math.round(boost*9);
+    }
+    c.portrait=o;draw(false);toast('Photo applied (clear + morph)');
   };
   im.src=URL.createObjectURL(f);
 };
-$('clear').onclick=()=>{c.portrait='';$('file').value='';draw(false);toast('Avatar reset');};
+$('clear').onclick=()=>{c.portrait='';c.portraitImg='';$('file').value='';draw(false);toast('Avatar reset');};
 
 const openMd=()=>{updateMd();$('mdDialog').showModal();};
 $('openMd').onclick=openMd;$('topMd').onclick=openMd;
@@ -695,7 +731,7 @@ $('saveCfg').onclick=()=>{
 };
 $('copyCfg').onclick=()=>navigator.clipboard.writeText(JSON.stringify(c,null,2)).then(()=>toast('Copied config.json'));
 
-fetch('config.json?v=2.1.0').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(start);
+fetch('config.json?v=2.2.0').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(start);
 </script>
 </body>
 </html>

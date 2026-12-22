@@ -39,8 +39,20 @@ const api = async (u, o = {}) => {
 
   fs.mkdirSync('assets', { recursive: true });
   const active = (c.widgets || []).filter(n => !!P.widgets[n]);
-  active.forEach(n => {
-    fs.writeFileSync(`assets/${n}.svg`, P.widgets[n](c, D));
+  const plan = Array.isArray(c.rowPlan) && c.rowPlan.length
+    ? c.rowPlan
+    : P.generateRowPlan(active.length, c.layout || (c.columns === 2 ? '2col' : '1col'));
+  const rows = P.groupRows(active, plan);
+  const t = P.THEMES[c.theme] || P.THEMES.mono;
+  const svgH = s => { const m = s.match(/viewBox="0 0 900 (\d+(?:\.\d+)?)"/); return m ? parseFloat(m[1]) : 220; };
+
+  rows.forEach(row => {
+    const rendered = row.map(n => ({ n, svg: P.widgets[n](c, D) }));
+    const targetH = row.length === 2 ? Math.max(...rendered.map(x => svgH(x.svg))) : 0;
+    rendered.forEach(({ n, svg }) => {
+      const outSvg = targetH ? P.matchSvgHeight(svg, targetH, t) : svg;
+      fs.writeFileSync(`assets/${n}.svg`, outSvg);
+    });
   });
 
   // Use the exact same balanced row-by-row Markdown generator as the web editor
