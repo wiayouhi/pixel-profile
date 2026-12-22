@@ -1,48 +1,71 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile studio</title>
-<style>body{margin:auto;max-width:932px;padding:16px;background:#0a0a0a;color:#eee;font-family:system-ui,sans-serif}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}label{display:grid;gap:4px;font-size:13px;color:#999}
-input,select,button{font:inherit;color:#eee;background:#161616;border:1px solid #2c2c2c;border-radius:8px;padding:8px}ul{list-style:none;padding:0}li{display:flex;gap:8px;align-items:center;margin:4px 0}li span{width:100px}
-#view svg{width:100%;height:auto;margin-bottom:8px}</style>
-<h2>Profile studio</h2><section id="fields"></section>
-<section><label>Theme<select id="theme"></select></label><label>Your picture<input type="file" id="file" accept="image/*"></label><label>Contrast<input type="range" id="contrast" min="0.6" max="2.2" step="0.1" value="1.2"></label><button id="avatar">Use GitHub avatar</button></section>
-<ul id="list"></ul><button id="save">Download config.json</button> <button id="replay">Replay animations</button><p id="note"></p><div id="view"></div>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Profile studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#eee;font:15px system-ui,sans-serif;display:grid;grid-template-columns:320px 1fr;gap:20px;padding:20px}
+aside{display:grid;gap:12px;align-content:start}section{border:2px solid #26262b;border-radius:16px;padding:14px;display:grid;gap:10px}h1{margin:0;font-size:22px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px}input,textarea,button{font:inherit;color:inherit;background:#17171b;border:1px solid #333;border-radius:10px;padding:8px;min-width:0}
+button{cursor:pointer;transition:.2s}button:hover{border-color:var(--a);transform:translateY(-1px)}input[type=color]{width:48px;height:36px;padding:3px}
+#themes,.row{display:flex;gap:8px;flex-wrap:wrap}#themes button{width:36px;height:36px;border-radius:10px}.row span{flex:1;align-self:center}
+#save{background:var(--a);color:#000;font-weight:700}main{display:grid;gap:14px;align-content:start}main.two{grid-template-columns:1fr 1fr}main>div{view-transition-name:var(--n)}main.two>[data-w=hero]{grid-column:1/-1}svg{display:block;width:100%;height:auto}
+@media(max-width:800px){body{grid-template-columns:1fr}main.two{grid-template-columns:1fr}}
+</style>
+<aside>
+<section><h1>Pixel Profile</h1><button id="lang">ภาษาไทย</button>
+<label><span data-t="GitHub name|ชื่อ GitHub"></span><input id="user"></label>
+<label><span data-t="Discord user ID|Discord ID"></span><input id="discord" inputmode="numeric"></label>
+<label><span data-t="Visitor counter URL|URL ตัวนับ"></span><input id="counter"></label>
+<span data-t="Rotating text, one per line|ข้อความสลับ บรรทัดละข้อความ"></span><textarea id="texts" rows="3"></textarea></section>
+<section><div id="themes"></div>
+<label><span data-t="Background|พื้นหลัง"></span><input type="color" id="bg"></label>
+<label><span data-t="Accent|สีหลัก"></span><input type="color" id="accent"></label>
+<label><span data-t="Empty squares|ช่องว่าง"></span><input type="color" id="panel"></label>
+<label><span data-t="Hair|สีผม"></span><input type="color" id="hair"></label>
+<label><span data-t="Two columns|สองคอลัมน์"></span><input type="checkbox" id="columns"></label>
+<label><span data-t="Animation|อนิเมชัน"></span><input type="checkbox" id="anim"></label></section>
+<section id="list"></section>
+<button id="replay" data-t="Replay animation|เล่นอนิเมชันใหม่"></button>
+<button id="save" data-t="Download config.json|ดาวน์โหลด config.json"></button>
+</aside><main id="view"></main>
 <script src="render.js"></script><script>
-const $=id=>document.getElementById(id),ALL=Object.keys(Pixel.widgets),KEYS=['user','name','tagline','location','stack','counter'];
-let c={user:'wiayouhi',name:'WIA',tagline:'Developer',location:'',stack:'Python, Git',theme:'ember',portrait:'',counter:'',widgets:[...ALL]},img=null;
-const weeks=Array.from({length:53},(_,x)=>Array.from({length:7},(_,y)=>(x*7+y*3)%6));
-let D={repos:0,stars:0,followers:0,weeks,langs:[['Python',5],['JavaScript',3]],latest:[{name:'sample-project',days:1}]};
+const $=id=>document.getElementById(id), ALL=Object.keys(Pixel.widgets), KEYS=['user','discord','counter','bg','accent','panel','hair'];
+let c={user:'wiayouhi',discord:'',counter:'',bg:'#17153b',accent:'#ff6fb5',panel:'#2d2760',hair:'#809ecf',columns:1,anim:true,texts:['Hello!'],widgets:[...ALL]}, lang=0, last='';
+const fake=Array.from({length:53},(_,x)=>Array.from({length:7},(_,y)=>(x*7+y*3)%5));
+let D={repos:0,stars:0,followers:0,weeks:fake,langs:[['Python',5],['JavaScript',3]],latest:[{name:'sample',days:1}]};
+// unique ids so inline SVGs don't share gradients and clips
+const svg=(n,k=c)=>Pixel.widgets[n](k,D).replace(/id="(\w+)"/g,`id="${n}-$1"`).replace(/url\(#(\w+)\)/g,`url(#${n}-$1)`).replace(/<style>[\s\S]*?<\/style>/,s=>s.replace('*{animation:none!important}@media','.shine,.in,.in *{animation:none!important}@media'));
 function draw(){
- $('view').innerHTML=c.widgets.map(n=>Pixel.widgets[n](c,D)).join('');
- $('list').replaceChildren(...[...c.widgets,...ALL.filter(n=>!c.widgets.includes(n))].map(n=>{
-  const li=document.createElement('li'),i=c.widgets.indexOf(n);
-  li.innerHTML=`<input type="checkbox" ${i<0?'':'checked'}><span>${n}</span><button>▲</button><button>▼</button>`;
-  const[box,,up,down]=li.children;
-  box.onchange=()=>{i<0?c.widgets.push(n):c.widgets.splice(i,1);draw()};
-  const move=d=>{const j=i+d;if(i<0||j<0||j>=c.widgets.length)return;[c.widgets[i],c.widgets[j]]=[c.widgets[j],n];draw()};
-  up.onclick=()=>move(-1);down.onclick=()=>move(1);return li}));
+  document.body.style.setProperty('--a',c.accent);
+  $('view').className=c.columns===2?'two':'';
+  $('view').innerHTML=c.widgets.map(n=>`<div data-w="${n}" style="--n:${n}">${svg(n)}</div>`).join('');
+  $('list').replaceChildren(...[...c.widgets,...ALL.filter(n=>!c.widgets.includes(n))].map(n=>{
+    const row=document.createElement('div'),i=c.widgets.indexOf(n);row.className='row';
+    row.innerHTML=`<input type="checkbox" aria-label="${n}" ${i<0?'':'checked'}><span>${n}</span><button aria-label="up">▲</button><button aria-label="down">▼</button>`;
+    const [box,,up,down]=row.children;
+    box.onchange=()=>{i<0?c.widgets.push(n):c.widgets.splice(i,1);smooth()};
+    const move=d=>{const j=i+d;if(i<0||j<0||j>=c.widgets.length)return;[c.widgets[i],c.widgets[j]]=[c.widgets[j],n];smooth()};
+    up.onclick=()=>move(-1);down.onclick=()=>move(1);return row;}));
 }
-// crop to 44x52, turn brightness into 0-9
-function pixelate(){
- if(!img)return;const cv=document.createElement('canvas');cv.width=44;cv.height=52;const g=cv.getContext('2d');
- const s=Math.max(44/img.width,52/img.height);g.drawImage(img,(44-img.width*s)/2,(52-img.height*s)/2,img.width*s,img.height*s);
- const p=g.getImageData(0,0,44,52).data,k=+$('contrast').value;let out='';
- for(let i=0;i<p.length;i+=4){const l=(.299*p[i]+.587*p[i+1]+.114*p[i+2])/255*(p[i+3]/255);out+=Math.round(Math.min(1,Math.max(0,(l-.5)*k+.5))*9)}
- c.portrait=out;draw();
+const smooth=()=>c.anim&&document.startViewTransition?document.startViewTransition(draw):draw();
+const words=()=>document.querySelectorAll('[data-t]').forEach(e=>e.textContent=e.dataset.t.split('|')[lang]);
+async function presence(){
+  const d=await Pixel.discord(c.discord).catch(()=>undefined); if(d===undefined)return;
+  const s=JSON.stringify(d); if(s===last)return; last=s; D.discord=d;
+  const el=document.querySelector('[data-w=discord]'); if(el)el.innerHTML=svg('discord');
 }
-function use(src){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{img=im;pixelate()};im.onerror=()=>$('note').textContent='Could not load that picture';im.src=src}
 async function load(){
- try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()},base='https://api.github.com/users/'+encodeURIComponent(c.user);
-  D=Pixel.toData(await get(base),await get(base+'/repos?per_page=100'),weeks);$('note').textContent='The activity graph here is a sample. The real one appears after the workflow runs.';
- }catch{$('note').textContent='GitHub data unavailable, showing sample data.'}draw();
+  try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+    const base='https://api.github.com/users/'+encodeURIComponent(c.user);
+    D={...Pixel.toData(await get(base),await get(base+'/repos?per_page=100'),fake),discord:D.discord};
+  }catch{}
+  draw();
 }
-function start(){
- for(const k of KEYS){const l=document.createElement('label');l.textContent=k;const i=document.createElement('input');i.value=c[k]||'';i.onchange=()=>{c[k]=i.value.trim();k==='user'?load():draw()};l.append(i);$('fields').append(l)}
- for(const n in Pixel.THEMES)$('theme').add(new Option(n,n));$('theme').value=c.theme;load();
-}
-$('theme').onchange=e=>{c.theme=e.target.value;draw()};
-$('file').onchange=e=>e.target.files[0]&&use(URL.createObjectURL(e.target.files[0]));
-$('avatar').onclick=()=>use(`https://avatars.githubusercontent.com/${encodeURIComponent(c.user)}?s=200`);
-$('contrast').oninput=pixelate;$('replay').onclick=draw;
-$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c)]));a.download='config.json';a.click()};
-fetch('config.json').then(r=>r.json()).then(j=>c=j).catch(()=>{}).finally(start);
+const fill=()=>{for(const k of KEYS)$(k).value=c[k];$('texts').value=c.texts.join('\n');$('columns').checked=c.columns===2;$('anim').checked=c.anim};
+for(const k of KEYS)$(k).onchange=e=>{c[k]=e.target.value.trim();k==='user'?load():k==='discord'?(last='',presence()):draw()};
+$('texts').onchange=e=>{c.texts=e.target.value.split('\n').filter(Boolean).slice(0,3);draw()};
+$('columns').onchange=e=>{c.columns=e.target.checked?2:1;smooth()};
+$('anim').onchange=e=>{c.anim=e.target.checked;draw()};
+$('themes').append(...Object.entries(Pixel.themes).map(([n,[bg,accent,panel]])=>{const b=document.createElement('button');b.title=n;b.setAttribute('aria-label',n);b.style.background=`linear-gradient(135deg,${bg} 50%,${accent} 50%)`;b.onclick=()=>{Object.assign(c,{bg,accent,panel});fill();draw()};return b}));
+$('lang').onclick=e=>{lang^=1;e.target.textContent=lang?'English':'ภาษาไทย';words()};
+$('replay').onclick=draw;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)]));a.download='config.json';a.click()};
+fetch('config.json').then(r=>r.json()).then(j=>Object.assign(c,j)).catch(()=>{}).finally(()=>{fill();words();load().then(presence);setInterval(presence,10000)});
 </script></html>

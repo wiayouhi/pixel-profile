@@ -1,17 +1,24 @@
-<div align="center">
+# Pixel Profile
 
-<img src="./assets/hero.svg" width="100%" alt="hero">
+Animated pixel-art widgets for your GitHub profile, with a visual editor and live Discord status. No dependencies.
 
-<img src="./assets/numbers.svg" width="100%" alt="numbers">
+![hero](examples/hero.svg)
+![activity](examples/activity.svg)
+![skills](examples/skills.svg)
+![discord](examples/discord.svg)
 
-<a href="https://github.com/wiayouhi/pixel-profile"><img src="./assets/log.svg" width="100%" alt="log"></a>
+*Examples use sample data.*
 
-<img src="./assets/stack.svg" width="100%" alt="stack">
+## Features
+- Six widgets: `hero`, `discord`, `stats`, `activity`, `skills`, `latest`
+- Six color themes plus custom colors
+- One or two columns
+- Sweep, shine and rotating-text animations, which you can turn off
+- Discord presence via [Lanyard](https://github.com/Phineas/lanyard)
 
-<img src="./assets/activity.svg" width="100%" alt="activity">
+## Quick start
+1. Fork this repository.
+2. Follow the [setup guide](docs/SETUP.md).
+3. Change the look with the [customization guide](docs/CUSTOMIZE.md).
 
-<a href="https://github.com/wiayouhi/pixel-profile"><img src="./assets/board.svg" width="100%" alt="board"></a>
-
-<img src="./assets/languages.svg" width="100%" alt="languages">
-
-</div>
+[ภาษาไทย](README.th.md)
