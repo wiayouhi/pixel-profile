@@ -1,3 +1,13 @@
+# WIA
+
+Python developer, creator and gamer
+
+📍 Thailand
+
+**Tech stack**
+
+Python, JavaScript, TypeScript, React, Node.js, Java, C++, Ruby, Docker, Git
+
 <div align="center">
 
 <img src="./assets/hero.svg" width="100%" alt="hero" />
