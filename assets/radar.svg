@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-radar"><rect x="1.0" y="1.0" width="898.0" height="258.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-radar" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-radar" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-radar" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-radar" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-radar" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-radar" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,19 +88,19 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-neon">
-<rect x="1.0" y="1.0" width="898.0" height="258.0" fill="url(#bg-radar)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="258.0" fill="url(#bg-radar)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-radar)">
   <rect x="0.0" y="0.0" width="900.0" height="260.0" fill="url(#aw-radar)" />
   <rect x="0.0" y="0.0" width="900.0" height="260.0" fill="url(#aw2-radar)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">skill radar</text>
-  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">RADAR</text>
-  <polygon points="230.0,113.6 254.6,127.8 254.6,156.2 230.0,170.4 205.4,156.2 205.4,127.8" fill="none" stroke="#27272e" stroke-width="1"/><polygon points="230.0,85.2 279.2,113.6 279.2,170.4 230.0,198.8 180.8,170.4 180.8,113.6" fill="none" stroke="#27272e" stroke-width="1"/><polygon points="230.0,56.0 304.5,99.0 304.5,185.0 230.0,228.0 155.5,185.0 155.5,99.0" fill="none" stroke="#27272e" stroke-width="1"/><polygon points="230.0,61.2 294.1,105.0 288.1,175.5 230.0,203.9 168.9,177.3 163.0,103.3" fill="#f4f4f5" fill-opacity="0.24" stroke="#f4f4f5" stroke-width="2.2" class="in"/><circle cx="230.0" cy="61.2" r="4.5" fill="#a1a1aa" class="sh" style="animation-delay:0.00s"/><text x="230.0" y="41.1" fill="#8a8a95" font-size="11" text-anchor="middle" font-weight="700">CODE</text><circle cx="294.1" cy="105.0" r="4.5" fill="#a1a1aa" class="sh" style="animation-delay:0.20s"/><text x="320.9" y="93.5" fill="#8a8a95" font-size="11" text-anchor="middle" font-weight="700">UI/UX</text><circle cx="288.1" cy="175.5" r="4.5" fill="#a1a1aa" class="sh" style="animation-delay:0.40s"/><text x="320.9" y="198.5" fill="#8a8a95" font-size="11" text-anchor="middle" font-weight="700">SYSTEMS</text><circle cx="230.0" cy="203.9" r="4.5" fill="#a1a1aa" class="sh" style="animation-delay:0.60s"/><text x="230.0" y="250.9" fill="#8a8a95" font-size="11" text-anchor="middle" font-weight="700">DEVOPS</text><circle cx="168.9" cy="177.3" r="4.5" fill="#a1a1aa" class="sh" style="animation-delay:0.80s"/><text x="139.1" y="198.5" fill="#8a8a95" font-size="11" text-anchor="middle" font-weight="700">DATA/AI</text><circle cx="163.0" cy="103.3" r="4.5" fill="#a1a1aa" class="sh" style="animation-delay:1.00s"/><text x="139.1" y="93.5" fill="#8a8a95" font-size="11" text-anchor="middle" font-weight="700">SPEED</text><text x="420.0" y="82.0" fill="#f4f4f5" font-size="12" font-weight="700">CODE</text><rect x="510.0" y="72.0" width="310.0" height="9.0" fill="#27272e" rx="4.5"/><rect x="510.0" y="72.0" width="291.4" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="82.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700">94%</text><text x="420.0" y="110.0" fill="#f4f4f5" font-size="12" font-weight="700">UI/UX</text><rect x="510.0" y="100.0" width="310.0" height="9.0" fill="#27272e" rx="4.5"/><rect x="510.0" y="100.0" width="266.6" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="110.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700">86%</text><text x="420.0" y="138.0" fill="#f4f4f5" font-size="12" font-weight="700">SYSTEMS</text><rect x="510.0" y="128.0" width="310.0" height="9.0" fill="#27272e" rx="4.5"/><rect x="510.0" y="128.0" width="241.8" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="138.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700">78%</text><text x="420.0" y="166.0" fill="#f4f4f5" font-size="12" font-weight="700">DEVOPS</text><rect x="510.0" y="156.0" width="310.0" height="9.0" fill="#27272e" rx="4.5"/><rect x="510.0" y="156.0" width="223.2" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="166.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700">72%</text><text x="420.0" y="194.0" fill="#f4f4f5" font-size="12" font-weight="700">DATA/AI</text><rect x="510.0" y="184.0" width="310.0" height="9.0" fill="#27272e" rx="4.5"/><rect x="510.0" y="184.0" width="254.2" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="194.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700">82%</text><text x="420.0" y="222.0" fill="#f4f4f5" font-size="12" font-weight="700">SPEED</text><rect x="510.0" y="212.0" width="310.0" height="9.0" fill="#27272e" rx="4.5"/><rect x="510.0" y="212.0" width="279.0" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="222.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700">90%</text>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">skill radar</text>
+  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">RADAR</text>
+  <polygon points="230.0,113.6 254.6,127.8 254.6,156.2 230.0,170.4 205.4,156.2 205.4,127.8" fill="none" stroke="#2e2744" stroke-width="1"/><polygon points="230.0,85.2 279.2,113.6 279.2,170.4 230.0,198.8 180.8,170.4 180.8,113.6" fill="none" stroke="#2e2744" stroke-width="1"/><polygon points="230.0,56.0 304.5,99.0 304.5,185.0 230.0,228.0 155.5,185.0 155.5,99.0" fill="none" stroke="#2e2744" stroke-width="1"/><polygon points="230.0,61.2 294.1,105.0 288.1,175.5 230.0,203.9 168.9,177.3 163.0,103.3" fill="#a78bfa" fill-opacity="0.24" stroke="#a78bfa" stroke-width="2.2" class="in"/><circle cx="230.0" cy="61.2" r="4.5" fill="#f472b6" class="sh" style="animation-delay:0.00s"/><text x="230.0" y="41.1" fill="#8a81a8" font-size="11" text-anchor="middle" font-weight="700">CODE</text><circle cx="294.1" cy="105.0" r="4.5" fill="#f472b6" class="sh" style="animation-delay:0.20s"/><text x="320.9" y="93.5" fill="#8a81a8" font-size="11" text-anchor="middle" font-weight="700">UI/UX</text><circle cx="288.1" cy="175.5" r="4.5" fill="#f472b6" class="sh" style="animation-delay:0.40s"/><text x="320.9" y="198.5" fill="#8a81a8" font-size="11" text-anchor="middle" font-weight="700">SYSTEMS</text><circle cx="230.0" cy="203.9" r="4.5" fill="#f472b6" class="sh" style="animation-delay:0.60s"/><text x="230.0" y="250.9" fill="#8a81a8" font-size="11" text-anchor="middle" font-weight="700">DEVOPS</text><circle cx="168.9" cy="177.3" r="4.5" fill="#f472b6" class="sh" style="animation-delay:0.80s"/><text x="139.1" y="198.5" fill="#8a81a8" font-size="11" text-anchor="middle" font-weight="700">DATA/AI</text><circle cx="163.0" cy="103.3" r="4.5" fill="#f472b6" class="sh" style="animation-delay:1.00s"/><text x="139.1" y="93.5" fill="#8a81a8" font-size="11" text-anchor="middle" font-weight="700">SPEED</text><text x="420.0" y="82.0" fill="#f0edfc" font-size="12" font-weight="700">CODE</text><rect x="510.0" y="72.0" width="310.0" height="9.0" fill="#2e2744" rx="4.5"/><rect x="510.0" y="72.0" width="291.4" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="82.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700">94%</text><text x="420.0" y="110.0" fill="#f0edfc" font-size="12" font-weight="700">UI/UX</text><rect x="510.0" y="100.0" width="310.0" height="9.0" fill="#2e2744" rx="4.5"/><rect x="510.0" y="100.0" width="266.6" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="110.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700">86%</text><text x="420.0" y="138.0" fill="#f0edfc" font-size="12" font-weight="700">SYSTEMS</text><rect x="510.0" y="128.0" width="310.0" height="9.0" fill="#2e2744" rx="4.5"/><rect x="510.0" y="128.0" width="241.8" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="138.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700">78%</text><text x="420.0" y="166.0" fill="#f0edfc" font-size="12" font-weight="700">DEVOPS</text><rect x="510.0" y="156.0" width="310.0" height="9.0" fill="#2e2744" rx="4.5"/><rect x="510.0" y="156.0" width="223.2" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="166.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700">72%</text><text x="420.0" y="194.0" fill="#f0edfc" font-size="12" font-weight="700">DATA/AI</text><rect x="510.0" y="184.0" width="310.0" height="9.0" fill="#2e2744" rx="4.5"/><rect x="510.0" y="184.0" width="254.2" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="194.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700">82%</text><text x="420.0" y="222.0" fill="#f0edfc" font-size="12" font-weight="700">SPEED</text><rect x="510.0" y="212.0" width="310.0" height="9.0" fill="#2e2744" rx="4.5"/><rect x="510.0" y="212.0" width="279.0" height="9.0" fill="url(#ac-radar)" rx="4.5" class="gr"/><text x="858.0" y="222.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700">90%</text>
 </g>
 
     <g clip-path="url(#cp-radar)" pointer-events="none">
       <rect class="gloss-beam" x="-260" y="-40" width="180" height="340" fill="url(#gl-radar)" transform="skewX(-22)"/>
       <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-radar)" opacity="0.9"/>
-      <rect x="1.5" y="1.5" width="897" height="257" rx="18" fill="none" stroke="#f4f4f5" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
+      <rect x="1.5" y="1.5" width="897" height="257" rx="18" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
     </g>
 </g>
 </svg>

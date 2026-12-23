@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-mini_stats"><rect x="1.0" y="1.0" width="898.0" height="218.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-mini_stats" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-mini_stats" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-mini_stats" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-mini_stats" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-mini_stats" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-mini_stats" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,19 +88,19 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-neon">
-<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-mini_stats)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-mini_stats)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-mini_stats)">
   <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw-mini_stats)" />
   <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw2-mini_stats)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">snapshot</text>
-  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">STATS</text>
-  <text x="36.0" y="96.0" fill="#f4f4f5" font-size="48" font-weight="900">21</text><text x="36.0" y="120.0" fill="#8a8a95" font-size="11" font-weight="700" letter-spacing="1">REPOSITORIES</text><text x="320.0" y="96.0" fill="#f4f4f5" font-size="48" font-weight="900">2</text><text x="320.0" y="120.0" fill="#8a8a95" font-size="11" font-weight="700" letter-spacing="1">TOTAL STARS</text><text x="610.0" y="96.0" fill="#f4f4f5" font-size="48" font-weight="900">1</text><text x="610.0" y="120.0" fill="#8a8a95" font-size="11" font-weight="700" letter-spacing="1">FOLLOWERS</text><rect x="36.0" y="154.0" width="828.0" height="6.0" fill="#27272e" rx="3"/><rect x="36.0" y="154.0" width="640.0" height="6.0" fill="url(#ac-mini_stats)" rx="3" class="gr"/><text x="36.0" y="184.0" fill="#8a8a95" font-size="13" >@wiayouhi • Active open-source developer</text>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">snapshot</text>
+  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">STATS</text>
+  <text x="36.0" y="96.0" fill="#f0edfc" font-size="48" font-weight="900">21</text><text x="36.0" y="120.0" fill="#8a81a8" font-size="11" font-weight="700" letter-spacing="1">REPOSITORIES</text><text x="320.0" y="96.0" fill="#a78bfa" font-size="48" font-weight="900">2</text><text x="320.0" y="120.0" fill="#8a81a8" font-size="11" font-weight="700" letter-spacing="1">TOTAL STARS</text><text x="610.0" y="96.0" fill="#f0edfc" font-size="48" font-weight="900">1</text><text x="610.0" y="120.0" fill="#8a81a8" font-size="11" font-weight="700" letter-spacing="1">FOLLOWERS</text><rect x="36.0" y="154.0" width="828.0" height="6.0" fill="#2e2744" rx="3"/><rect x="36.0" y="154.0" width="640.0" height="6.0" fill="url(#ac-mini_stats)" rx="3" class="gr"/><text x="36.0" y="184.0" fill="#8a81a8" font-size="13" >@wiayouhi • Active open-source developer</text>
 </g>
 
     <g clip-path="url(#cp-mini_stats)" pointer-events="none">
       <rect class="gloss-beam" x="-260" y="-40" width="180" height="300" fill="url(#gl-mini_stats)" transform="skewX(-22)"/>
       <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-mini_stats)" opacity="0.9"/>
-      <rect x="1.5" y="1.5" width="897" height="217" rx="18" fill="none" stroke="#f4f4f5" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
+      <rect x="1.5" y="1.5" width="897" height="217" rx="18" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
     </g>
 </g>
 </svg>

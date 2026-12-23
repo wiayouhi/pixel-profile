@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-timeline"><rect x="1.0" y="1.0" width="898.0" height="188.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-timeline" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-timeline" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-timeline" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-timeline" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-timeline" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-timeline" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-float">
-<rect x="1.0" y="1.0" width="898.0" height="188.0" fill="url(#bg-timeline)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="188.0" fill="url(#bg-timeline)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-timeline)">
   <rect x="0.0" y="0.0" width="900.0" height="190.0" fill="url(#aw-timeline)" />
   <rect x="0.0" y="0.0" width="900.0" height="190.0" fill="url(#aw2-timeline)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">developer timeline</text>
-  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">JOURNEY</text>
-  <line x1="90" y1="100" x2="810" y2="100" stroke="#27272e" stroke-width="3"/><rect x="90.0" y="98.5" width="720.0" height="3.0" fill="url(#ac-timeline)" rx="2" class="gr"/><g class="in" style="animation-delay:0.00s"><circle cx="110" cy="100" r="9" fill="#0f0f12" stroke="#f4f4f5" stroke-width="3"/><circle cx="110" cy="100" r="4" fill="#a1a1aa" class="sh" style="animation-delay:0.00s"/><text x="110.0" y="78.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="800">2022</text><text x="110.0" y="134.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="700">Started coding</text><text x="110.0" y="154.0" fill="#8a8a95" font-size="11" text-anchor="middle">First scripts &amp; web</text></g><g class="in" style="animation-delay:0.20s"><circle cx="336" cy="100" r="9" fill="#0f0f12" stroke="#f4f4f5" stroke-width="3"/><circle cx="336" cy="100" r="4" fill="#a1a1aa" class="sh" style="animation-delay:0.35s"/><text x="336.0" y="78.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="800">2023</text><text x="336.0" y="134.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="700">Open source</text><text x="336.0" y="154.0" fill="#8a8a95" font-size="11" text-anchor="middle">Shipped tools &amp; APIs</text></g><g class="in" style="animation-delay:0.40s"><circle cx="562" cy="100" r="9" fill="#0f0f12" stroke="#f4f4f5" stroke-width="3"/><circle cx="562" cy="100" r="4" fill="#a1a1aa" class="sh" style="animation-delay:0.70s"/><text x="562.0" y="78.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="800">2024</text><text x="562.0" y="134.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="700">Full-stack</text><text x="562.0" y="154.0" fill="#8a8a95" font-size="11" text-anchor="middle">Apps, UI &amp; automation</text></g><g class="in" style="animation-delay:0.60s"><circle cx="788" cy="100" r="9" fill="#0f0f12" stroke="#f4f4f5" stroke-width="3"/><circle cx="788" cy="100" r="4" fill="#a1a1aa" class="sh" style="animation-delay:1.05s"/><text x="788.0" y="78.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="800">2025</text><text x="788.0" y="134.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="700">Studio era</text><text x="788.0" y="154.0" fill="#8a8a95" font-size="11" text-anchor="middle">Design &amp; motion SVGs</text></g>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">developer timeline</text>
+  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">JOURNEY</text>
+  <line x1="90" y1="100" x2="810" y2="100" stroke="#2e2744" stroke-width="3"/><rect x="90.0" y="98.5" width="720.0" height="3.0" fill="url(#ac-timeline)" rx="2" class="gr"/><g class="in" style="animation-delay:0.00s"><circle cx="110" cy="100" r="9" fill="#14111f" stroke="#a78bfa" stroke-width="3"/><circle cx="110" cy="100" r="4" fill="#f472b6" class="sh" style="animation-delay:0.00s"/><text x="110.0" y="78.0" fill="#a78bfa" font-size="14" text-anchor="middle" font-weight="800">2022</text><text x="110.0" y="134.0" fill="#f0edfc" font-size="14" text-anchor="middle" font-weight="700">Started coding</text><text x="110.0" y="154.0" fill="#8a81a8" font-size="11" text-anchor="middle">First scripts &amp; web</text></g><g class="in" style="animation-delay:0.20s"><circle cx="336" cy="100" r="9" fill="#14111f" stroke="#a78bfa" stroke-width="3"/><circle cx="336" cy="100" r="4" fill="#f472b6" class="sh" style="animation-delay:0.35s"/><text x="336.0" y="78.0" fill="#a78bfa" font-size="14" text-anchor="middle" font-weight="800">2023</text><text x="336.0" y="134.0" fill="#f0edfc" font-size="14" text-anchor="middle" font-weight="700">Open source</text><text x="336.0" y="154.0" fill="#8a81a8" font-size="11" text-anchor="middle">Shipped tools &amp; APIs</text></g><g class="in" style="animation-delay:0.40s"><circle cx="562" cy="100" r="9" fill="#14111f" stroke="#a78bfa" stroke-width="3"/><circle cx="562" cy="100" r="4" fill="#f472b6" class="sh" style="animation-delay:0.70s"/><text x="562.0" y="78.0" fill="#a78bfa" font-size="14" text-anchor="middle" font-weight="800">2024</text><text x="562.0" y="134.0" fill="#f0edfc" font-size="14" text-anchor="middle" font-weight="700">Full-stack</text><text x="562.0" y="154.0" fill="#8a81a8" font-size="11" text-anchor="middle">Apps, UI &amp; automation</text></g><g class="in" style="animation-delay:0.60s"><circle cx="788" cy="100" r="9" fill="#14111f" stroke="#a78bfa" stroke-width="3"/><circle cx="788" cy="100" r="4" fill="#f472b6" class="sh" style="animation-delay:1.05s"/><text x="788.0" y="78.0" fill="#a78bfa" font-size="14" text-anchor="middle" font-weight="800">2025</text><text x="788.0" y="134.0" fill="#f0edfc" font-size="14" text-anchor="middle" font-weight="700">Studio era</text><text x="788.0" y="154.0" fill="#8a81a8" font-size="11" text-anchor="middle">Design &amp; motion SVGs</text></g>
 </g>
 
     <g clip-path="url(#cp-timeline)" pointer-events="none">

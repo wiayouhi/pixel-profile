@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-divider_glow"><rect x="1.0" y="1.0" width="898.0" height="82.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-divider_glow" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-divider_glow" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-divider_glow" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-divider_glow" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-divider_glow" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-divider_glow" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-breathe">
-<rect x="1.0" y="1.0" width="898.0" height="82.0" fill="url(#bg-divider_glow)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="82.0" fill="url(#bg-divider_glow)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-divider_glow)">
   <rect x="0.0" y="0.0" width="900.0" height="84.0" fill="url(#aw-divider_glow)" />
   <rect x="0.0" y="0.0" width="900.0" height="84.0" fill="url(#aw2-divider_glow)" />
   
   
-  <line x1="60" y1="42" x2="840" y2="42" stroke="#27272e" stroke-width="2"/><rect x="240.0" y="40.0" width="420.0" height="4.0" fill="url(#ac-divider_glow)" rx="2" class="gr"/><polygon points="450,30 462,42 450,54 438,42" fill="#f4f4f5" class="sh"/>
+  <line x1="60" y1="42" x2="840" y2="42" stroke="#2e2744" stroke-width="2"/><rect x="240.0" y="40.0" width="420.0" height="4.0" fill="url(#ac-divider_glow)" rx="2" class="gr"/><polygon points="450,30 462,42 450,54 438,42" fill="#a78bfa" class="sh"/>
 </g>
 
     <g clip-path="url(#cp-divider_glow)" pointer-events="none">

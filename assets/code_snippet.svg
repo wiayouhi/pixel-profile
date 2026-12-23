@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-code_snippet"><rect x="1.0" y="1.0" width="898.0" height="238.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-code_snippet" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-code_snippet" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-code_snippet" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-code_snippet" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-code_snippet" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-code_snippet" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-float">
-<rect x="1.0" y="1.0" width="898.0" height="238.0" fill="url(#bg-code_snippet)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="238.0" fill="url(#bg-code_snippet)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-code_snippet)">
   <rect x="0.0" y="0.0" width="900.0" height="240.0" fill="url(#aw-code_snippet)" />
   <rect x="0.0" y="0.0" width="900.0" height="240.0" fill="url(#aw2-code_snippet)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">profile.config.js</text>
-  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">CODE</text>
-  <text x="42.0" y="76.0" fill="#f4f4f5" font-size="14" font-weight="700">const</text><text x="118.0" y="76.0" fill="#f4f4f5" font-size="14" > dev = {</text><text x="42.0" y="106.0" fill="#f4f4f5" font-size="14" font-weight="700">  name:</text><text x="118.0" y="106.0" fill="#f4f4f5" font-size="14" > &quot;WIA&quot;,</text><text x="42.0" y="136.0" fill="#f4f4f5" font-size="14" font-weight="700">  role:</text><text x="118.0" y="136.0" fill="#f4f4f5" font-size="14" > &quot;Python developer, creator and &quot;,</text><text x="42.0" y="166.0" fill="#f4f4f5" font-size="14" font-weight="700">  stack:</text><text x="118.0" y="166.0" fill="#f4f4f5" font-size="14" > [&quot;Python&quot;, &quot;JavaScript&quot;, &quot;TypeScript&quot;],</text><text x="42.0" y="196.0" fill="#f4f4f5" font-size="14" font-weight="700">  loc:</text><text x="118.0" y="196.0" fill="#f4f4f5" font-size="14" > &quot;Thailand&quot;</text><text x="42.0" y="226.0" fill="#8a8a95" font-size="14" >};</text>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">profile.config.js</text>
+  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">CODE</text>
+  <text x="42.0" y="76.0" fill="#a78bfa" font-size="14" font-weight="700">const</text><text x="118.0" y="76.0" fill="#f0edfc" font-size="14" > dev = {</text><text x="42.0" y="106.0" fill="#a78bfa" font-size="14" font-weight="700">  name:</text><text x="118.0" y="106.0" fill="#f0edfc" font-size="14" > &quot;WIA&quot;,</text><text x="42.0" y="136.0" fill="#a78bfa" font-size="14" font-weight="700">  role:</text><text x="118.0" y="136.0" fill="#f0edfc" font-size="14" > &quot;Python developer, creator and &quot;,</text><text x="42.0" y="166.0" fill="#a78bfa" font-size="14" font-weight="700">  stack:</text><text x="118.0" y="166.0" fill="#f0edfc" font-size="14" > [&quot;Python&quot;, &quot;JavaScript&quot;, &quot;TypeScript&quot;],</text><text x="42.0" y="196.0" fill="#a78bfa" font-size="14" font-weight="700">  loc:</text><text x="118.0" y="196.0" fill="#f0edfc" font-size="14" > &quot;Thailand&quot;</text><text x="42.0" y="226.0" fill="#8a81a8" font-size="14" >};</text>
 </g>
 
     <g clip-path="url(#cp-code_snippet)" pointer-events="none">

@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-ascii_card"><rect x="1.0" y="1.0" width="898.0" height="218.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-ascii_card" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-ascii_card" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-ascii_card" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-ascii_card" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-ascii_card" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-ascii_card" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="">
-<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-ascii_card)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-ascii_card)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-ascii_card)">
   <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw-ascii_card)" />
   <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw2-ascii_card)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">unicode // glyph frame</text>
-  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">GLYPH</text>
-  <text x="450.0" y="74.0" fill="#f4f4f5" font-size="15" text-anchor="middle" >╔══════════════════════════════════════════════════════════╗</text><text x="450.0" y="98.0" fill="#f4f4f5" font-size="15" text-anchor="middle" class="sh" style="animation-delay:0.30s">║   ◈  WIA                   //  ACTIVE NODE  ◈   ║</text><text x="450.0" y="122.0" fill="#f4f4f5" font-size="15" text-anchor="middle" >╠══════════════════════════════════════════════════════════╣</text><text x="450.0" y="146.0" fill="#f4f4f5" font-size="15" text-anchor="middle" >║   ░░▒▒▓▓██  SYSTEMS ONLINE • MOTION ENABLED  ██▓▓▒▒░░    ║</text><text x="450.0" y="170.0" fill="#a1a1aa" font-size="15" text-anchor="middle" class="sh" style="animation-delay:1.20s">║   ◆ ◇ ▲ ● ◉ ★   PROFILE STUDIO V2 EDITION   ★ ◉ ● ▲ ◇ ◆  ║</text><text x="450.0" y="194.0" fill="#f4f4f5" font-size="15" text-anchor="middle" >╚══════════════════════════════════════════════════════════╝</text>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">unicode // glyph frame</text>
+  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">GLYPH</text>
+  <text x="450.0" y="74.0" fill="#f0edfc" font-size="15" text-anchor="middle" >╔══════════════════════════════════════════════════════════╗</text><text x="450.0" y="98.0" fill="#a78bfa" font-size="15" text-anchor="middle" class="sh" style="animation-delay:0.30s">║   ◈  WIA                   //  ACTIVE NODE  ◈   ║</text><text x="450.0" y="122.0" fill="#f0edfc" font-size="15" text-anchor="middle" >╠══════════════════════════════════════════════════════════╣</text><text x="450.0" y="146.0" fill="#f0edfc" font-size="15" text-anchor="middle" >║   ░░▒▒▓▓██  SYSTEMS ONLINE • MOTION ENABLED  ██▓▓▒▒░░    ║</text><text x="450.0" y="170.0" fill="#f472b6" font-size="15" text-anchor="middle" class="sh" style="animation-delay:1.20s">║   ◆ ◇ ▲ ● ◉ ★   PROFILE STUDIO V2 EDITION   ★ ◉ ● ▲ ◇ ◆  ║</text><text x="450.0" y="194.0" fill="#f0edfc" font-size="15" text-anchor="middle" >╚══════════════════════════════════════════════════════════╝</text>
 </g>
 
     <g clip-path="url(#cp-ascii_card)" pointer-events="none">

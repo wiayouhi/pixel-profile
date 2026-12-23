@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-footer"><rect x="1.0" y="1.0" width="898.0" height="148.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-footer" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-footer" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-footer" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-footer" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-footer" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-footer" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-breathe">
-<rect x="1.0" y="1.0" width="898.0" height="148.0" fill="url(#bg-footer)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="148.0" fill="url(#bg-footer)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-footer)">
   <rect x="0.0" y="0.0" width="900.0" height="150.0" fill="url(#aw-footer)" />
   <rect x="0.0" y="0.0" width="900.0" height="150.0" fill="url(#aw2-footer)" />
   
   
-  <path d="M0 78 Q150 28 300 78 T600 78 T900 78 L900 150 L0 150 Z" fill="#f4f4f5" opacity="0.22" class="wave"/><path d="M0 96 Q150 56 300 96 T600 96 T900 96 L900 150 L0 150 Z" fill="#a1a1aa" opacity="0.18" class="wave"/><text x="450.0" y="118.0" fill="#f4f4f5" font-size="14" text-anchor="middle" font-weight="700" letter-spacing="0.8">Made with Profile Studio • @wiayouhi</text><circle cx="140" cy="44" r="3" fill="#f4f4f5" class="float"/><circle cx="760" cy="38" r="2.5" fill="#a1a1aa" class="sh"/>
+  <path d="M0 78 Q150 28 300 78 T600 78 T900 78 L900 150 L0 150 Z" fill="#a78bfa" opacity="0.22" class="wave"/><path d="M0 96 Q150 56 300 96 T600 96 T900 96 L900 150 L0 150 Z" fill="#f472b6" opacity="0.18" class="wave"/><text x="450.0" y="118.0" fill="#f0edfc" font-size="14" text-anchor="middle" font-weight="700" letter-spacing="0.8">Made with Profile Studio • @wiayouhi</text><circle cx="140" cy="44" r="3" fill="#a78bfa" class="float"/><circle cx="760" cy="38" r="2.5" fill="#f472b6" class="sh"/>
 </g>
 
     <g clip-path="url(#cp-footer)" pointer-events="none">

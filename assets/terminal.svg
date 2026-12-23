@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-terminal"><rect x="1.0" y="1.0" width="898.0" height="228.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-terminal" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-terminal" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-terminal" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-terminal" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-terminal" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-terminal" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,19 +88,19 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-neon">
-<rect x="1.0" y="1.0" width="898.0" height="228.0" fill="url(#bg-terminal)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="228.0" fill="url(#bg-terminal)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-terminal)">
   <rect x="0.0" y="0.0" width="900.0" height="230.0" fill="url(#aw-terminal)" />
   <rect x="0.0" y="0.0" width="900.0" height="230.0" fill="url(#aw2-terminal)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">terminal // neofetch</text>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">terminal // neofetch</text>
   
-  <circle cx="836" cy="30" r="5" fill="#ff5f56"/><circle cx="854" cy="30" r="5" fill="#ffbd2e"/><circle cx="872" cy="30" r="5" fill="#27c93f"/><g class="in" style="animation-delay:0.00s"><text x="36.0" y="74.0" fill="#f4f4f5" font-size="14" font-weight="700">$ whoami</text><text x="170.0" y="74.0" fill="#f4f4f5" font-size="14" >WIA — @wiayouhi</text></g><g class="in" style="animation-delay:0.20s"><text x="36.0" y="104.0" fill="#f4f4f5" font-size="14" font-weight="700">$ role</text><text x="170.0" y="104.0" fill="#f4f4f5" font-size="14" >Python developer, creator and gamer</text></g><g class="in" style="animation-delay:0.40s"><text x="36.0" y="134.0" fill="#f4f4f5" font-size="14" font-weight="700">$ location</text><text x="170.0" y="134.0" fill="#f4f4f5" font-size="14" >Thailand</text></g><g class="in" style="animation-delay:0.60s"><text x="36.0" y="164.0" fill="#f4f4f5" font-size="14" font-weight="700">$ stack</text><text x="170.0" y="164.0" fill="#f4f4f5" font-size="14" >Python, JavaScript, TypeScript, React</text></g><g class="in" style="animation-delay:0.80s"><text x="36.0" y="194.0" fill="#f4f4f5" font-size="14" font-weight="700">$ status</text><text x="170.0" y="194.0" fill="#f4f4f5" font-size="14" >shipping glossy animated SVGs</text></g><text x="36.0" y="214.0" fill="#f4f4f5" font-size="14" font-weight="700">$</text><rect x="54.0" y="200.0" width="10.0" height="16.0" fill="#f4f4f5" class="cur" rx="2"/>
+  <circle cx="836" cy="30" r="5" fill="#ff5f56"/><circle cx="854" cy="30" r="5" fill="#ffbd2e"/><circle cx="872" cy="30" r="5" fill="#27c93f"/><g class="in" style="animation-delay:0.00s"><text x="36.0" y="74.0" fill="#a78bfa" font-size="14" font-weight="700">$ whoami</text><text x="170.0" y="74.0" fill="#f0edfc" font-size="14" >WIA — @wiayouhi</text></g><g class="in" style="animation-delay:0.20s"><text x="36.0" y="104.0" fill="#a78bfa" font-size="14" font-weight="700">$ role</text><text x="170.0" y="104.0" fill="#f0edfc" font-size="14" >Python developer, creator and gamer</text></g><g class="in" style="animation-delay:0.40s"><text x="36.0" y="134.0" fill="#a78bfa" font-size="14" font-weight="700">$ location</text><text x="170.0" y="134.0" fill="#f0edfc" font-size="14" >Thailand</text></g><g class="in" style="animation-delay:0.60s"><text x="36.0" y="164.0" fill="#a78bfa" font-size="14" font-weight="700">$ stack</text><text x="170.0" y="164.0" fill="#f0edfc" font-size="14" >Python, JavaScript, TypeScript, React</text></g><g class="in" style="animation-delay:0.80s"><text x="36.0" y="194.0" fill="#a78bfa" font-size="14" font-weight="700">$ status</text><text x="170.0" y="194.0" fill="#f0edfc" font-size="14" >shipping glossy animated SVGs</text></g><text x="36.0" y="214.0" fill="#a78bfa" font-size="14" font-weight="700">$</text><rect x="54.0" y="200.0" width="10.0" height="16.0" fill="#a78bfa" class="cur" rx="2"/>
 </g>
 
     <g clip-path="url(#cp-terminal)" pointer-events="none">
       <rect class="gloss-beam" x="-260" y="-40" width="180" height="310" fill="url(#gl-terminal)" transform="skewX(-22)"/>
       <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-terminal)" opacity="0.9"/>
-      <rect x="1.5" y="1.5" width="897" height="227" rx="18" fill="none" stroke="#f4f4f5" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
+      <rect x="1.5" y="1.5" width="897" height="227" rx="18" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
     </g>
 </g>
 </svg>

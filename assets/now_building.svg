@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280"><rect x="1.0" y="1.0" width="898.0" height="278.0" fill="#0f0f12" rx="18" stroke="#27272e" stroke-width="1.2"/><svg x="0" y="30.0" width="900" height="220" viewBox="0 0 900 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280"><rect x="1.0" y="1.0" width="898.0" height="278.0" fill="#14111f" rx="18" stroke="#2e2744" stroke-width="1.2"/><svg x="0" y="30.0" width="900" height="220" viewBox="0 0 900 220">
 <defs>
   <clipPath id="cp-now_building"><rect x="1.0" y="1.0" width="898.0" height="218.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-now_building" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-now_building" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-now_building" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-now_building" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-now_building" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-now_building" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-breathe">
-<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-now_building)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="218.0" fill="url(#bg-now_building)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-now_building)">
   <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw-now_building)" />
   <rect x="0.0" y="0.0" width="900.0" height="220.0" fill="url(#aw2-now_building)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">currently building</text>
-  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">SHIPPING</text>
-  <circle cx="62" cy="118" r="24" fill="none" stroke="#f4f4f5" stroke-width="2" class="pulse-ring"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="42.0" y="98.0" width="40.0" height="40.0" fill="#F7DF1E" rx="9.6"/><text x="76.4" y="130.8" fill="#18181b" font-size="19" text-anchor="end" font-weight="800">JS</text></g><text x="108.0" y="108.0" fill="#f4f4f5" font-size="30" font-weight="900">pixel-profile</text><text x="108.0" y="136.0" fill="#8a8a95" font-size="14" >Active development • updated today</text><rect x="42.0" y="168.0" width="816.0" height="10.0" fill="#27272e" rx="5"/><rect x="42.0" y="168.0" width="620.0" height="10.0" fill="url(#ac-now_building)" rx="5" class="gr"/><text x="42.0" y="196.0" fill="#8a8a95" font-size="11" font-weight="700" letter-spacing="1">BUILD PROGRESS</text><text x="858.0" y="196.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="800">76%</text>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">currently building</text>
+  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">SHIPPING</text>
+  <circle cx="62" cy="118" r="24" fill="none" stroke="#a78bfa" stroke-width="2" class="pulse-ring"/><rect x="42.0" y="98.0" width="40.0" height="40.0" fill="#F7DF1E" rx="9.6"/><text x="76.4" y="130.8" fill="#18181b" font-size="19" text-anchor="end" font-weight="800">JS</text><text x="108.0" y="108.0" fill="#f0edfc" font-size="30" font-weight="900">pixel-profile</text><text x="108.0" y="136.0" fill="#8a81a8" font-size="14" >Active development • updated today</text><rect x="42.0" y="168.0" width="816.0" height="10.0" fill="#2e2744" rx="5"/><rect x="42.0" y="168.0" width="620.0" height="10.0" fill="url(#ac-now_building)" rx="5" class="gr"/><text x="42.0" y="196.0" fill="#8a81a8" font-size="11" font-weight="700" letter-spacing="1">BUILD PROGRESS</text><text x="858.0" y="196.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="800">76%</text>
 </g>
 
     <g clip-path="url(#cp-now_building)" pointer-events="none">

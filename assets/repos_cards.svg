@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-repos_cards"><rect x="1.0" y="1.0" width="898.0" height="238.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-repos_cards" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#17171c"/>
-    <stop offset="100%" stop-color="#0f0f12"/>
+    <stop offset="0%" stop-color="#1d182d"/>
+    <stop offset="100%" stop-color="#14111f"/>
   </linearGradient>
   <linearGradient id="ac-repos_cards" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5"/>
-    <stop offset="100%" stop-color="#a1a1aa"/>
+    <stop offset="0%" stop-color="#a78bfa"/>
+    <stop offset="100%" stop-color="#f472b6"/>
   </linearGradient>
   <linearGradient id="gl-repos_cards" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#f4f4f5" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-repos_cards" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#a1a1aa" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-repos_cards" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#f4f4f5" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-repos_cards" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#a1a1aa" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#a1a1aa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="">
-<rect x="1.0" y="1.0" width="898.0" height="238.0" fill="url(#bg-repos_cards)" rx="18" stroke="#27272e" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="238.0" fill="url(#bg-repos_cards)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
 <g clip-path="url(#cp-repos_cards)">
   <rect x="0.0" y="0.0" width="900.0" height="240.0" fill="url(#aw-repos_cards)" />
   <rect x="0.0" y="0.0" width="900.0" height="240.0" fill="url(#aw2-repos_cards)" />
-  <circle cx="32" cy="31" r="4" fill="#f4f4f5" class="sh"/><text x="46.0" y="36.0" fill="#8a8a95" font-size="14" font-weight="600" letter-spacing="0.4">featured repositories</text>
-  <text x="870.0" y="36.0" fill="#f4f4f5" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">BENTO</text>
-  <g class="in" style="animation-delay:0.00s"><rect x="28.0" y="54.0" width="416.0" height="76.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="42.0" y="70.0" width="28.0" height="28.0" fill="#F7DF1E" rx="6.72"/><text x="66.1" y="93.0" fill="#18181b" font-size="13" text-anchor="end" font-weight="800">JS</text></g><text x="80.0" y="84.0" fill="#f4f4f5" font-size="16" font-weight="700">pixel-profile</text><text x="80.0" y="104.0" fill="#8a8a95" font-size="12" >JavaScript • Updated today</text><text x="424.0" y="84.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="42.0" y="118.0" width="388.0" height="3.0" fill="#27272e" rx="2"/><rect x="42.0" y="118.0" width="140.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g><g class="in" style="animation-delay:0.12s"><rect x="456.0" y="54.0" width="416.0" height="76.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="470.0" y="70.0" width="28.0" height="28.0" fill="#F7DF1E" rx="6.72"/><text x="494.1" y="93.0" fill="#18181b" font-size="13" text-anchor="end" font-weight="800">JS</text></g><text x="508.0" y="84.0" fill="#f4f4f5" font-size="16" font-weight="700">status-monitor</text><text x="508.0" y="104.0" fill="#8a8a95" font-size="12" >JavaScript • Updated 7d ago</text><text x="852.0" y="84.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="470.0" y="118.0" width="388.0" height="3.0" fill="#27272e" rx="2"/><rect x="470.0" y="118.0" width="195.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g><g class="in" style="animation-delay:0.24s"><rect x="28.0" y="142.0" width="416.0" height="76.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="42.0" y="158.0" width="28.0" height="28.0" fill="#3178C6" rx="6.72"/><text x="66.1" y="181.0" fill="#ffffff" font-size="13" text-anchor="end" font-weight="800">TS</text></g><text x="80.0" y="172.0" fill="#f4f4f5" font-size="16" font-weight="700">my-animated-website</text><text x="80.0" y="192.0" fill="#8a8a95" font-size="12" >TypeScript • Updated 12d ago</text><text x="424.0" y="172.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="42.0" y="206.0" width="388.0" height="3.0" fill="#27272e" rx="2"/><rect x="42.0" y="206.0" width="250.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g><g class="in" style="animation-delay:0.36s"><rect x="456.0" y="142.0" width="416.0" height="76.0" fill="#070708" rx="12" stroke="#27272e"/><g opacity="0.88" style="filter:grayscale(1) contrast(1.1) brightness(1.08)"><rect x="470.0" y="158.0" width="28.0" height="28.0" fill="#3178C6" rx="6.72"/><text x="494.1" y="181.0" fill="#ffffff" font-size="13" text-anchor="end" font-weight="800">TS</text></g><text x="508.0" y="172.0" fill="#f4f4f5" font-size="16" font-weight="700">velotube</text><text x="508.0" y="192.0" fill="#8a8a95" font-size="12" >TypeScript • Updated 14d ago</text><text x="852.0" y="172.0" fill="#f4f4f5" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="470.0" y="206.0" width="388.0" height="3.0" fill="#27272e" rx="2"/><rect x="470.0" y="206.0" width="305.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g>
+  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">featured repositories</text>
+  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">BENTO</text>
+  <g class="in" style="animation-delay:0.00s"><rect x="28.0" y="54.0" width="416.0" height="76.0" fill="#0b0912" rx="12" stroke="#2e2744"/><rect x="42.0" y="70.0" width="28.0" height="28.0" fill="#F7DF1E" rx="6.72"/><text x="66.1" y="93.0" fill="#18181b" font-size="13" text-anchor="end" font-weight="800">JS</text><text x="80.0" y="84.0" fill="#f0edfc" font-size="16" font-weight="700">pixel-profile</text><text x="80.0" y="104.0" fill="#8a81a8" font-size="12" >JavaScript • Updated today</text><text x="424.0" y="84.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="42.0" y="118.0" width="388.0" height="3.0" fill="#2e2744" rx="2"/><rect x="42.0" y="118.0" width="140.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g><g class="in" style="animation-delay:0.12s"><rect x="456.0" y="54.0" width="416.0" height="76.0" fill="#0b0912" rx="12" stroke="#2e2744"/><rect x="470.0" y="70.0" width="28.0" height="28.0" fill="#F7DF1E" rx="6.72"/><text x="494.1" y="93.0" fill="#18181b" font-size="13" text-anchor="end" font-weight="800">JS</text><text x="508.0" y="84.0" fill="#f0edfc" font-size="16" font-weight="700">status-monitor</text><text x="508.0" y="104.0" fill="#8a81a8" font-size="12" >JavaScript • Updated 7d ago</text><text x="852.0" y="84.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="470.0" y="118.0" width="388.0" height="3.0" fill="#2e2744" rx="2"/><rect x="470.0" y="118.0" width="195.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g><g class="in" style="animation-delay:0.24s"><rect x="28.0" y="142.0" width="416.0" height="76.0" fill="#0b0912" rx="12" stroke="#2e2744"/><rect x="42.0" y="158.0" width="28.0" height="28.0" fill="#3178C6" rx="6.72"/><text x="66.1" y="181.0" fill="#ffffff" font-size="13" text-anchor="end" font-weight="800">TS</text><text x="80.0" y="172.0" fill="#f0edfc" font-size="16" font-weight="700">my-animated-website</text><text x="80.0" y="192.0" fill="#8a81a8" font-size="12" >TypeScript • Updated 12d ago</text><text x="424.0" y="172.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="42.0" y="206.0" width="388.0" height="3.0" fill="#2e2744" rx="2"/><rect x="42.0" y="206.0" width="250.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g><g class="in" style="animation-delay:0.36s"><rect x="456.0" y="142.0" width="416.0" height="76.0" fill="#0b0912" rx="12" stroke="#2e2744"/><rect x="470.0" y="158.0" width="28.0" height="28.0" fill="#3178C6" rx="6.72"/><text x="494.1" y="181.0" fill="#ffffff" font-size="13" text-anchor="end" font-weight="800">TS</text><text x="508.0" y="172.0" fill="#f0edfc" font-size="16" font-weight="700">velotube</text><text x="508.0" y="192.0" fill="#8a81a8" font-size="12" >TypeScript • Updated 14d ago</text><text x="852.0" y="172.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">★ 0</text><rect x="470.0" y="206.0" width="388.0" height="3.0" fill="#2e2744" rx="2"/><rect x="470.0" y="206.0" width="305.0" height="3.0" fill="url(#ac-repos_cards)" rx="2" class="gr"/></g>
 </g>
 
     <g clip-path="url(#cp-repos_cards)" pointer-events="none">
