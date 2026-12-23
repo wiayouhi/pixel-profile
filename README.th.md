@@ -50,10 +50,13 @@ python3 -m http.server 8000
 3. ปรับ **Portrait Studio** เลือกรูปแบบ `Squares ⇄ Glyphs` และชุดอักษรพิเศษ หรืออัปโหลดรูปตัวเอง
 4. เลือกเลย์เอาต์แถว (`Mixed`, `Random Balanced`, `Strict 2 Columns`, `Single Column`) และกด **🔀 Shuffle Rows**
 5. ค้นหา/กรองหมวด และเลือกเปิด-ปิด หรือสลับลำดับวิดเจ็ตทั้ง **28 แบบ**
-6. กด **Generate README .md** แล้วเลือก **Download configured profile (.zip)** แตกไฟล์ลงรีโพปลายทาง ชุดนี้มี `README.md`, รูปที่ตรงกับการตั้งค่าใน `assets/` และ `docs/config.json`
-   - ตรวจไฟล์ README เดิมก่อนแทนที่ หน้าเว็บจะเก็บฉบับแก้ไขไว้ในเบราว์เซอร์ ใช้ **Load config** เพื่อเปิดไฟล์ตั้งค่าเดิมได้
+6. ใน **Profile** กรอกชื่อผู้ใช้ GitHub หรือกด **Fill profile from GitHub** เพื่อดึงข้อมูลสาธารณะ แล้วแก้ไขได้ตามต้องการ
+7. กด **Generate README .md** เพื่อดูข้อความล่าสุดและเลือกดูตัวอย่างแต่ละรูป จากนั้นกด **Download configured profile (.zip)** แตกไฟล์แล้วอัปโหลดไปยังรีโพสาธารณะชื่อ `USERNAME/USERNAME`
+   - ZIP มี `README.md`, รูปใน `assets/` และ `docs/config.json` ให้ตรวจไฟล์เดิมก่อนแทนที่
+   - ถ้าเลือก **Include GitHub Actions automatic updates** จะมีไฟล์สำหรับอัปเดตสถิติอัตโนมัติด้วย เปิดสิทธิ์ Read and write ใน Settings → Actions → General แล้วรัน **Update pixel profile** ในแท็บ Actions
    - หากใช้ Raw GitHub ให้เลือกรีโพ Public และสาขาที่อัปโหลดรูปแล้ว ส่วน **Relative (./assets)** ใช้เมื่อ README อยู่ข้างโฟลเดอร์รูป
-7. กด **↓ config.json** เพื่อบันทึกไฟล์ไปแทนที่ `docs/config.json` ใน repo
+
+การคัดลอก Markdown อย่างเดียวจะยังไม่เผยแพร่รูป ให้ใช้ ZIP เพื่ออัปโหลดรูปที่ตรงกับการตั้งค่าด้วย หากแก้ภายหลังให้ส่งออก ZIP ใหม่ หรือเปลี่ยน `docs/config.json` แล้วรัน workflow ที่ติดตั้งไว้
 
 เมื่ออัปโหลดรูปใน **Portrait Studio** จะเห็นภาพตัวอย่างทันที และระบบจะเลือกโหมด **Clear Photo Only** ให้อัตโนมัติ เปลี่ยนเป็นโหมด Glyphs ได้ภายหลัง หากต้องการเผยแพร่รูปใหม่ ให้ดาวน์โหลด **configured profile (.zip)** จากหน้า Generate README แล้วนำ `assets/` และ `docs/config.json` ไปอัปโหลดในรีโพ
 

@@ -2,6 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const os = require('node:os');
+const path = require('node:path');
+const {spawnSync} = require('node:child_process');
 const Pixel = require('../docs/render.js');
 const config = require('../docs/config.json');
 
@@ -68,6 +71,7 @@ test('profile bundle contains the current settings and every referenced image', 
   assert.equal(saved.theme,'ocean');
   assert.deepEqual(saved.widgets,c.widgets);
   assert.match(files['README.md'],/\.\/assets\/hero\.svg/);
+  assert.match(files['README.md'],/^# Alice Example\n/);
   assert.doesNotMatch(files['README.md'],/raw\.githubusercontent\.com/);
   for(const name of c.widgets){
     assert.ok(files['README.md'].includes(`./assets/${name}.svg`));
@@ -75,6 +79,47 @@ test('profile bundle contains the current settings and every referenced image', 
   }
   assert.match(files['assets/contact_card.svg'],/ALICE EXAMPLE/);
   assert.match(files['assets/hero.svg'],/#38bdf8/);
+});
+
+test('profile text changes appear in Markdown and style changes appear in exported SVGs', () => {
+  const c={...config,user:'alice',name:'Alice [Dev]',tagline:'Building & learning',
+    location:'Chiang Mai',stack:'Python, C++',widgets:['hero'],rowPlan:[1]};
+  const md=Pixel.generateMarkdown(c);
+  assert.ok(md.startsWith('# Alice \\[Dev\\]'));
+  assert.match(md,/Building &amp; learning/);
+  assert.match(md,/Chiang Mai/);
+  assert.match(md,/Python, C\+\+/);
+  const original=Pixel.generateAssets(c,{})[0].svg;
+  const changed=Pixel.generateAssets({...c,accent:'#ff00ff'}, {})[0].svg;
+  assert.notEqual(original,changed);
+  assert.match(changed,/#ff00ff/i);
+});
+
+test('standalone workflow bundle builds a profile repository', () => {
+  const source=name=>fs.readFileSync(require.resolve('../docs/'+name),'utf8');
+  const automation={renderSource:source('render.js'),buildSource:source('profile-build.js'),
+    workflowSource:source('profile-workflow.yml')};
+  const c={...config,user:'alice',name:'Alice',widgets:['hero','mini_stats'],rowPlan:[1,1]};
+  const data={githubAvailable:true,contributionsAvailable:true,repos:0,stars:0,followers:0,
+    weeks:[[0]],langs:[],latest:[]};
+  const files=readStoredZip(Pixel.generateProfileBundle(c,data,{automation}));
+  assert.match(files['.github/workflows/pixel-profile.yml'],/node profile-studio\/profile-build\.js --profile/);
+  assert.throws(()=>Pixel.generateProfileBundle(c,data,{automation:{renderSource:'x'}}));
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pixel-profile-test-'));
+  try{
+    for(const [name,content] of Object.entries(files)){
+      const file=path.join(dir,name);
+      fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content);
+    }
+    const mock=`global.fetch=async url=>({ok:true,json:async()=>url.includes('/graphql')
+      ? {data:{user:{contributionsCollection:{contributionCalendar:{weeks:[{contributionDays:[{contributionCount:1}]}]}}}}}
+      : url.includes('/repos?')?[]:{login:'alice',public_repos:0,followers:0}});
+      process.argv.push('--profile');require('./profile-studio/profile-build.js');`;
+    const result=spawnSync(process.execPath,['-e',mock],{cwd:dir,encoding:'utf8',timeout:30000});
+    assert.equal(result.status,0,result.stderr);
+    assert.match(fs.readFileSync(path.join(dir,'README.md'),'utf8'),/^# Alice\n/);
+    assert.match(fs.readFileSync(path.join(dir,'assets/hero.svg'),'utf8'),/^<svg/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 
 test('missing GitHub data never inserts example repositories or languages', () => {
@@ -92,19 +137,24 @@ test('editor defaults follow the profile and respect selected source settings', 
   const functions = html.slice(html.indexOf('let mdOwnerEdited='), html.indexOf('async function presence()'));
   const elements = Object.fromEntries(
     ['mdOwner', 'mdRepo', 'mdMode', 'mdBranch', 'mdRawWrap', 'mdBranchWrap', 'mdCustomWrap',
-      'mdCustom', 'mdHint', 'mdOut', 'copyMd', 'dlMd', 'bundleStatus'].map(id => [id, { value: '', style: {} }])
+      'mdCustom', 'mdHint', 'mdOut', 'copyMd', 'dlMd', 'bundleStatus', 'mdProfileLink',
+      'mdPreviewWidget', 'mdPreviewImage'].map(id => [id, {
+        value:'',style:{},replaceChildren(){},removeAttribute(key){delete this[key];}
+      }])
   );
   elements.mdMode.value = 'raw';
   elements.mdBranch.value = 'main';
   const context = vm.createContext({
     $: id => elements[id], Pixel, configReady:true, D:{githubAvailable:true,contributionsAvailable:true},
     c: { user: 'alice', widgets: ['hero'], rowPlan: [1] },
+    document:{createElement:()=>({})},svgSrc:n=>'preview:'+n,
     location: { hostname: 'alice.github.io', pathname: '/studio/' },
     genMarkdown: (c, opts) => Pixel.generateMarkdown(c, opts)
   });
   vm.runInContext(functions + '\nupdateMd();', context);
-  assert.equal(elements.mdRepo.value, 'studio');
-  assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
+  assert.equal(elements.mdRepo.value, 'alice');
+  assert.equal(elements.mdProfileLink.href,'https://github.com/alice/alice');
+  assert.match(elements.mdOut.value, /alice\/alice\/main\/assets\/hero\.svg/);
   elements.mdRepo.value = 'profile';
   elements.mdBranch.value = 'pages';
   vm.runInContext('mdRepoEdited=true;updateMd();', context);
@@ -129,6 +179,7 @@ function revision(value){
 async function createEditor(storage,repositoryConfig=config){
   const html=fs.readFileSync(require.resolve('../docs/index.html'),'utf8');
   const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+  const downloads=[],blobs=new Map(),clipboard=[];
   class Element {
     constructor(){
       this.value='';this.children=[];this.dataset={};
@@ -142,6 +193,7 @@ async function createEditor(storage,repositoryConfig=config){
     setAttribute(){}
     removeAttribute(key){delete this[key];}
     addEventListener(){}
+    click(){downloads.push({name:this.download,blob:blobs.get(this.href)});}
     showModal(){this.open=true;}
     close(){this.open=false;}
   }
@@ -178,19 +230,27 @@ async function createEditor(storage,repositoryConfig=config){
     createElement:tag=>tag==='canvas'?new Canvas():new Element(),
     createDocumentFragment:()=>new Element(),documentElement:new Element()
   };
-  const fetch=async url=>({ok:true,json:async()=>{
+  const fetch=async url=>({ok:true,text:async()=>{
+    const file=url.split('?')[0];
+    return fs.readFileSync(require.resolve('../docs/'+file),'utf8');
+  },json:async()=>{
     if(url.startsWith('config.json')) return repositoryConfig;
     if(url.includes('/repos?')) return [];
-    return {login:'alice',public_repos:0,followers:0};
+    return {login:'alice',name:'Alice Example',bio:'Creates tools',location:'Bangkok',
+      public_repos:0,followers:0};
   }});
   const context=vm.createContext({
     document,Pixel,fetch,Image:PhotoImage,location:{hostname:'localhost',pathname:'/'},
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
-    URL:{createObjectURL:file=>'blob:'+file.name,revokeObjectURL(){}},confirm:()=>true,
+    URL:{createObjectURL:file=>{
+      const url=file.name?'blob:'+file.name:'blob:download-'+blobs.size;
+      blobs.set(url,file);return url;
+    },revokeObjectURL(){}},
+    navigator:{clipboard:{writeText:async value=>clipboard.push(value)}},confirm:()=>true,
     setInterval(){},setTimeout(){return 1;},clearTimeout(){},TextEncoder,Blob,console
   });
   await vm.runInContext(script,context);
-  return {context,get,pendingImages};
+  return {context,get,pendingImages,downloads,clipboard};
 }
 
 test('editor restores a browser draft and exports the current changes', async () => {
@@ -206,9 +266,31 @@ test('editor restores a browser draft and exports the current changes', async ()
   vm.runInContext('flushPreview();openMd();',context);
   assert.equal(JSON.parse(storage.get('profile-studio-v2-draft')).config.name,'Updated Alice');
   assert.match(get('mdOut').value,/\.\/assets\/contact_card\.svg/);
+  assert.match(get('mdOut').value,/^# Updated Alice\n/);
+  assert.match(decodeURIComponent(get('mdPreviewImage').src),/#ff00ff/i);
   const files=readStoredZip(vm.runInContext('Pixel.generateProfileBundle(c,D)',context));
   assert.equal(JSON.parse(files['docs/config.json']).name,'Updated Alice');
   assert.match(files['assets/contact_card.svg'],/UPDATED ALICE/);
+});
+
+test('public profile import and ZIP export use the latest editor settings', async () => {
+  const {context,get,downloads}=await createEditor(new Map(),{...config,user:'alice'});
+  await vm.runInContext('loadGitHub()',context);
+  assert.equal(get('fillProfile').disabled,false);
+  get('fillProfile').onclick();
+  assert.equal(vm.runInContext('c.name',context),'Alice Example');
+  assert.equal(vm.runInContext('c.tagline',context),'Creates tools');
+  assert.equal(vm.runInContext('c.location',context),'Bangkok');
+  vm.runInContext('openMd()',context);
+  assert.match(get('mdOut').value,/^# Alice Example\n/);
+  assert.equal(get('mdProfileLink').href,'https://github.com/alice/alice');
+  get('includeWorkflow').checked=true;
+  await get('dlBundle').onclick();
+  assert.equal(downloads.at(-1).name,'configured-profile.zip');
+  const files=readStoredZip(await downloads.at(-1).blob.arrayBuffer());
+  assert.match(files['README.md'],/^# Alice Example\n/);
+  assert.ok(files['profile-studio/render.js']);
+  assert.ok(files['.github/workflows/pixel-profile.yml']);
 });
 
 test('uploaded photos replace the avatar and are included in exported SVGs', async () => {

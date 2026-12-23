@@ -117,13 +117,15 @@ python3 -m http.server 8000
 Then open **http://localhost:8000**.
 
 Inside the editor you can:
-1. Enter your **GitHub username**, **Display name**, **Tagline**, **Location**, **Rotating texts**, and **Tech stack** (comma-separated languages/tools to display logos).
+1. Enter your **GitHub username** in **Profile**. Use **Fill profile from GitHub** for public details, or enter your own display name, tagline, location, rotating texts and tech stack.
 2. Click a **Theme swatch** or hit **🎲 Surprise Me** to watch connected FLIP transitions & theme color waves.
 3. Choose a **Portrait Style** & **Glyph Set** (or upload your own photo).
 4. Pick a **Balanced Row Layout** (`Mixed`, `Random Balanced`, `Strict 2 Columns`, or `Single Column`) and click **🔀 Shuffle Rows** until the rhythm looks great.
 5. Search, filter by category, toggle, and reorder any of the **28 widgets**.
-6. Click **📄 Generate .md** to **Copy Markdown** or **Download `README.md`** ready to paste!
-7. Click **↓ config.json** to download your settings and replace `docs/config.json` in your repository.
+6. Open **Generate README .md** to see the current profile text and preview its images.
+7. Choose **Download configured profile (.zip)** and upload its extracted contents to your public `USERNAME/USERNAME` repository. The ZIP includes the matching SVGs. Leave automatic updates enabled to include the GitHub Actions workflow, then enable read and write workflow permissions in the repository settings.
+
+Copying Markdown alone does not publish newly generated images. See the [setup guide](docs/SETUP.md) for static exports and updates.
 
 ### 2. Automated GitHub Profile Setup (GitHub Actions)
 
@@ -168,6 +170,8 @@ node scripts/build.js
 | `docs/render.js` | Core engine: 28 widgets, 12 themes, 26+ language logos, layout & markdown generator |
 | `docs/config.json` | Your profile configuration |
 | `scripts/build.js` | GitHub API fetcher & static SVG / `README.md` builder |
+| `docs/profile-build.js` | Shared builder included in standalone profile exports |
+| `docs/profile-workflow.yml` | Optional GitHub Actions workflow for standalone exports |
 | `.github/workflows/update.yml` | Scheduled GitHub Actions auto-updater (every 15 min) |
 | `counter/worker.js` | Optional Cloudflare Worker visitor counter |
 | `examples/` | Sample rendered SVG previews |

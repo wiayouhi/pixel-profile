@@ -7,9 +7,16 @@
 
 ## Exporting a README from the editor
 
-In **Generate README .md**, use **Download configured profile (.zip)** to export the current settings. Extract the ZIP into the target repository. It contains README.md, matching SVGs in assets/, and docs/config.json for the workflow. Check any existing README before replacing it.
+1. Open **Profile**, enter your GitHub username and optionally choose **Fill profile from GitHub**. You can edit the details afterward.
+2. Choose your **Style** and widgets. Open **Generate README .md** to see the current profile text and preview each selected image.
+3. Choose **Download configured profile (.zip)**. Extract it into your public GitHub profile repository, named `USERNAME/USERNAME`. The ZIP includes `README.md`, matching files in `assets/`, and `docs/config.json`.
+4. To refresh GitHub statistics automatically, leave **Include GitHub Actions automatic updates** checked. The ZIP then includes the builder and `.github/workflows/pixel-profile.yml`. Enable Actions and allow read and write workflow permissions in the repository settings. Run **Update pixel profile** from the Actions tab if it has not started after upload.
 
-The editor saves changes as a browser draft. Use **Load config** to open a saved config.json or **Restore repo config** to return to the repository settings. The profile workflow refreshes GitHub statistics and contribution cards from docs/config.json after upload.
+Check existing files before replacing them. The workflow writes `README.md` and `assets/` every six hours and when its settings change. If you only want static images, uncheck automatic updates. The ZIP still includes all images needed by its README.
+
+Copying Markdown alone does not publish the images. Relative paths work when `README.md` and `assets/` are uploaded together. Raw GitHub URLs point to files already published in the selected repository and branch. Upload the newly exported images there when your design changes.
+
+The editor saves changes as a browser draft. Use **Load config** to open a saved config.json or **Restore repo config** to return to the repository settings. To change a published profile, export and upload the new files again, or replace its `docs/config.json` and run its installed workflow.
 
 Uploading a portrait shows a thumbnail and selects Clear Photo Only so the new photo is visible immediately. To publish it, export the configured profile ZIP and upload its assets/ and docs/config.json to the repository. If the repository configuration changes, an older browser draft is kept under **Restore previous browser draft**.
 

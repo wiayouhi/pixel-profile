@@ -1361,17 +1361,28 @@ function createAssetsZip(files){
 }
 
 // Export the current settings and their actual SVGs together.
-function generateProfileBundle(c,D){
+function generateProfileBundle(c,D,options={}){
   const widgets=(c.widgets||[]).filter(n=>!!wrapped[n]);
   const validPlan=Array.isArray(c.rowPlan)&&c.rowPlan.every(n=>n===1||n===2)
     &&c.rowPlan.reduce((a,b)=>a+b,0)===widgets.length;
   const rowPlan=validPlan?c.rowPlan:generateRowPlan(widgets.length,c.layout||'mixed');
   const snapshot={...c,widgets,rowPlan};
-  return createZip([
+  const files=[
     {name:'README.md',content:generateMarkdown(snapshot,{baseUrl:'./assets'})+'\n'},
     {name:'docs/config.json',content:JSON.stringify(snapshot,null,2)+'\n'},
     ...generateAssets(snapshot,D).map(({name,svg})=>({name:`assets/${name}.svg`,content:svg}))
-  ]);
+  ];
+  if(options.automation){
+    const {renderSource,buildSource,workflowSource}=options.automation;
+    if(![renderSource,buildSource,workflowSource].every(s=>typeof s==='string'&&s.length))
+      throw new Error('Profile workflow files unavailable');
+    files.push(
+      {name:'profile-studio/render.js',content:renderSource},
+      {name:'profile-studio/profile-build.js',content:buildSource},
+      {name:'.github/workflows/pixel-profile.yml',content:workflowSource}
+    );
+  }
+  return createZip(files);
 }
 
 // Generate clean, copy-paste-ready GitHub README Markdown matching the exact balanced row layout
@@ -1380,7 +1391,16 @@ function generateMarkdown(c,opts={}){
   const active=(c.widgets||[]).filter(n=>!!widgets[n]);
   const plan=Array.isArray(c.rowPlan)&&c.rowPlan.length?c.rowPlan:generateRowPlan(active.length,c.layout||(c.columns===2?'2col':'1col'));
   const rows=groupRows(active,plan);
-  const lines=['<div align="center">',''];
+  // Profile text remains readable on GitHub even before the images load.
+  const text=value=>String(value||'').replace(/\s+/g,' ').trim()
+    .replace(/&/g,'&amp;').replace(/([\\`*_{}\[\]<>#|])/g,'\\$1');
+  const name=text(c.name||c.user),tagline=text(c.tagline),location=text(c.location),stack=text(c.stack);
+  const lines=[];
+  if(name) lines.push(`# ${name}`,'');
+  if(tagline) lines.push(tagline,'');
+  if(location) lines.push(`📍 ${location}`,'');
+  if(stack) lines.push('**Tech stack**','',stack,'');
+  lines.push('<div align="center">','');
   rows.forEach(row=>{
     if(row.length===1){
       const n=row[0];
