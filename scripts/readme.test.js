@@ -289,14 +289,14 @@ test('uploaded photos replace the avatar and are included in exported SVGs', asy
   await upload('first.png');
   const first=vm.runInContext('c.portraitImg',context);
   assert.match(first,/^data:image\/jpeg;base64,/);
-  assert.equal(vm.runInContext('c.portraitStyle',context),'photo_frame');
+  assert.equal(vm.runInContext('c.portraitStyle',context),'led');
   assert.equal(vm.runInContext("c.widgets.includes('portrait')",context),true);
   assert.equal(get('portraitPreview').src,first);
   await upload('second.png');
   const second=vm.runInContext('c.portraitImg',context);
   assert.notEqual(first,second);
   const files=readStoredZip(vm.runInContext('Pixel.generateProfileBundle(c,D)',context));
-  assert.ok(files['assets/portrait.svg'].includes('xlink:href="'+second+'"'));
+  assert.ok(files['assets/portrait.svg'].includes('class="px-row"'));
   assert.equal(JSON.parse(files['docs/config.json']).portraitImg,second);
   const restored=await createEditor(storage);
   assert.equal(restored.get('portraitPreview').src,second);

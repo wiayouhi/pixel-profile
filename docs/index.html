@@ -231,6 +231,7 @@
 
       <div class="grid2">
         <label>Loop Effect
+          <select id="entrance" aria-label="Entrance animation"><option value="auto">เข้าฉาก: สลับอัตโนมัติ</option><option value="squares">เข้าฉาก: สี่เหลี่ยมเรียง</option><option value="lines">เข้าฉาก: เส้นทีละแถว</option><option value="blinds">เข้าฉาก: แถบแนวตั้ง</option><option value="none">ไม่มีฉากเข้า</option></select>
           <select id="animStyle">
             <option value="random">Random Mix</option>
             <option value="gloss">Gloss Sweep</option>
@@ -279,6 +280,7 @@
         <div class="grid2">
           <label>Mode
             <select id="portraitStyle">
+              <option value="led">LED Dots (ใช้กับรูปในลิงก์)</option>
               <option value="clear_morph">Clear Face ⇄ Glyphs</option>
               <option value="photo_frame">Clear Photo Only</option>
               <option value="random">Auto Cycle (Random)</option>
@@ -306,7 +308,7 @@
           <p class="md-hint" id="portraitStatus" role="status">Using built-in avatar.</p>
         </div>
         <button class="sm" id="dlPhoto">Download portrait.jpg</button>
-        <p class="md-hint">ใช้รูปของตัวเองในลิงก์: อัปโหลดรูป → กดปุ่มนี้ → อัปโหลด portrait.jpg ไปที่หน้าแรกของ repo สาธารณะ USERNAME/USERNAME → คัดลอกโค้ดใหม่ (ลิงก์จะแสดงรูปแบบ Clear Photo Only)</p>
+        <p class="md-hint">รูปแบบ LED Dots ติดไปกับลิงก์ทันที ไม่ต้องอัปโหลดไฟล์ ส่วนรูปชัด (Clear Photo): อัปโหลดรูป → กดปุ่มนี้ → อัปโหลด portrait.jpg ไปที่หน้าแรกของ repo สาธารณะ USERNAME/USERNAME → คัดลอกโค้ดใหม่ (ลิงก์จะแสดงรูปแบบ Clear Photo Only)</p>
       </div>
     </div>
 
@@ -377,7 +379,7 @@
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.6.0"></script>
+<script src="render.js?v=2.7.0"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -584,7 +586,11 @@ function moveWidget(from,to){
 }
 const rowHeight=row=>row.length===2?Math.max(...row.map(n=>svgH(svgRaw(n)))):0;
 const photoId=s=>{let h=5381;for(let i=0;i<s.length;i++) h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36);};
-const linkFor=(n,row)=>apiBase()?Pixel.widgetUrl(apiBase(),n,{...c,photo:c.portraitImg&&['hero','portrait','id_card'].includes(n)?photoId(c.portraitImg):''},row&&rowHeight(row)):'';
+const linkFor=(n,row)=>{
+  if(!apiBase()) return '';
+  const face=['hero','portrait','id_card'].includes(n),clear=['photo_frame','clear_morph'].includes(c.portraitStyle);
+  return Pixel.widgetUrl(apiBase(),n,{...c,px:face,photo:face&&clear&&c.portraitImg?photoId(c.portraitImg):''},row&&rowHeight(row));
+};
 function copyLink(n){
   const url=linkFor(n);
   if(!url){toast('ยังไม่ได้ตั้งค่า API_URL (ดู docs/SETUP.md)');return;}
@@ -656,7 +662,7 @@ function updateMd(){
   const own=!user||user.toLowerCase()===project.owner.toLowerCase();
   const target=own?project:{owner:user,repo:user};
   $('mdOut').value=configReady?genMarkdown(c,live?{url:linkFor}:{baseUrl:Pixel.githubAssetsUrl(target.owner,target.repo)}):'';
-  $('mdNote').textContent=live?'ลิงก์มีการตั้งค่าของคุณอยู่แล้ว คัดลอกไปวางใน README ได้เลย (ถ้าใช้รูปของตัวเอง ต้องอัปโหลด portrait.jpg ไปที่ repo USERNAME/USERNAME ก่อน)'
+  $('mdNote').textContent=live?'ลิงก์มีการตั้งค่าของคุณอยู่แล้ว คัดลอกไปวางใน README ได้เลย (รูปแบบ LED Dots ติดไปกับลิงก์แล้ว)'
     :own?`ลิงก์เต็ม คัดลอกไปวางได้ทุกที่ แต่รูปเป็นแบบที่เผยแพร่อยู่ใน ${target.owner}/${target.repo} ถ้าเปลี่ยนการตั้งค่า ต้องอัปเดต docs/config.json ใน repo ก่อน`
     :`ก่อนรูปจะขึ้น: ดาวน์โหลด ZIP แล้วอัปโหลดไปที่ repo สาธารณะ ${user}/${user} (branch main) ครั้งแรก จากนั้นลิงก์นี้ใช้ได้ทุกที่`;
   $('copyMd').disabled=$('dlBundle').disabled=!configReady;
@@ -798,6 +804,7 @@ function refreshEditor(){
   bindFields();renderCats();
   $('accent').value=c.accent||(Pixel.THEMES[c.theme]||Pixel.THEMES.mono).ac;
   $('animStyle').value=c.animStyle||'random';
+  $('entrance').value=c.entrance||'auto';
   $('speed').value=c.speed||'normal';
   $('anim').checked=c.anim!==false;
   $('edge').value=c.edge||(c.gloss===false?'none':'auto');
@@ -864,6 +871,7 @@ const inputValue=el=>el.value, checkedValue=el=>el.checked;
 enableDrag($('view'));
 bindSetting('accent','accent',inputValue,()=>applyThemeVars());
 bindSetting('animStyle','animStyle',inputValue);
+bindSetting('entrance','entrance',inputValue);
 bindSetting('speed','speed',inputValue);
 bindSetting('anim','anim',checkedValue);
 bindSetting('edge','edge',inputValue);
@@ -879,7 +887,7 @@ $('replay').onclick=()=>{draw(false);toast('Replayed');};
 $('surprise').onclick=ev=>{
   const pool=['mono','slate',...THEME_NAMES];
   const t=pool[Math.floor(Math.random()*pool.length)];
-  const ps=['clear_morph','photo_frame','random','morph','squares','chars','halftone'];
+  const ps=['led','clear_morph','photo_frame','random','morph','squares','chars','halftone'];
   const as=['random','gloss','breathe','float','glitch'];
   const cs=['symbols','blocks','braille','cyber'];
   c.theme=t;c.accent='';
@@ -958,7 +966,7 @@ $('file').onchange=async e=>{
     if(request!==portraitRequest) return;
     const {photo,matrix}=preparePortrait(image);
     c.portraitImg=photo;c.portrait=matrix;
-    c.portraitStyle='photo_frame';$('portraitStyle').value=c.portraitStyle;
+    c.portraitStyle='led';$('portraitStyle').value=c.portraitStyle;
     if(!c.widgets.some(n=>['hero','portrait','id_card'].includes(n))){
       c.widgets.push('portrait');c.rowPlan=[...c.rowPlan,1];
     }

@@ -7,6 +7,10 @@ const F={
 };
 
 const THEMES={
+  crimson:{bg:'#0d0303',card:'#160605',card2:'#220a08',line:'#3f140e',fg:'#fff1ec',dim:'#b5766b',ac:'#ff4a24',ac2:'#ff8a4c'},
+  amber:  {bg:'#0d0800',card:'#161004',card2:'#221908',line:'#3d2d0c',fg:'#fff7e0',dim:'#b09660',ac:'#ffb000',ac2:'#ffd45c'},
+  ice:    {bg:'#030a0f',card:'#06121a',card2:'#0a1c28',line:'#123346',fg:'#ecfaff',dim:'#6f9db5',ac:'#38d6ff',ac2:'#a5ecff'},
+  toxic:  {bg:'#060a02',card:'#0d1405',card2:'#141f08',line:'#27390f',fg:'#f6ffe8',dim:'#89a064',ac:'#a6ff1a',ac2:'#e4ff5c'},
   mono:   {mono:1,bg:'#070708',card:'#0f0f12',card2:'#17171c',line:'#27272e',fg:'#f4f4f5',dim:'#8a8a95',ac:'#f4f4f5',ac2:'#a1a1aa'},
   slate:  {mono:1,bg:'#090b0f',card:'#10141b',card2:'#171d26',line:'#262f3d',fg:'#eef2f7',dim:'#7f8c9e',ac:'#cbd5e1',ac2:'#64748b'},
   ember:  {bg:'#0e0a09',card:'#16100f',card2:'#1e1614',line:'#32231e',fg:'#f6ece8',dim:'#998078',ac:'#ff5a36',ac2:'#ffb347'},
@@ -208,14 +212,21 @@ function loopFx(kind,h,t,speed){
     default: return many(22,i=>`<rect x="${40+i*39}" y="${y}" width="3.5" height="3.5" fill="${i%2?c:c2}" ${a('px-rise',(i*5)%22,.13)}/>`);
   }
 }
-// ให้องค์ประกอบในการ์ดเข้าฉากเรียงกันตามตำแหน่ง แล้ววนซ้ำ
-function cascade(body,cls){
-  return body.replace(/<(rect|text|circle)\b([^>]*?)(\/?)>/g,(tag,el,attrs,end)=>{
-    if(/\s(class|style|transform)=/.test(attrs)) return tag;
-    const n=k=>+((attrs.match(new RegExp('\\s'+k+'="(-?[\\d.]+)"'))||[])[1]||0);
-    const delay=Math.max(0,(n('x')||n('cx'))*.0009+(n('y')||n('cy'))*.003);
-    return `<${el}${attrs} class="${cls}" style="animation-delay:${delay.toFixed(2)}s"${end}>`;
-  });
+// แผ่นบังที่เปิดออกทีละชิ้น แล้วปิดกลับตอนจบรอบ (ไม่ใช้การจางหาย)
+function reveal(kind,h,t){
+  const st=d=>`style="animation-delay:${d.toFixed(2)}s"`;
+  let out='';
+  if(kind==='squares'){
+    for(let y=0;y<h;y+=45) for(let x=0;x<900;x+=45)
+      out+=`<rect class="px-tile" x="${x}" y="${y}" width="45.5" height="45.5" fill="${t.card}" stroke="${t.ac}" stroke-width="1" ${st((x+y)/45*.055)}/>`;
+  }else if(kind==='lines'){
+    for(let y=0,i=0;y<h;y+=22,i++)
+      out+=`<rect class="px-line" x="0" y="${y}" width="900" height="22.5" fill="${t.card}" stroke="${t.ac}" stroke-width="1" ${st(i*.11)}/>`;
+  }else if(kind==='blinds'){
+    for(let x=0,i=0;x<900;x+=60,i++)
+      out+=`<rect class="px-blind" x="${x}" y="0" width="60.5" height="${h}" fill="${t.card}" stroke="${t.ac}" stroke-width="1" ${st(i*.07)}/>`;
+  }
+  return out;
 }
 
 function card(h,t,title,body,opts={}){
@@ -235,7 +246,8 @@ function card(h,t,title,body,opts={}){
   const order=Math.max(0,Object.keys(widgets).indexOf(opts.id));
   const speed=+((2.4+(order%5)*.35)*sp).toFixed(2);
   const fx=off?'':`<g pointer-events="none">${loopFx(order%10,h,t,speed)}</g>`;
-  if(!off) body=cascade(body,['px-drop','px-slide','px-pop'][order%3]);
+  const entrance=!t.entrance||t.entrance==='auto'?['squares','lines','blinds'][order%3]:t.entrance;
+  const cover=off?'':`<g pointer-events="none">${reveal(entrance,h,t)}</g>`;
   const badge=opts.badge?tx(870,36,opts.badge,t.ac,12,'text-anchor="end" font-weight="700" letter-spacing="1.2"'):'';
   const glossOp=t.light?0.35:0.13;
   const beam=sweep?`<rect class="gloss-beam" x="-260" y="-40" width="180" height="${h+80}" fill="url(#gl-${id})" transform="skewX(-22)"/>`:'';
@@ -278,7 +290,7 @@ function card(h,t,title,body,opts={}){
 </defs>
 <style>
   .in,.f{transform-box:fill-box;transform-origin:center;animation:z ${d(7.5)} cubic-bezier(.22,1,.36,1) infinite both}
-  @keyframes z{0%{opacity:0;transform:scale(.72) translateY(6px)}10%{opacity:1;transform:scale(1.03) translateY(0)}14%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.94)}}
+  @keyframes z{0%,16%,100%{transform:none}8%{transform:scale(1.14) translateY(-2px)}}
   .sh{transform-box:fill-box;transform-origin:center;animation:sh ${d(2.6)} ease-in-out infinite}
   @keyframes sh{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
   .pulse-ring{transform-box:fill-box;transform-origin:center;animation:pr ${d(2.8)} ease-out infinite}
@@ -290,9 +302,9 @@ function card(h,t,title,body,opts={}){
   @keyframes gr{0%{transform:scaleX(0)}18%,88%{transform:none}98%,100%{transform:scaleX(0)}}
   .roll{animation:roll ${d(4.4)} cubic-bezier(.45,0,.2,1) infinite alternate}@keyframes roll{0%{transform:translateY(0)}}
   .sc{animation:sc ${d(12)} cubic-bezier(.4,0,.2,1) infinite both}
-  @keyframes sc{0%{opacity:0;transform:translateY(8px)}4%,29%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes sc{0%{transform:scale(0,1)}4%,29%{transform:none}34%,100%{transform:scale(0,1)}}
   .it{transform-box:fill-box;transform-origin:center;animation:it ${d(12)} cubic-bezier(.22,1,.36,1) infinite both}
-  @keyframes it{0%{opacity:0;transform:scale(.75)}5%{opacity:1;transform:scale(1.04)}8%,100%{opacity:1;transform:none}}
+  @keyframes it{0%{transform:scale(0)}5%{transform:scale(1.08)}8%,100%{transform:none}}
   .gloss-beam{animation:gloss ${d(6.8)} cubic-bezier(.4,0,.2,1) infinite}
   @keyframes gloss{0%{transform:translateX(-120px) skewX(-22deg)}45%,100%{transform:translateX(1320px) skewX(-22deg)}}
   .edge-beam{animation:edge ${d(5.2)} ease-in-out infinite}
@@ -333,10 +345,11 @@ function card(h,t,title,body,opts={}){
   @keyframes spulse{to{stroke-dashoffset:-28}}
   ${off?'*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}':''}
   [class^="px-"]{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
-  .px-drop,.px-slide,.px-pop{animation-duration:${d(9)};animation-fill-mode:both}
-  .px-drop{animation-name:pxd}@keyframes pxd{0%,100%{translate:0 -14px;filter:opacity(0)}9%,93%{translate:0 0;filter:opacity(1)}}
-  .px-slide{animation-name:pxs}@keyframes pxs{0%,100%{translate:-22px 0;filter:opacity(0)}9%,93%{translate:0 0;filter:opacity(1)}}
-  .px-pop{animation-name:pxp}@keyframes pxp{0%,100%{scale:.4;filter:opacity(0)}8%{scale:1.08}11%,93%{scale:1;filter:opacity(1)}}
+  .px-tile,.px-line,.px-blind{scale:0;animation-duration:${d(11)};animation-fill-mode:both}
+  .px-tile{animation-name:pxt}@keyframes pxt{0%{scale:1}9%,93%{scale:0}100%{scale:1}}
+  .px-line{transform-origin:left;animation-name:pxl}@keyframes pxl{0%{scale:1 1}8%,93%{scale:0 1}100%{scale:1 1}}
+  .px-blind{transform-origin:top;animation-name:pxb}@keyframes pxb{0%{scale:1 1}9%,93%{scale:1 0}100%{scale:1 1}}
+  .px-row{animation-name:pxq;animation-duration:${d(11)};animation-fill-mode:both}@keyframes pxq{0%{scale:0 1}8%,94%{scale:1 1}100%{scale:0 1}}
   .px-glow{animation-name:pxg}@keyframes pxg{0%,100%{filter:opacity(.12)}35%{filter:opacity(1) drop-shadow(0 0 4px ${t.ac})}}
   .px-grow{animation-name:pxw}@keyframes pxw{0%,100%{scale:.2;filter:opacity(.2)}45%{scale:1.15;filter:opacity(1)}}
   .px-comet{animation-name:pxc;animation-timing-function:linear}@keyframes pxc{to{translate:852px 0}}
@@ -356,6 +369,7 @@ ${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="${R}" stroke="${t.line}" stroke-width="
   ${title?`<circle cx="32" cy="31" r="4" fill="${t.ac}" class="sh"/>${tx(46,36,title,t.dim,14,'font-weight="600" letter-spacing="0.4"')}`:''}
   ${badge}
   ${body}
+  ${cover}
   ${fx}
 </g>
 ${edgeLayer}${solid}
@@ -458,6 +472,22 @@ function renderPortrait(p,t,ox,oy,W=28,H=32,S=7,mode='clear_morph',charSet='symb
     ? `<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="${e(photoData)}" x="${fx}" y="${fy}" width="${fw}" height="${fh}" preserveAspectRatio="xMidYMid slice"/>`
     : drawClearAvatar(fx,fy,fw,fh,t);
 
+  if(mode==='led'){
+    // จุดสี่เหลี่ยม 44x52 ประกอบทีละแถว
+    const S2=Math.min(W*S/44,H*S/52),x0=fx+(fw-44*S2)/2,y0=fy+(fh-52*S2)/2,sz=(S2*.82).toFixed(2);
+    let rows='';
+    for(let y=0;y<52;y++){
+      const lv={};
+      for(let x=0;x<44;x++){
+        let v=p&&p.length===44*52?+p[y*44+x]||0:samplePortrait('',44,52,x,y);
+        if(t.light&&p) v=9-v;
+        if(v) lv[v]=(lv[v]||'')+`M${(x0+x*S2).toFixed(1)} ${(y0+y*S2).toFixed(1)}h${sz}v${sz}h-${sz}z`;
+      }
+      const cells=Object.keys(lv).map(v=>`<path d="${lv[v]}" fill="${v>=8?(t.ac2||t.ac):t.ac}" opacity="${(.2+v*.089).toFixed(2)}"/>`).join('');
+      if(cells) rows+=`<g${t.off?'':` class="px-row" style="animation-delay:${(y*.035).toFixed(2)}s"`}>${cells}</g>`;
+    }
+    return rect(fx,fy,fw,fh,t.bg,'rx="6"')+rows;
+  }
   // Build mosaic/glyph/halftone layers only when needed
   let sqLayer='', chLayer='', htLayer='';
   const needGrid=mode!=='photo_frame';
@@ -1518,8 +1548,8 @@ const discord=async id=>{
 };
 
 // Settings <-> link query. The editor and the live API share these so a link always matches the preview.
-const LINK_DEFAULTS={user:'',name:'',tagline:'',location:'',texts:'',stack:'',discord:'',theme:'mono',accent:'',photo:'',edge:'none',corner:'round',anim:'1',animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols'};
-const LINK_CHOICES={edge:['none','static','line','sweep','neon','auto'],corner:['round','square'],anim:['0','1'],animStyle:['random','gloss','breathe','float','glitch'],speed:['normal','fast','slow'],portraitStyle:['clear_morph','photo_frame','random','morph','squares','chars','halftone'],charSet:['symbols','blocks','braille','cyber']};
+const LINK_DEFAULTS={user:'',name:'',tagline:'',location:'',texts:'',stack:'',discord:'',theme:'mono',accent:'',photo:'',entrance:'auto',edge:'none',corner:'round',anim:'1',animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols'};
+const LINK_CHOICES={entrance:['auto','squares','lines','blinds','none'],edge:['none','static','line','sweep','neon','auto'],corner:['round','square'],anim:['0','1'],animStyle:['random','gloss','breathe','float','glitch'],speed:['normal','fast','slow'],portraitStyle:['led','clear_morph','photo_frame','random','morph','squares','chars','halftone'],charSet:['symbols','blocks','braille','cyber']};
 function widgetUrl(base,name,c,height){
   const q=new URLSearchParams();
   for(const k in LINK_DEFAULTS){
@@ -1527,10 +1557,18 @@ function widgetUrl(base,name,c,height){
     if(k==='edge'&&!c.edge) v=c.gloss===false?'none':'auto';
     if(v&&v!==LINK_DEFAULTS[k]) q.set(k,v);
   }
+  if(c.px&&String(c.portrait).length===2288) q.set('px',packPortrait(c.portrait));
   if(height) q.set('h',Math.round(height));
   const query=q.toString();
   return base.replace(/\/+$/,'')+'/w/'+name+'.svg'+(query?'?'+query:'');
 }
+// รูปจุด 44x52 (ค่า 0-9) บีบให้สั้นพอจะใส่ในลิงก์
+const packPortrait=m=>{let b='';for(let i=0;i<2288;i+=2) b+=String.fromCharCode((+m[i]<<4)|+m[i+1]);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const unpackPortrait=s=>{
+  if(!/^[\w-]{1526}$/.test(s||'')) return '';
+  const m=Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),ch=>{const n=ch.charCodeAt(0);return `${n>>4}${n&15}`;}).join('');
+  return /^\d{2288}$/.test(m)?m:'';
+};
 function configFromQuery(q){
   const c={};
   for(const k in LINK_DEFAULTS){
@@ -1543,6 +1581,7 @@ function configFromQuery(q){
   if(!/^[a-z0-9-]{1,39}$/i.test(c.user)) c.user='';
   if(!/^\d{15,22}$/.test(c.discord)) c.discord='';
   if(!/^[a-z0-9]{1,16}$/.test(c.photo)) c.photo='';
+  c.portrait=unpackPortrait(q.get('px'));
   c.anim=c.anim!=='0';
   c.texts=c.texts.split(',').map(x=>x.trim()).filter(Boolean);
   return c;
@@ -1552,7 +1591,10 @@ function configFromQuery(q){
 const loadPhoto=async c=>{
   if(!c.photo||!c.user) return true;
   const data=await uri(`https://raw.githubusercontent.com/${c.user}/${c.user}/HEAD/portrait.jpg?v=${c.photo}`);
-  if(!data.startsWith('data:image/')) return false;
+  if(!data.startsWith('data:image/')){
+    if(!c.portrait) return false;
+    c.portraitStyle='led';return true;
+  }
   c.portraitImg=data;c.portraitStyle='photo_frame';
   return true;
 };
@@ -1569,7 +1611,7 @@ for(const n in widgets){
   wrapped[n]=(c,D)=>{
     const base=THEMES[c.theme]||THEMES.mono;
     const isCustom=!!(c.accent&&c.accent.toLowerCase()!==base.ac.toLowerCase());
-    const t={...base,...(isCustom?{ac:c.accent,ac2:c.accent,mono:0}:{}),off:c.anim===false,gloss:c.gloss!==false,edge:c.edge,corner:c.corner,sp:speedMul(c),animStyle:c.animStyle||'gloss'};
+    const t={...base,...(isCustom?{ac:c.accent,ac2:c.accent,mono:0}:{}),off:c.anim===false,gloss:c.gloss!==false,edge:c.edge,corner:c.corner,sp:speedMul(c),animStyle:c.animStyle||'gloss',entrance:c.entrance};
     const finish=svg=>t.corner==='square'?squareCorners(svg):svg;
     if((D.githubAvailable===false&&githubWidgets.has(n))||
        (D.contributionsAvailable===false&&contributionWidgets.has(n))){
@@ -1580,6 +1622,6 @@ for(const n in widgets){
   };
 }
 
-root.Pixel={loadPhoto,widgetUrl,configFromQuery,widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,projectRepository,generateAssets,createAssetsZip,generateProfileBundle};
+root.Pixel={packPortrait,loadPhoto,widgetUrl,configFromQuery,widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,projectRepository,generateAssets,createAssetsZip,generateProfileBundle};
 if(typeof module!=='undefined') module.exports=root.Pixel;
 })(typeof window!=='undefined'?window:globalThis);
