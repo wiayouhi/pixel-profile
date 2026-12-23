@@ -85,21 +85,13 @@
   .stroke-pulse{stroke-dasharray:8 6;animation:spulse 2.40s linear infinite}
   @keyframes spulse{to{stroke-dashoffset:-28}}
   
-  [class^="px-"]{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
-  .px-tile,.px-line,.px-blind{scale:0;animation-duration:11.00s;animation-fill-mode:both}
-  .px-tile{animation-name:pxt}@keyframes pxt{0%{scale:1}9%,93%{scale:0}100%{scale:1}}
-  .px-line{transform-origin:left;animation-name:pxl}@keyframes pxl{0%{scale:1 1}8%,93%{scale:0 1}100%{scale:1 1}}
-  .px-blind{transform-origin:top;animation-name:pxb}@keyframes pxb{0%{scale:1 1}9%,93%{scale:1 0}100%{scale:1 1}}
-  .px-row{animation-name:pxq;animation-duration:11.00s;animation-fill-mode:both}@keyframes pxq{0%{scale:0 1}8%,94%{scale:1 1}100%{scale:0 1}}
-  .px-glow{animation-name:pxg}@keyframes pxg{0%,100%{filter:opacity(.12)}35%{filter:opacity(1) drop-shadow(0 0 4px #ff7eb6)}}
-  .px-grow{animation-name:pxw}@keyframes pxw{0%,100%{scale:.2;filter:opacity(.2)}45%{scale:1.15;filter:opacity(1)}}
-  .px-comet{animation-name:pxc;animation-timing-function:linear}@keyframes pxc{to{translate:852px 0}}
-  .px-eq{animation-name:pxe}@keyframes pxe{0%,100%{scale:1 .2}50%{scale:1 1}}
-  .px-spin{animation-name:pxr}@keyframes pxr{0%{rotate:0deg;scale:.4}50%{rotate:180deg;scale:1.4}100%{rotate:360deg;scale:.4}}
-  .px-ring{animation-name:pxn}@keyframes pxn{0%{scale:.1;filter:opacity(1)}100%{scale:1.2;filter:opacity(0)}}
-  .px-wave{animation-name:pxv}@keyframes pxv{0%,100%{translate:0 2px;filter:opacity(.3)}50%{translate:0 -5px;filter:opacity(1)}}
-  .px-orbit{animation-name:pxo;animation-timing-function:linear}@keyframes pxo{to{stroke-dashoffset:-1000}}
-  .px-rise{animation-name:pxu}@keyframes pxu{0%{translate:0 4px;filter:opacity(0)}25%{filter:opacity(1)}100%{translate:0 -26px;filter:opacity(0)}}
+  .px-pop,.px-drop,.px-flip,.px-growx,.px-growy,.px-type{transform-box:fill-box;transform-origin:center;animation-duration:8.00s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
+  .px-pop{animation-name:pxp}@keyframes pxp{0%{scale:0;rotate:-90deg}7%{scale:1.25;rotate:0deg}10%,30%{scale:1}35%{scale:.45;rotate:45deg}40%,58%{scale:1;rotate:0deg}63%{translate:0 -5px}68%,93%{translate:0 0;scale:1}100%{scale:0;rotate:90deg}}
+  .px-drop{animation-name:pxd}@keyframes pxd{0%{scale:0;translate:0 -30px}7%{scale:1;translate:0 4px}10%,32%{translate:0 0}37%{scale:1.3 .7}42%{scale:.8 1.2}46%,60%{scale:1}66%{rotate:180deg}72%,93%{rotate:360deg;scale:1}100%{rotate:360deg;scale:0;translate:0 20px}}
+  .px-flip{animation-name:pxf}@keyframes pxf{0%{scale:0 1}6%{scale:1.15 1}9%,32%{scale:1}37%{scale:0 1}42%,60%{scale:1}65%{scale:1 0}70%,93%{scale:1}100%{scale:0 1}}
+  .px-growx{transform-origin:left center;animation-name:pxx}@keyframes pxx{0%{scale:0 1}9%{scale:1.04 1}12%,35%{scale:1}40%{scale:1 1.7}45%,62%{scale:1}68%{scale:.55 1}76%,93%{scale:1}100%{scale:0 1}}
+  .px-growy{transform-origin:center bottom;animation-name:pxy}@keyframes pxy{0%{scale:1 0}9%{scale:1 1.15}12%,35%{scale:1}41%{scale:1 .35}48%{scale:1 1.2}53%,93%{scale:1}100%{scale:1 0}}
+  .px-type{transform-origin:left center;animation-name:pxk;animation-timing-function:ease-out}@keyframes pxk{0%{scale:0 1}8%,95%{scale:1 1}100%{scale:0 1}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-breathe">
@@ -109,9 +101,7 @@
   <rect x="0.0" y="0.0" width="900.0" height="84.0" fill="url(#aw2-divider_glow)" />
   
   
-  <line x1="60" y1="42" x2="840" y2="42" stroke="#3c2231" stroke-width="2"/><rect x="240.0" y="40.0" width="420.0" height="4.0" fill="url(#ac-divider_glow)" rx="2" class="gr"/><polygon points="450,30 462,42 450,54 438,42" fill="#ff7eb6" class="sh"/>
-  <g pointer-events="none"><rect class="px-blind" x="0" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.00s"/><rect class="px-blind" x="60" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.07s"/><rect class="px-blind" x="120" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.14s"/><rect class="px-blind" x="180" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.21s"/><rect class="px-blind" x="240" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.28s"/><rect class="px-blind" x="300" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.35s"/><rect class="px-blind" x="360" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.42s"/><rect class="px-blind" x="420" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.49s"/><rect class="px-blind" x="480" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.56s"/><rect class="px-blind" x="540" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.63s"/><rect class="px-blind" x="600" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.70s"/><rect class="px-blind" x="660" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.77s"/><rect class="px-blind" x="720" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.84s"/><rect class="px-blind" x="780" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.91s"/><rect class="px-blind" x="840" y="0" width="60.5" height="84" fill="#1a1016" stroke="#ff7eb6" stroke-width="1" style="animation-delay:0.98s"/></g>
-  <g pointer-events="none"><path d="M10 28V10H28" fill="none" stroke="#ff7eb6" stroke-width="2.5" class="px-glow" style="animation-duration:3.1s;animation-delay:-3.10s"/><path d="M890 28V10H872" fill="none" stroke="#ff7eb6" stroke-width="2.5" class="px-glow" style="animation-duration:3.1s;animation-delay:-2.33s"/><path d="M10 56V74H28" fill="none" stroke="#ff7eb6" stroke-width="2.5" class="px-glow" style="animation-duration:3.1s;animation-delay:-1.55s"/><path d="M890 56V74H872" fill="none" stroke="#ff7eb6" stroke-width="2.5" class="px-glow" style="animation-duration:3.1s;animation-delay:-0.77s"/></g>
+  <line x1="60" y1="42" x2="840" y2="42" stroke="#3c2231" stroke-width="2"/><rect x="240.0" y="40.0" width="420.0" height="4.0" fill="url(#ac-divider_glow)" rx="2" class="px-growx" style="animation-delay:0.69s"/><polygon points="450,30 462,42 450,54 438,42" fill="#ff7eb6" class="sh"/>
 </g>
 
 </g>
