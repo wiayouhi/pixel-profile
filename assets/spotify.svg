@@ -97,10 +97,5 @@
   <g class="spin"><circle cx="96" cy="112" r="46" fill="#111" stroke="#3c2231" stroke-width="2"/><circle cx="96" cy="112" r="34" fill="none" stroke="#3c2231" opacity="0.6"/><circle cx="96" cy="112" r="22" fill="#ff7eb6" opacity="0.85"/><circle cx="96" cy="112" r="7" fill="#1a1016"/></g><text x="174.0" y="88.0" fill="#fdf2f8" font-size="26" font-weight="800">Nothing playing</text><text x="174.0" y="116.0" fill="#a67b90" font-size="15" >Connect Discord to show your activity</text><rect x="174.0" y="136.0" width="520.0" height="7.0" fill="#3c2231" rx="3.5"/><rect x="174.0" y="136.0" width="340.0" height="7.0" fill="url(#ac-spotify)" rx="3.5" class="gr"/><text x="174.0" y="160.0" fill="#a67b90" font-size="12" ></text><rect x="748.0" y="97.0" width="7.0" height="21.0" fill="#fcd34d" rx="3.5" class="eq" style="animation-delay:0.00s"/><rect x="760.0" y="80.2" width="7.0" height="37.8" fill="#ff7eb6" rx="3.5" class="eq" style="animation-delay:0.14s"/><rect x="772.0" y="101.2" width="7.0" height="16.8" fill="#fcd34d" rx="3.5" class="eq" style="animation-delay:0.28s"/><rect x="784.0" y="76.0" width="7.0" height="42.0" fill="#ff7eb6" rx="3.5" class="eq" style="animation-delay:0.42s"/><rect x="796.0" y="90.7" width="7.0" height="27.3" fill="#fcd34d" rx="3.5" class="eq" style="animation-delay:0.56s"/><rect x="808.0" y="82.3" width="7.0" height="35.7" fill="#ff7eb6" rx="3.5" class="eq" style="animation-delay:0.70s"/><rect x="820.0" y="103.3" width="7.0" height="14.7" fill="#fcd34d" rx="3.5" class="eq" style="animation-delay:0.84s"/><rect x="832.0" y="86.5" width="7.0" height="31.5" fill="#ff7eb6" rx="3.5" class="eq" style="animation-delay:0.98s"/><rect x="844.0" y="94.9" width="7.0" height="23.1" fill="#fcd34d" rx="3.5" class="eq" style="animation-delay:1.12s"/>
 </g>
 
-    <g clip-path="url(#cp-spotify)" pointer-events="none">
-      <rect class="gloss-beam" x="-260" y="-40" width="180" height="266" fill="url(#gl-spotify)" transform="skewX(-22)"/>
-      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-spotify)" opacity="0.9"/>
-      
-    </g>
 </g>
 </svg>

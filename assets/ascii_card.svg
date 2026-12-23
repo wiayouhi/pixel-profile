@@ -97,10 +97,5 @@
   <text x="450.0" y="74.0" fill="#fdf2f8" font-size="15" text-anchor="middle" >╔══════════════════════════════════════════════════════════╗</text><text x="450.0" y="98.0" fill="#ff7eb6" font-size="15" text-anchor="middle" class="sh" style="animation-delay:0.30s">║   ◈  WIA                   //  ACTIVE NODE  ◈   ║</text><text x="450.0" y="122.0" fill="#fdf2f8" font-size="15" text-anchor="middle" >╠══════════════════════════════════════════════════════════╣</text><text x="450.0" y="146.0" fill="#fdf2f8" font-size="15" text-anchor="middle" >║   ░░▒▒▓▓██  SYSTEMS ONLINE • MOTION ENABLED  ██▓▓▒▒░░    ║</text><text x="450.0" y="170.0" fill="#fcd34d" font-size="15" text-anchor="middle" class="sh" style="animation-delay:1.20s">║   ◆ ◇ ▲ ● ◉ ★   PROFILE STUDIO V2 EDITION   ★ ◉ ● ▲ ◇ ◆  ║</text><text x="450.0" y="194.0" fill="#fdf2f8" font-size="15" text-anchor="middle" >╚══════════════════════════════════════════════════════════╝</text>
 </g>
 
-    <g clip-path="url(#cp-ascii_card)" pointer-events="none">
-      <rect class="gloss-beam" x="-260" y="-40" width="180" height="300" fill="url(#gl-ascii_card)" transform="skewX(-22)"/>
-      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-ascii_card)" opacity="0.9"/>
-      
-    </g>
 </g>
 </svg>

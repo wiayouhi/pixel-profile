@@ -97,10 +97,5 @@
   <text x="40.0" y="94.0" fill="#ff7eb6" font-size="68" font-weight="900" opacity="0.45">“</text><g class="sc" style="animation-delay:0.00s" opacity="1"><text x="98.0" y="96.0" fill="#fdf2f8" font-size="20" font-weight="600">Make it work, make it right, make it fast.</text><text x="98.0" y="128.0" fill="#ff7eb6" font-size="13" font-weight="700">— Kent Beck</text></g><g class="sc" style="animation-delay:4.00s" opacity="0"><text x="98.0" y="96.0" fill="#fdf2f8" font-size="20" font-weight="600">Design is not just what it looks like; it is how it works.</text><text x="98.0" y="128.0" fill="#ff7eb6" font-size="13" font-weight="700">— Steve Jobs</text></g><g class="sc" style="animation-delay:8.00s" opacity="0"><text x="98.0" y="96.0" fill="#fdf2f8" font-size="20" font-weight="600">Simplicity is the soul of efficiency.</text><text x="98.0" y="128.0" fill="#ff7eb6" font-size="13" font-weight="700">— Austin Freeman</text></g><rect x="98.0" y="144.0" width="760.0" height="3.0" fill="#3c2231" rx="2"/><rect x="98.0" y="144.0" width="760.0" height="3.0" fill="url(#ac-quotes)" rx="2" class="gr"/>
 </g>
 
-    <g clip-path="url(#cp-quotes)" pointer-events="none">
-      <rect class="gloss-beam" x="-260" y="-40" width="180" height="248" fill="url(#gl-quotes)" transform="skewX(-22)"/>
-      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-quotes)" opacity="0.9"/>
-      
-    </g>
 </g>
 </svg>
