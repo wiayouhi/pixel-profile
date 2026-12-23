@@ -57,7 +57,12 @@ const api = async (u, o = {}) => {
   });
 
   // Use the exact same balanced row-by-row Markdown generator as the web editor
-  const md = P.generateMarkdown({ ...c, widgets: active, rowPlan: plan }, { baseUrl: './assets' }) + '\n';
+  const md = P.generateMarkdown({ ...c, widgets: active, rowPlan: plan }, {
+    // Absolute URLs so the Markdown still works when pasted outside this repository.
+    baseUrl: process.env.GITHUB_REPOSITORY
+      ? P.githubAssetsUrl(...process.env.GITHUB_REPOSITORY.split('/'), process.env.GITHUB_REF_NAME || 'main')
+      : './assets'
+  }) + '\n';
   const out = process.argv.includes('--profile') || (process.env.GITHUB_REPOSITORY || '').toLowerCase() === `${c.user}/${c.user}`.toLowerCase()
     ? 'README.md'
     : 'PROFILE.md';

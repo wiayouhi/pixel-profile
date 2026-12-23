@@ -97,5 +97,10 @@
   <path d="M0 78 Q150 28 300 78 T600 78 T900 78 L900 150 L0 150 Z" fill="#ff7eb6" opacity="0.22" class="wave"/><path d="M0 96 Q150 56 300 96 T600 96 T900 96 L900 150 L0 150 Z" fill="#fcd34d" opacity="0.18" class="wave"/><text x="450.0" y="118.0" fill="#fdf2f8" font-size="14" text-anchor="middle" font-weight="700" letter-spacing="0.8">Made with Profile Studio • @wiayouhi</text><circle cx="140" cy="44" r="3" fill="#ff7eb6" class="float"/><circle cx="760" cy="38" r="2.5" fill="#fcd34d" class="sh"/>
 </g>
 
+    <g clip-path="url(#cp-footer)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="230" fill="url(#gl-footer)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-footer)" opacity="0.9"/>
+      
+    </g>
 </g>
 </svg>

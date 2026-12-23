@@ -648,9 +648,15 @@ function renderList(){
 
 function updateMd(){
   const live=!!apiBase();
-  $('mdOut').value=configReady?genMarkdown(c,live?{url:linkFor}:{baseUrl:'./assets'}):'';
+  // ลิงก์เต็มเสมอ: เจ้าของโปรเจกต์ใช้รูปใน repo นี้ คนอื่นใช้รูปใน repo USERNAME/USERNAME ของตัวเอง
+  const project=Pixel.projectRepository(location.hostname,location.pathname);
+  const user=String(c.user||'').trim();
+  const own=!user||user.toLowerCase()===project.owner.toLowerCase();
+  const target=own?project:{owner:user,repo:user};
+  $('mdOut').value=configReady?genMarkdown(c,live?{url:linkFor}:{baseUrl:Pixel.githubAssetsUrl(target.owner,target.repo)}):'';
   $('mdNote').textContent=live?'ลิงก์มีการตั้งค่าของคุณอยู่แล้ว คัดลอกไปวางใน README ได้เลย (รูปที่อัปโหลดเองไม่ติดไปกับลิงก์ ให้ใช้ ZIP)'
-    :'ยังไม่ได้ตั้งค่า Live API จึงใช้รูปใน ./assets: ต้องดาวน์โหลด ZIP แล้วอัปโหลดทุกครั้งที่เปลี่ยนการตั้งค่า';
+    :own?`ลิงก์เต็ม คัดลอกไปวางได้ทุกที่ แต่รูปเป็นแบบที่เผยแพร่อยู่ใน ${target.owner}/${target.repo} ถ้าเปลี่ยนการตั้งค่า ต้องอัปเดต docs/config.json ใน repo ก่อน`
+    :`ก่อนรูปจะขึ้น: ดาวน์โหลด ZIP แล้วอัปโหลดไปที่ repo สาธารณะ ${user}/${user} (branch main) ครั้งแรก จากนั้นลิงก์นี้ใช้ได้ทุกที่`;
   $('copyMd').disabled=$('dlBundle').disabled=!configReady;
   updateBundleStatus();
 }

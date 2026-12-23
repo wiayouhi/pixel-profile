@@ -97,5 +97,10 @@
   <circle cx="110" cy="116" r="34" fill="none" stroke="#ff7eb6" stroke-width="2.5" class="pulse-ring"/><circle cx="110" cy="116" r="14" fill="#ff7eb6" class="sh"/><text x="184.0" y="108.0" fill="#fdf2f8" font-size="30" font-weight="900">Open for Collaboration</text><text x="184.0" y="140.0" fill="#a67b90" font-size="15" >Freelance • Open Source • Creative Dev</text><text x="184.0" y="168.0" fill="#ff7eb6" font-size="12" font-weight="700">Response time: usually &lt; 24h</text>
 </g>
 
+    <g clip-path="url(#cp-availability)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="280" fill="url(#gl-availability)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-availability)" opacity="0.9"/>
+      
+    </g>
 </g>
 </svg></svg>

@@ -97,5 +97,10 @@
   <line x1="60" y1="42" x2="840" y2="42" stroke="#3c2231" stroke-width="2"/><rect x="240.0" y="40.0" width="420.0" height="4.0" fill="url(#ac-divider_glow)" rx="2" class="gr"/><polygon points="450,30 462,42 450,54 438,42" fill="#ff7eb6" class="sh"/>
 </g>
 
+    <g clip-path="url(#cp-divider_glow)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="164" fill="url(#gl-divider_glow)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-divider_glow)" opacity="0.9"/>
+      
+    </g>
 </g>
 </svg>

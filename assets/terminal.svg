@@ -97,5 +97,10 @@
   <circle cx="836" cy="30" r="5" fill="#ff5f56"/><circle cx="854" cy="30" r="5" fill="#ffbd2e"/><circle cx="872" cy="30" r="5" fill="#27c93f"/><g class="in" style="animation-delay:0.00s"><text x="36.0" y="74.0" fill="#ff7eb6" font-size="14" font-weight="700">$ whoami</text><text x="170.0" y="74.0" fill="#fdf2f8" font-size="14" >WIA — @wiayouhi</text></g><g class="in" style="animation-delay:0.20s"><text x="36.0" y="104.0" fill="#ff7eb6" font-size="14" font-weight="700">$ role</text><text x="170.0" y="104.0" fill="#fdf2f8" font-size="14" >Python developer, creator and gamer</text></g><g class="in" style="animation-delay:0.40s"><text x="36.0" y="134.0" fill="#ff7eb6" font-size="14" font-weight="700">$ location</text><text x="170.0" y="134.0" fill="#fdf2f8" font-size="14" >Thailand</text></g><g class="in" style="animation-delay:0.60s"><text x="36.0" y="164.0" fill="#ff7eb6" font-size="14" font-weight="700">$ stack</text><text x="170.0" y="164.0" fill="#fdf2f8" font-size="14" >Python, JavaScript, TypeScript, React</text></g><g class="in" style="animation-delay:0.80s"><text x="36.0" y="194.0" fill="#ff7eb6" font-size="14" font-weight="700">$ status</text><text x="170.0" y="194.0" fill="#fdf2f8" font-size="14" >shipping glossy animated SVGs</text></g><text x="36.0" y="214.0" fill="#ff7eb6" font-size="14" font-weight="700">$</text><rect x="54.0" y="200.0" width="10.0" height="16.0" fill="#ff7eb6" class="cur" rx="2"/>
 </g>
 
+    <g clip-path="url(#cp-terminal)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="310" fill="url(#gl-terminal)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-terminal)" opacity="0.9"/>
+      <rect x="1.5" y="1.5" width="897" height="227" rx="18" fill="none" stroke="#ff7eb6" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>
+    </g>
 </g>
 </svg>

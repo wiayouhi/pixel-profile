@@ -97,5 +97,10 @@
   <rect x="34.0" y="58.0" width="832.0" height="134.0" fill="#11090d" rx="14" stroke="#3c2231"/><text x="62.0" y="102.0" fill="#fdf2f8" font-size="30" font-weight="900" letter-spacing="1">WIA</text><text x="62.0" y="132.0" fill="#a67b90" font-size="14" >Python developer, creator and gamer</text><text x="62.0" y="166.0" fill="#ff7eb6" font-size="14" font-weight="700">github.com/wiayouhi</text><text x="840.0" y="102.0" fill="#a67b90" font-size="14" text-anchor="end">Thailand</text><text x="840.0" y="166.0" fill="#a67b90" font-size="13" text-anchor="end">DM on GitHub</text>
 </g>
 
+    <g clip-path="url(#cp-contact_card)" pointer-events="none">
+      <rect class="gloss-beam" x="-260" y="-40" width="180" height="300" fill="url(#gl-contact_card)" transform="skewX(-22)"/>
+      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-contact_card)" opacity="0.9"/>
+      
+    </g>
 </g>
 </svg>

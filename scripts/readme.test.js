@@ -254,7 +254,7 @@ test('editor restores a browser draft and exports the current changes', async ()
   assert.equal(vm.runInContext('c.accent',context),'#ff00ff');
   vm.runInContext('flushPreview();openMd();',context);
   assert.equal(JSON.parse(storage.get('profile-studio-v2-draft')).config.name,'Updated Alice');
-  assert.match(get('mdOut').value,/\.\/assets\/contact_card\.svg/);
+  assert.match(get('mdOut').value,/raw\.githubusercontent\.com\/alice\/alice\/main\/assets\/contact_card\.svg/);
   assert.match(get('mdOut').value,/^# Updated Alice\n/);
   assert.match(vm.runInContext('svgRaw("contact_card")',context),/#ff00ff/i);
   const files=readStoredZip(vm.runInContext('Pixel.generateProfileBundle(c,D)',context));
