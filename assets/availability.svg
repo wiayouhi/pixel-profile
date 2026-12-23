@@ -85,6 +85,20 @@
   .stroke-pulse{stroke-dasharray:8 6;animation:spulse 2.40s linear infinite}
   @keyframes spulse{to{stroke-dashoffset:-28}}
   
+  [class^="px-"]{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .px-drop,.px-slide,.px-pop{animation-duration:9.00s;animation-fill-mode:both}
+  .px-drop{animation-name:pxd}@keyframes pxd{0%,100%{translate:0 -14px;filter:opacity(0)}9%,93%{translate:0 0;filter:opacity(1)}}
+  .px-slide{animation-name:pxs}@keyframes pxs{0%,100%{translate:-22px 0;filter:opacity(0)}9%,93%{translate:0 0;filter:opacity(1)}}
+  .px-pop{animation-name:pxp}@keyframes pxp{0%,100%{scale:.4;filter:opacity(0)}8%{scale:1.08}11%,93%{scale:1;filter:opacity(1)}}
+  .px-glow{animation-name:pxg}@keyframes pxg{0%,100%{filter:opacity(.12)}35%{filter:opacity(1) drop-shadow(0 0 4px #ff7eb6)}}
+  .px-grow{animation-name:pxw}@keyframes pxw{0%,100%{scale:.2;filter:opacity(.2)}45%{scale:1.15;filter:opacity(1)}}
+  .px-comet{animation-name:pxc;animation-timing-function:linear}@keyframes pxc{to{translate:852px 0}}
+  .px-eq{animation-name:pxe}@keyframes pxe{0%,100%{scale:1 .2}50%{scale:1 1}}
+  .px-spin{animation-name:pxr}@keyframes pxr{0%{rotate:0deg;scale:.4}50%{rotate:180deg;scale:1.4}100%{rotate:360deg;scale:.4}}
+  .px-ring{animation-name:pxn}@keyframes pxn{0%{scale:.1;filter:opacity(1)}100%{scale:1.2;filter:opacity(0)}}
+  .px-wave{animation-name:pxv}@keyframes pxv{0%,100%{translate:0 2px;filter:opacity(.3)}50%{translate:0 -5px;filter:opacity(1)}}
+  .px-orbit{animation-name:pxo;animation-timing-function:linear}@keyframes pxo{to{stroke-dashoffset:-1000}}
+  .px-rise{animation-name:pxu}@keyframes pxu{0%{translate:0 4px;filter:opacity(0)}25%{filter:opacity(1)}100%{translate:0 -26px;filter:opacity(0)}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="">
@@ -94,7 +108,8 @@
   <rect x="0.0" y="0.0" width="900.0" height="200.0" fill="url(#aw2-availability)" />
   <circle cx="32" cy="31" r="4" fill="#ff7eb6" class="sh"/><text x="46.0" y="36.0" fill="#a67b90" font-size="14" font-weight="600" letter-spacing="0.4">availability</text>
   <text x="870.0" y="36.0" fill="#ff7eb6" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">OPEN</text>
-  <circle cx="110" cy="116" r="34" fill="none" stroke="#ff7eb6" stroke-width="2.5" class="pulse-ring"/><circle cx="110" cy="116" r="14" fill="#ff7eb6" class="sh"/><text x="184.0" y="108.0" fill="#fdf2f8" font-size="30" font-weight="900">Open for Collaboration</text><text x="184.0" y="140.0" fill="#a67b90" font-size="15" >Freelance • Open Source • Creative Dev</text><text x="184.0" y="168.0" fill="#ff7eb6" font-size="12" font-weight="700">Response time: usually &lt; 24h</text>
+  <circle cx="110" cy="116" r="34" fill="none" stroke="#ff7eb6" stroke-width="2.5" class="pulse-ring"/><circle cx="110" cy="116" r="14" fill="#ff7eb6" class="sh"/><text x="184.0" y="108.0" fill="#fdf2f8" font-size="30" font-weight="900" class="px-pop" style="animation-delay:0.49s">Open for Collaboration</text><text x="184.0" y="140.0" fill="#a67b90" font-size="15"  class="px-pop" style="animation-delay:0.59s">Freelance • Open Source • Creative Dev</text><text x="184.0" y="168.0" fill="#ff7eb6" font-size="12" font-weight="700" class="px-pop" style="animation-delay:0.67s">Response time: usually &lt; 24h</text>
+  <g pointer-events="none"><rect x="366" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-3.80s"/><rect x="381" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-3.66s"/><rect x="396" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-3.52s"/><rect x="411" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-3.38s"/><rect x="426" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-3.24s"/><rect x="441" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-3.10s"/><rect x="456" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-2.96s"/><rect x="471" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-2.82s"/><rect x="486" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-2.68s"/><rect x="501" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-2.54s"/><rect x="516" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-2.40s"/><rect x="531" y="188" width="6" height="6" fill="#ff7eb6" class="px-spin" style="animation-duration:3.8s;animation-delay:-2.26s"/></g>
 </g>
 
 </g>
