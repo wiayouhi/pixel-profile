@@ -195,17 +195,43 @@ function seriesColor(name,i,t){
 
 // Base card wrapper with glossy sheen sweep, traveling accent border & smooth loops
 // อนิเมชันที่ตัวองค์ประกอบ: เลือกท่าตามรูปทรง และเล่นต่อกันตามตำแหน่ง
-function animateParts(body,mode,order){
+// แท่งกราฟ -> เม็ดพิกเซลที่ตกลงมาเรียงกัน แล้วมีแสงไล่ผ่าน
+function pixelBar(x,y,w,h,fill,opacity,vertical,track){
+  const size=vertical?Math.min(10,Math.max(4,w)):Math.min(10,Math.max(5,h)),step=size+2;
+  const n=Math.max(1,Math.floor(((vertical?h:w)+2)/step));
+  let out='';
+  for(let i=0;i<n;i++){
+    const px=vertical?x+(w-size)/2:x+i*step,py=vertical?y+h-size-i*step:y+(h-size)/2;
+    const anim=track?'':` class="px-fall" style="animation-delay:${(x*.0015+y*.003+i*.05).toFixed(2)}s"`;
+    out+=`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${size}" height="${size}" rx="1.5" fill="${fill}" opacity="${opacity}"${anim}/>`;
+  }
+  return out;
+}
+const ROW_WIDGETS=['log','changelog','terminal','timeline','roadmap','git_branch','code_snippet','contact_card','quotes','board'];
+const CELL_WIDGETS=['activity','calendar_mini','commit_pulse'];
+const CARD_WIDGETS=['badges','stack','skills_pills','trophy_row','social','langs_grid','repos_cards','pinned_duo','numbers'];
+function animateParts(body,mode,id,line){
   body=body.replace(/ class="(?:in|f|fl|gr|it)"(?: style="animation-delay:[^"]*")?/g,'');
+  const attr=(a,k)=>(a.match(new RegExp('\\s'+k+'="([^"]*)"'))||[])[1];
+  body=body.replace(/<rect\b([^>]*?)\/>/g,(tag,a)=>{
+    const x=+attr(a,'x'),y=+attr(a,'y'),w=+attr(a,'width'),h=+attr(a,'height'),cls=attr(a,'class');
+    const vertical=cls==='eq'&&h>=14;
+    if(!vertical&&(cls||!(h>=4&&h<=18&&w>=40&&w>=h*4))) return tag;
+    if(/\stransform=/.test(a)) return tag;
+    let fill=attr(a,'fill')||'';
+    if(fill.startsWith('url(')) fill=line.ac;
+    const track=fill===line.line||fill===line.card2;
+    return pixelBar(x,y,w,h,fill,attr(a,'opacity')||1,vertical,track);
+  });
   return body.split(/(<(?:defs|clipPath|mask)\b[\s\S]*?<\/(?:defs|clipPath|mask)>)/).map((part,i)=>i%2?part:
     part.replace(/<(rect|circle|polygon|path|text)\b([^>]*?)(\/?)>/g,(tag,el,attrs,end)=>{
-      if(/\s(class|style|transform)=/.test(attrs)) return tag;
+      if(/\s(class|style|transform)=/.test(attrs)||attrs.includes(`fill="${line.line}"`)&&el==='rect') return tag;
       const n=k=>+((attrs.match(new RegExp('\\s'+k+'="(-?[\\d.]+)'))||[])[1]||0);
       const first=(attrs.match(/\s(?:points|d)="M?\s*(-?[\d.]+)[ ,](-?[\d.]+)/)||[]);
       const x=n('x')||n('cx')||+first[1]||0,y=n('y')||n('cy')||+first[2]||0,w=n('width'),h=n('height');
       let kind=mode==='squares'?'pop':mode==='lines'?'growx':mode==='blinds'?'flip':'';
       if(el==='text') kind='type';
-      else if(!kind) kind=w>h*3?'growx':h>w*1.8?'growy':['pop','drop','flip'][order%3];
+      else if(!kind) kind=CELL_WIDGETS.includes(id)?'fall':CARD_WIDGETS.includes(id)?'flip':ROW_WIDGETS.includes(id)?'growx':w>h*3?'growx':h>w*1.8?'growy':el==='circle'?'pop':'drop';
       const delay=Math.max(0,x*.0022+y*.004);
       return `<${el}${attrs} class="px-${kind}" style="animation-delay:${delay.toFixed(2)}s"${end}>`;
     })).join('');
@@ -225,7 +251,7 @@ function card(h,t,title,body,opts={}){
   const neon=edge==='neon'||(edge==='auto'&&animStyle==='neon');
   const R=t.corner==='square'?0:18;
   const rootCls=off?'':(animStyle==='breathe'?'fx-breathe':animStyle==='float'?'fx-float':animStyle==='glitch'?'fx-glitch':animStyle==='neon'?'fx-neon':'');
-  if(!off&&t.entrance!=='none') body=animateParts(body,t.entrance,Math.max(0,Object.keys(widgets).indexOf(opts.id)));
+  if(!off&&t.entrance!=='none') body=animateParts(body,t.entrance,opts.id,t);
   const badge=opts.badge?tx(870,36,opts.badge,t.ac,12,'text-anchor="end" font-weight="700" letter-spacing="1.2"'):'';
   const glossOp=t.light?0.35:0.13;
   const beam=sweep?`<rect class="gloss-beam" x="-260" y="-40" width="180" height="${h+80}" fill="url(#gl-${id})" transform="skewX(-22)"/>`:'';
@@ -322,6 +348,8 @@ function card(h,t,title,body,opts={}){
   .stroke-pulse{stroke-dasharray:8 6;animation:spulse ${d(2.4)} linear infinite}
   @keyframes spulse{to{stroke-dashoffset:-28}}
   ${off?'*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}':''}
+  .px-fall{transform-box:fill-box;transform-origin:center bottom;animation:pxfall ${d(8)} cubic-bezier(.5,0,.6,1) infinite both}
+  @keyframes pxfall{0%{translate:0 -60px;scale:0}2%{scale:1}7%{translate:0 0;scale:1}8.5%{scale:1.3 .6}10%{scale:.85 1.2}12%{scale:1}44%{translate:0 0;filter:brightness(1)}48%{translate:0 -4px;filter:brightness(2.4) drop-shadow(0 0 5px ${t.ac})}54%,92%{translate:0 0;filter:brightness(1)}100%{translate:0 40px;scale:0}}
   .px-pop,.px-drop,.px-flip,.px-growx,.px-growy,.px-type{transform-box:fill-box;transform-origin:center;animation-duration:${d(8)};animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
   .px-pop{animation-name:pxp}@keyframes pxp{0%{scale:0;rotate:-90deg}7%{scale:1.25;rotate:0deg}10%,30%{scale:1}35%{scale:.45;rotate:45deg}40%,58%{scale:1;rotate:0deg}63%{translate:0 -5px}68%,93%{translate:0 0;scale:1}100%{scale:0;rotate:90deg}}
   .px-drop{animation-name:pxd}@keyframes pxd{0%{scale:0;translate:0 -30px}7%{scale:1;translate:0 4px}10%,32%{translate:0 0}37%{scale:1.3 .7}42%{scale:.8 1.2}46%,60%{scale:1}66%{rotate:180deg}72%,93%{rotate:360deg;scale:1}100%{rotate:360deg;scale:0;translate:0 20px}}
@@ -757,7 +785,7 @@ const widgets={
         const n=weeks[x][y]||0, bh=n?Math.max(8,n/max*52):5;
         const isoX=330+(x-y)*20, isoY=100+(x+y)*7;
         const topC=n?t.ac:t.line, sideC=n?(t.ac2||t.ac):t.card2;
-        bars+=`<g class="f" ${dl((x+y)*0.03)}>`
+        bars+=`<g ${t.off?'':'class="px-fall"'} style="animation-delay:${((x+y)*0.09).toFixed(2)}s">`
           + `<polygon points="${isoX},${isoY-bh} ${isoX+16},${isoY+6-bh} ${isoX},${isoY+12-bh} ${isoX-16},${isoY+6-bh}" fill="${topC}" opacity="${n?0.95:0.4}"/>`
           + `<polygon points="${isoX-16},${isoY+6-bh} ${isoX},${isoY+12-bh} ${isoX},${isoY+12} ${isoX-16},${isoY+6}" fill="${sideC}" opacity="${n?0.55:0.25}"/>`
           + `<polygon points="${isoX},${isoY+12-bh} ${isoX+16},${isoY+6-bh} ${isoX+16},${isoY+6} ${isoX},${isoY+12}" fill="${topC}" opacity="${n?0.4:0.2}"/>`
@@ -1062,18 +1090,15 @@ const widgets={
 
   // 31. COMMIT WAVEFORM
   commit_pulse(c,D,t){
-    const weeks=(D.weeks||[]).slice(-32);
-    const vals=weeks.map(w=>w.reduce((a,b)=>a+b,0));
-    const max=Math.max(1,...vals);
-    const pts=vals.map((v,i)=>`${(36+i*(828/Math.max(1,vals.length-1))).toFixed(1)},${(162-v/max*96).toFixed(1)}`).join(' ');
-    const area=`36,172 ${pts} 864,172`;
-    return card(200,t,'commit waveform // pulse',
-      `<polygon points="${area}" fill="${t.ac}" opacity="0.12"/>`
-      + `<polyline points="${pts}" fill="none" stroke="${t.ac}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="draw" stroke-dasharray="1400"/>`
-      + vals.map((v,i)=>v===max?`<circle cx="${(36+i*(828/Math.max(1,vals.length-1))).toFixed(1)}" cy="${(162-v/max*96).toFixed(1)}" r="6" fill="${t.ac}" class="pulse-ring"/>`:'').join('')
-      + `<line x1="36" y1="172" x2="864" y2="172" stroke="${t.line}"/>`,
-      {id:'commit_pulse',badge:'PULSE'}
-    );
+    const sums=(D.weeks||[]).slice(-48).map(w=>w.reduce((p,q)=>p+q,0));
+    const max=Math.max(1,...sums);
+    let cells='';
+    sums.forEach((v,x)=>{
+      const n=v?Math.max(1,Math.round(v/max*9)):0,px=42+x*17;
+      cells+=rect(px,170,12,3,t.line);
+      for(let i=0;i<n;i++) cells+=rect(px,156-i*12,12,10,i===n-1?(t.ac2||t.ac):t.ac,`rx="2" opacity="${(.45+i*.06).toFixed(2)}"`);
+    });
+    return card(194,t,'commit waveform // pulse',cells,{id:'commit_pulse',badge:'PULSE'});
   },
 
   // 32. CONCENTRIC RINGS
