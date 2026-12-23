@@ -194,39 +194,21 @@ function seriesColor(name,i,t){
 }
 
 // Base card wrapper with glossy sheen sweep, traveling accent border & smooth loops
-// ลายอนิเมชันวนลูป 10 แบบ วางในแถบว่างของการ์ด (ไม่ทับข้อความ)
-function loopFx(kind,h,t,speed){
-  const c=t.ac,c2=t.ac2||t.ac,y=h-9,R=t.corner==='square'?0:16;
-  const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-  const a=(cls,i,step)=>`class="${cls}" style="animation-duration:${speed}s;animation-delay:${(i*step-speed).toFixed(2)}s"`;
-  switch(kind){
-    case 0: return many(30,i=>`<circle cx="${305+i*10}" cy="${y}" r="2.2" fill="${c}" ${a('px-glow',i,.08)}/>`);
-    case 1: return many(18,i=>`<rect x="${342+i*12}" y="${y-4}" width="8" height="8" rx="1.5" fill="${i%2?c2:c}" ${a('px-grow',i,.11)}/>`);
-    case 2: return many(9,i=>`<circle cx="24" cy="${y}" r="${(3.2-i*.3).toFixed(1)}" fill="${c}" opacity="${(1-i*.1).toFixed(1)}" ${a('px-comet',i,.05)}/>`);
-    case 3: return many(16,i=>`<rect x="${520+i*9}" y="22" width="5" height="18" rx="2" fill="${c}" opacity=".55" ${a('px-eq',(i*7)%16,.09)}/>`);
-    case 4: return many(12,i=>`<rect x="${366+i*15}" y="${y-3}" width="6" height="6" fill="${c}" ${a('px-spin',i,.14)}/>`);
-    case 5: return many(4,i=>`<circle cx="600" cy="31" r="14" fill="none" stroke="${c}" stroke-width="1.5" ${a('px-ring',i,speed/4)}/>`);
-    case 6: return many(24,i=>`<circle cx="${335+i*10}" cy="${y}" r="2.4" fill="${i%3?c:c2}" ${a('px-wave',i,.09)}/>`);
-    case 7: return [[10,10,1,1],[890,10,-1,1],[10,h-10,1,-1],[890,h-10,-1,-1]].map(([x,v,dx,dy],i)=>`<path d="M${x} ${v+dy*18}V${v}H${x+dx*18}" fill="none" stroke="${c}" stroke-width="2.5" ${a('px-glow',i,speed/4)}/>`).join('');
-    case 8: return `<rect x="5" y="5" width="890" height="${h-10}" rx="${R}" fill="none" stroke="${c}" stroke-width="2" pathLength="1000" stroke-dasharray="3 17 8 17 16 939" class="px-orbit" style="animation-duration:${speed*2}s"/>`;
-    default: return many(22,i=>`<rect x="${40+i*39}" y="${y}" width="3.5" height="3.5" fill="${i%2?c:c2}" ${a('px-rise',(i*5)%22,.13)}/>`);
-  }
-}
-// แผ่นบังที่เปิดออกทีละชิ้น แล้วปิดกลับตอนจบรอบ (ไม่ใช้การจางหาย)
-function reveal(kind,h,t){
-  const st=d=>`style="animation-delay:${d.toFixed(2)}s"`;
-  let out='';
-  if(kind==='squares'){
-    for(let y=0;y<h;y+=45) for(let x=0;x<900;x+=45)
-      out+=`<rect class="px-tile" x="${x}" y="${y}" width="45.5" height="45.5" fill="${t.card}" stroke="${t.ac}" stroke-width="1" ${st((x+y)/45*.055)}/>`;
-  }else if(kind==='lines'){
-    for(let y=0,i=0;y<h;y+=22,i++)
-      out+=`<rect class="px-line" x="0" y="${y}" width="900" height="22.5" fill="${t.card}" stroke="${t.ac}" stroke-width="1" ${st(i*.11)}/>`;
-  }else if(kind==='blinds'){
-    for(let x=0,i=0;x<900;x+=60,i++)
-      out+=`<rect class="px-blind" x="${x}" y="0" width="60.5" height="${h}" fill="${t.card}" stroke="${t.ac}" stroke-width="1" ${st(i*.07)}/>`;
-  }
-  return out;
+// อนิเมชันที่ตัวองค์ประกอบ: เลือกท่าตามรูปทรง และเล่นต่อกันตามตำแหน่ง
+function animateParts(body,mode,order){
+  body=body.replace(/ class="(?:in|f|fl|gr|it)"(?: style="animation-delay:[^"]*")?/g,'');
+  return body.split(/(<(?:defs|clipPath|mask)\b[\s\S]*?<\/(?:defs|clipPath|mask)>)/).map((part,i)=>i%2?part:
+    part.replace(/<(rect|circle|polygon|path|text)\b([^>]*?)(\/?)>/g,(tag,el,attrs,end)=>{
+      if(/\s(class|style|transform)=/.test(attrs)) return tag;
+      const n=k=>+((attrs.match(new RegExp('\\s'+k+'="(-?[\\d.]+)'))||[])[1]||0);
+      const first=(attrs.match(/\s(?:points|d)="M?\s*(-?[\d.]+)[ ,](-?[\d.]+)/)||[]);
+      const x=n('x')||n('cx')||+first[1]||0,y=n('y')||n('cy')||+first[2]||0,w=n('width'),h=n('height');
+      let kind=mode==='squares'?'pop':mode==='lines'?'growx':mode==='blinds'?'flip':'';
+      if(el==='text') kind='type';
+      else if(!kind) kind=w>h*3?'growx':h>w*1.8?'growy':['pop','drop','flip'][order%3];
+      const delay=Math.max(0,x*.0022+y*.004);
+      return `<${el}${attrs} class="px-${kind}" style="animation-delay:${delay.toFixed(2)}s"${end}>`;
+    })).join('');
 }
 
 function card(h,t,title,body,opts={}){
@@ -243,11 +225,7 @@ function card(h,t,title,body,opts={}){
   const neon=edge==='neon'||(edge==='auto'&&animStyle==='neon');
   const R=t.corner==='square'?0:18;
   const rootCls=off?'':(animStyle==='breathe'?'fx-breathe':animStyle==='float'?'fx-float':animStyle==='glitch'?'fx-glitch':animStyle==='neon'?'fx-neon':'');
-  const order=Math.max(0,Object.keys(widgets).indexOf(opts.id));
-  const speed=+((2.4+(order%5)*.35)*sp).toFixed(2);
-  const fx=off?'':`<g pointer-events="none">${loopFx(order%10,h,t,speed)}</g>`;
-  const entrance=!t.entrance||t.entrance==='auto'?['squares','lines','blinds'][order%3]:t.entrance;
-  const cover=off?'':`<g pointer-events="none">${reveal(entrance,h,t)}</g>`;
+  if(!off&&t.entrance!=='none') body=animateParts(body,t.entrance,Math.max(0,Object.keys(widgets).indexOf(opts.id)));
   const badge=opts.badge?tx(870,36,opts.badge,t.ac,12,'text-anchor="end" font-weight="700" letter-spacing="1.2"'):'';
   const glossOp=t.light?0.35:0.13;
   const beam=sweep?`<rect class="gloss-beam" x="-260" y="-40" width="180" height="${h+80}" fill="url(#gl-${id})" transform="skewX(-22)"/>`:'';
@@ -344,21 +322,13 @@ function card(h,t,title,body,opts={}){
   .stroke-pulse{stroke-dasharray:8 6;animation:spulse ${d(2.4)} linear infinite}
   @keyframes spulse{to{stroke-dashoffset:-28}}
   ${off?'*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}':''}
-  [class^="px-"]{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
-  .px-tile,.px-line,.px-blind{scale:0;animation-duration:${d(11)};animation-fill-mode:both}
-  .px-tile{animation-name:pxt}@keyframes pxt{0%{scale:1}9%,93%{scale:0}100%{scale:1}}
-  .px-line{transform-origin:left;animation-name:pxl}@keyframes pxl{0%{scale:1 1}8%,93%{scale:0 1}100%{scale:1 1}}
-  .px-blind{transform-origin:top;animation-name:pxb}@keyframes pxb{0%{scale:1 1}9%,93%{scale:1 0}100%{scale:1 1}}
-  .px-row{animation-name:pxq;animation-duration:${d(11)};animation-fill-mode:both}@keyframes pxq{0%{scale:0 1}8%,94%{scale:1 1}100%{scale:0 1}}
-  .px-glow{animation-name:pxg}@keyframes pxg{0%,100%{filter:opacity(.12)}35%{filter:opacity(1) drop-shadow(0 0 4px ${t.ac})}}
-  .px-grow{animation-name:pxw}@keyframes pxw{0%,100%{scale:.2;filter:opacity(.2)}45%{scale:1.15;filter:opacity(1)}}
-  .px-comet{animation-name:pxc;animation-timing-function:linear}@keyframes pxc{to{translate:852px 0}}
-  .px-eq{animation-name:pxe}@keyframes pxe{0%,100%{scale:1 .2}50%{scale:1 1}}
-  .px-spin{animation-name:pxr}@keyframes pxr{0%{rotate:0deg;scale:.4}50%{rotate:180deg;scale:1.4}100%{rotate:360deg;scale:.4}}
-  .px-ring{animation-name:pxn}@keyframes pxn{0%{scale:.1;filter:opacity(1)}100%{scale:1.2;filter:opacity(0)}}
-  .px-wave{animation-name:pxv}@keyframes pxv{0%,100%{translate:0 2px;filter:opacity(.3)}50%{translate:0 -5px;filter:opacity(1)}}
-  .px-orbit{animation-name:pxo;animation-timing-function:linear}@keyframes pxo{to{stroke-dashoffset:-1000}}
-  .px-rise{animation-name:pxu}@keyframes pxu{0%{translate:0 4px;filter:opacity(0)}25%{filter:opacity(1)}100%{translate:0 -26px;filter:opacity(0)}}
+  .px-pop,.px-drop,.px-flip,.px-growx,.px-growy,.px-type{transform-box:fill-box;transform-origin:center;animation-duration:${d(8)};animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
+  .px-pop{animation-name:pxp}@keyframes pxp{0%{scale:0;rotate:-90deg}7%{scale:1.25;rotate:0deg}10%,30%{scale:1}35%{scale:.45;rotate:45deg}40%,58%{scale:1;rotate:0deg}63%{translate:0 -5px}68%,93%{translate:0 0;scale:1}100%{scale:0;rotate:90deg}}
+  .px-drop{animation-name:pxd}@keyframes pxd{0%{scale:0;translate:0 -30px}7%{scale:1;translate:0 4px}10%,32%{translate:0 0}37%{scale:1.3 .7}42%{scale:.8 1.2}46%,60%{scale:1}66%{rotate:180deg}72%,93%{rotate:360deg;scale:1}100%{rotate:360deg;scale:0;translate:0 20px}}
+  .px-flip{animation-name:pxf}@keyframes pxf{0%{scale:0 1}6%{scale:1.15 1}9%,32%{scale:1}37%{scale:0 1}42%,60%{scale:1}65%{scale:1 0}70%,93%{scale:1}100%{scale:0 1}}
+  .px-growx{transform-origin:left center;animation-name:pxx}@keyframes pxx{0%{scale:0 1}9%{scale:1.04 1}12%,35%{scale:1}40%{scale:1 1.7}45%,62%{scale:1}68%{scale:.55 1}76%,93%{scale:1}100%{scale:0 1}}
+  .px-growy{transform-origin:center bottom;animation-name:pxy}@keyframes pxy{0%{scale:1 0}9%{scale:1 1.15}12%,35%{scale:1}41%{scale:1 .35}48%{scale:1 1.2}53%,93%{scale:1}100%{scale:1 0}}
+  .px-type{transform-origin:left center;animation-name:pxk;animation-timing-function:ease-out}@keyframes pxk{0%{scale:0 1}8%,95%{scale:1 1}100%{scale:0 1}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="${rootCls}">
@@ -369,8 +339,6 @@ ${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="${R}" stroke="${t.line}" stroke-width="
   ${title?`<circle cx="32" cy="31" r="4" fill="${t.ac}" class="sh"/>${tx(46,36,title,t.dim,14,'font-weight="600" letter-spacing="0.4"')}`:''}
   ${badge}
   ${body}
-  ${cover}
-  ${fx}
 </g>
 ${edgeLayer}${solid}
 </g>
