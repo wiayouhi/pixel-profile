@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-quotes"><rect x="1.0" y="1.0" width="898.0" height="166.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-quotes" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#1d182d"/>
-    <stop offset="100%" stop-color="#14111f"/>
+    <stop offset="0%" stop-color="#25161f"/>
+    <stop offset="100%" stop-color="#1a1016"/>
   </linearGradient>
   <linearGradient id="ac-quotes" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#a78bfa"/>
-    <stop offset="100%" stop-color="#f472b6"/>
+    <stop offset="0%" stop-color="#ff7eb6"/>
+    <stop offset="100%" stop-color="#fcd34d"/>
   </linearGradient>
   <linearGradient id="gl-quotes" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#ff7eb6" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-quotes" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#ff7eb6" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#fcd34d" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#ff7eb6" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-quotes" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#ff7eb6" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#ff7eb6" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-quotes" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#fcd34d" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="">
-<rect x="1.0" y="1.0" width="898.0" height="166.0" fill="url(#bg-quotes)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="166.0" fill="url(#bg-quotes)" rx="18" stroke="#3c2231" stroke-width="1.2"/>
 <g clip-path="url(#cp-quotes)">
   <rect x="0.0" y="0.0" width="900.0" height="168.0" fill="url(#aw-quotes)" />
   <rect x="0.0" y="0.0" width="900.0" height="168.0" fill="url(#aw2-quotes)" />
-  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">daily signal</text>
-  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">QUOTES</text>
-  <text x="40.0" y="94.0" fill="#a78bfa" font-size="68" font-weight="900" opacity="0.45">“</text><g class="sc" style="animation-delay:0.00s" opacity="1"><text x="98.0" y="96.0" fill="#f0edfc" font-size="20" font-weight="600">Make it work, make it right, make it fast.</text><text x="98.0" y="128.0" fill="#a78bfa" font-size="13" font-weight="700">— Kent Beck</text></g><g class="sc" style="animation-delay:4.00s" opacity="0"><text x="98.0" y="96.0" fill="#f0edfc" font-size="20" font-weight="600">Design is not just what it looks like; it is how it works.</text><text x="98.0" y="128.0" fill="#a78bfa" font-size="13" font-weight="700">— Steve Jobs</text></g><g class="sc" style="animation-delay:8.00s" opacity="0"><text x="98.0" y="96.0" fill="#f0edfc" font-size="20" font-weight="600">Simplicity is the soul of efficiency.</text><text x="98.0" y="128.0" fill="#a78bfa" font-size="13" font-weight="700">— Austin Freeman</text></g><rect x="98.0" y="144.0" width="760.0" height="3.0" fill="#2e2744" rx="2"/><rect x="98.0" y="144.0" width="760.0" height="3.0" fill="url(#ac-quotes)" rx="2" class="gr"/>
+  <circle cx="32" cy="31" r="4" fill="#ff7eb6" class="sh"/><text x="46.0" y="36.0" fill="#a67b90" font-size="14" font-weight="600" letter-spacing="0.4">daily signal</text>
+  <text x="870.0" y="36.0" fill="#ff7eb6" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">QUOTES</text>
+  <text x="40.0" y="94.0" fill="#ff7eb6" font-size="68" font-weight="900" opacity="0.45">“</text><g class="sc" style="animation-delay:0.00s" opacity="1"><text x="98.0" y="96.0" fill="#fdf2f8" font-size="20" font-weight="600">Make it work, make it right, make it fast.</text><text x="98.0" y="128.0" fill="#ff7eb6" font-size="13" font-weight="700">— Kent Beck</text></g><g class="sc" style="animation-delay:4.00s" opacity="0"><text x="98.0" y="96.0" fill="#fdf2f8" font-size="20" font-weight="600">Design is not just what it looks like; it is how it works.</text><text x="98.0" y="128.0" fill="#ff7eb6" font-size="13" font-weight="700">— Steve Jobs</text></g><g class="sc" style="animation-delay:8.00s" opacity="0"><text x="98.0" y="96.0" fill="#fdf2f8" font-size="20" font-weight="600">Simplicity is the soul of efficiency.</text><text x="98.0" y="128.0" fill="#ff7eb6" font-size="13" font-weight="700">— Austin Freeman</text></g><rect x="98.0" y="144.0" width="760.0" height="3.0" fill="#3c2231" rx="2"/><rect x="98.0" y="144.0" width="760.0" height="3.0" fill="url(#ac-quotes)" rx="2" class="gr"/>
 </g>
 
     <g clip-path="url(#cp-quotes)" pointer-events="none">

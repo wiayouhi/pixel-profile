@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-git_branch"><rect x="1.0" y="1.0" width="898.0" height="208.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-git_branch" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#1d182d"/>
-    <stop offset="100%" stop-color="#14111f"/>
+    <stop offset="0%" stop-color="#25161f"/>
+    <stop offset="100%" stop-color="#1a1016"/>
   </linearGradient>
   <linearGradient id="ac-git_branch" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#a78bfa"/>
-    <stop offset="100%" stop-color="#f472b6"/>
+    <stop offset="0%" stop-color="#ff7eb6"/>
+    <stop offset="100%" stop-color="#fcd34d"/>
   </linearGradient>
   <linearGradient id="gl-git_branch" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#ff7eb6" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-git_branch" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#ff7eb6" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#fcd34d" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#ff7eb6" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-git_branch" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#ff7eb6" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#ff7eb6" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-git_branch" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#fcd34d" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="">
-<rect x="1.0" y="1.0" width="898.0" height="208.0" fill="url(#bg-git_branch)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="208.0" fill="url(#bg-git_branch)" rx="18" stroke="#3c2231" stroke-width="1.2"/>
 <g clip-path="url(#cp-git_branch)">
   <rect x="0.0" y="0.0" width="900.0" height="210.0" fill="url(#aw-git_branch)" />
   <rect x="0.0" y="0.0" width="900.0" height="210.0" fill="url(#aw2-git_branch)" />
-  <circle cx="32" cy="31" r="4" fill="#a78bfa" class="sh"/><text x="46.0" y="36.0" fill="#8a81a8" font-size="14" font-weight="600" letter-spacing="0.4">git graph // flow</text>
-  <text x="870.0" y="36.0" fill="#a78bfa" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">FLOW</text>
-  <path d="M90 96 H810" stroke="#a78bfa" stroke-width="3" fill="none"/><path d="M220 96 C260 96 270 148 320 148 H580 C630 148 640 96 680 96" stroke="#8a81a8" stroke-width="2.5" fill="none" class="stroke-pulse"/><circle cx="90" cy="96" r="9" fill="#14111f" stroke="#f0edfc" stroke-width="3" /><text x="90.0" y="78.0" fill="#8a81a8" font-size="12" text-anchor="middle" font-weight="700">init</text><circle cx="220" cy="96" r="9" fill="#14111f" stroke="#f0edfc" stroke-width="3" /><text x="220.0" y="78.0" fill="#8a81a8" font-size="12" text-anchor="middle" font-weight="700">main</text><circle cx="390" cy="148" r="9" fill="#14111f" stroke="#f0edfc" stroke-width="3" /><text x="390.0" y="176.0" fill="#8a81a8" font-size="12" text-anchor="middle" font-weight="700">feat/ui</text><circle cx="530" cy="148" r="9" fill="#14111f" stroke="#f0edfc" stroke-width="3" /><text x="530.0" y="176.0" fill="#8a81a8" font-size="12" text-anchor="middle" font-weight="700">morph</text><circle cx="680" cy="96" r="9" fill="#14111f" stroke="#f0edfc" stroke-width="3" /><text x="680.0" y="78.0" fill="#8a81a8" font-size="12" text-anchor="middle" font-weight="700">merge</text><circle cx="810" cy="96" r="9" fill="#14111f" stroke="#a78bfa" stroke-width="3" class="sh"/><text x="810.0" y="78.0" fill="#a78bfa" font-size="12" text-anchor="middle" font-weight="700">v2.0</text>
+  <circle cx="32" cy="31" r="4" fill="#ff7eb6" class="sh"/><text x="46.0" y="36.0" fill="#a67b90" font-size="14" font-weight="600" letter-spacing="0.4">git graph // flow</text>
+  <text x="870.0" y="36.0" fill="#ff7eb6" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1.2">FLOW</text>
+  <path d="M90 96 H810" stroke="#ff7eb6" stroke-width="3" fill="none"/><path d="M220 96 C260 96 270 148 320 148 H580 C630 148 640 96 680 96" stroke="#a67b90" stroke-width="2.5" fill="none" class="stroke-pulse"/><circle cx="90" cy="96" r="9" fill="#1a1016" stroke="#fdf2f8" stroke-width="3" /><text x="90.0" y="78.0" fill="#a67b90" font-size="12" text-anchor="middle" font-weight="700">init</text><circle cx="220" cy="96" r="9" fill="#1a1016" stroke="#fdf2f8" stroke-width="3" /><text x="220.0" y="78.0" fill="#a67b90" font-size="12" text-anchor="middle" font-weight="700">main</text><circle cx="390" cy="148" r="9" fill="#1a1016" stroke="#fdf2f8" stroke-width="3" /><text x="390.0" y="176.0" fill="#a67b90" font-size="12" text-anchor="middle" font-weight="700">feat/ui</text><circle cx="530" cy="148" r="9" fill="#1a1016" stroke="#fdf2f8" stroke-width="3" /><text x="530.0" y="176.0" fill="#a67b90" font-size="12" text-anchor="middle" font-weight="700">morph</text><circle cx="680" cy="96" r="9" fill="#1a1016" stroke="#fdf2f8" stroke-width="3" /><text x="680.0" y="78.0" fill="#a67b90" font-size="12" text-anchor="middle" font-weight="700">merge</text><circle cx="810" cy="96" r="9" fill="#1a1016" stroke="#ff7eb6" stroke-width="3" class="sh"/><text x="810.0" y="78.0" fill="#ff7eb6" font-size="12" text-anchor="middle" font-weight="700">v2.0</text>
 </g>
 
     <g clip-path="url(#cp-git_branch)" pointer-events="none">

@@ -2,31 +2,31 @@
 <defs>
   <clipPath id="cp-show"><rect x="1.0" y="1.0" width="898.0" height="248.0" fill="#000" rx="18"/></clipPath>
   <linearGradient id="bg-show" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#1d182d"/>
-    <stop offset="100%" stop-color="#14111f"/>
+    <stop offset="0%" stop-color="#25161f"/>
+    <stop offset="100%" stop-color="#1a1016"/>
   </linearGradient>
   <linearGradient id="ac-show" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#a78bfa"/>
-    <stop offset="100%" stop-color="#f472b6"/>
+    <stop offset="0%" stop-color="#ff7eb6"/>
+    <stop offset="100%" stop-color="#fcd34d"/>
   </linearGradient>
   <linearGradient id="gl-show" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
     <stop offset="48%" stop-color="#ffffff" stop-opacity="0.13"/>
-    <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.11"/>
+    <stop offset="52%" stop-color="#ff7eb6" stop-opacity="0.11"/>
     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="ed-show" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#f472b6" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#ff7eb6" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#fcd34d" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#ff7eb6" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="aw-show" cx="85%" cy="15%" r="55%">
-    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#ff7eb6" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#ff7eb6" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="aw2-show" cx="15%" cy="90%" r="50%">
-    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.09"/>
+    <stop offset="100%" stop-color="#fcd34d" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <style>
@@ -88,13 +88,13 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="fx-glitch">
-<rect x="1.0" y="1.0" width="898.0" height="248.0" fill="url(#bg-show)" rx="18" stroke="#2e2744" stroke-width="1.2"/>
+<rect x="1.0" y="1.0" width="898.0" height="248.0" fill="url(#bg-show)" rx="18" stroke="#3c2231" stroke-width="1.2"/>
 <g clip-path="url(#cp-show)">
   <rect x="0.0" y="0.0" width="900.0" height="250.0" fill="url(#aw-show)" />
   <rect x="0.0" y="0.0" width="900.0" height="250.0" fill="url(#aw2-show)" />
   
   
-  <g class="sc" style="animation-delay:0.00s" opacity="1"><g class="it" style="animation-delay:0.00s"><text x="46.0" y="84.0" fill="#a78bfa" font-size="19" font-weight="700">$ whoami</text></g><g class="it" style="animation-delay:0.28s"><text x="46.0" y="138.0" fill="#f0edfc" font-size="44" font-weight="800">WIA</text></g><g class="it" style="animation-delay:0.56s"><text x="46.0" y="178.0" fill="#8a81a8" font-size="17" >Python developer, creator and gamer</text></g><g class="it" style="animation-delay:0.84s"><rect x="46.0" y="198.0" width="140.0" height="26.0" fill="#0b0912" rx="13" stroke="#a78bfa" stroke-opacity=".5"/><text x="116.0" y="215.0" fill="#a78bfa" font-size="11" text-anchor="middle" font-weight="700">SCENE 01 / 03</text></g></g><g class="sc" style="animation-delay:4.00s" opacity="0"><g class="it" style="animation-delay:4.00s"><text x="44.0" y="58.0" fill="#8a81a8" font-size="12" font-weight="700" letter-spacing="1">REPOSITORY</text><text x="856.0" y="58.0" fill="#8a81a8" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1">UPDATED</text></g><g class="it" style="animation-delay:4.14s"><rect x="34.0" y="70.0" width="832.0" height="32.0" fill="#0b0912" rx="8" stroke="#2e2744"/><text x="50.0" y="91.0" fill="#f0edfc" font-size="14" font-weight="600">pixel-profile</text><text x="850.0" y="91.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">today</text></g><g class="it" style="animation-delay:4.28s"><rect x="34.0" y="108.0" width="832.0" height="32.0" fill="#0b0912" rx="8" stroke="#2e2744"/><text x="50.0" y="129.0" fill="#f0edfc" font-size="14" font-weight="600">status-monitor</text><text x="850.0" y="129.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">7d ago</text></g><g class="it" style="animation-delay:4.42s"><rect x="34.0" y="146.0" width="832.0" height="32.0" fill="#0b0912" rx="8" stroke="#2e2744"/><text x="50.0" y="167.0" fill="#f0edfc" font-size="14" font-weight="600">my-animated-website</text><text x="850.0" y="167.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">12d ago</text></g><g class="it" style="animation-delay:4.56s"><rect x="34.0" y="184.0" width="832.0" height="32.0" fill="#0b0912" rx="8" stroke="#2e2744"/><text x="50.0" y="205.0" fill="#f0edfc" font-size="14" font-weight="600">velotube</text><text x="850.0" y="205.0" fill="#a78bfa" font-size="13" text-anchor="end" font-weight="700">14d ago</text></g></g><g class="sc" style="animation-delay:8.00s" opacity="0"><g class="it" style="animation-delay:8.00s"><rect x="78.0" y="74.0" width="92.0" height="112.0" fill="#E34F26" rx="10" opacity="0.92"/><g transform="translate(112.0,196.0) scale(1.000)"><polygon points="4,3 20,3 18.5,18.5 12,21 5.5,18.5" fill="#E34F26"/><polygon points="12,4.5 18.3,4.5 17.1,17.3 12,19" fill="#EF652A"/><path d="M7.5 7.5h9l-.3 2.5H10l.2 2h5.8l-.5 4.8L12 18l-3.5-1.2-.2-2.6h2.2l.1 1 1.4.5 1.4-.5.2-1.4H8.2z" fill="#fff"/></g><text x="124.0" y="64.0" fill="#f0edfc" font-size="13" text-anchor="middle" font-weight="700">67%</text></g><g class="it" style="animation-delay:8.14s"><rect x="240.0" y="140.5" width="92.0" height="45.5" fill="#3178C6" rx="10" opacity="0.92"/><rect x="274.0" y="196.0" width="24.0" height="24.0" fill="#3178C6" rx="5.76"/><text x="294.6" y="215.7" fill="#ffffff" font-size="12" text-anchor="end" font-weight="800">TS</text><text x="286.0" y="130.5" fill="#f0edfc" font-size="13" text-anchor="middle" font-weight="700">27%</text></g><g class="it" style="animation-delay:8.28s"><rect x="402.0" y="168.0" width="92.0" height="18.0" fill="#F7DF1E" rx="10" opacity="0.92"/><rect x="436.0" y="196.0" width="24.0" height="24.0" fill="#F7DF1E" rx="5.76"/><text x="456.6" y="215.7" fill="#18181b" font-size="12" text-anchor="end" font-weight="800">JS</text><text x="448.0" y="158.0" fill="#f0edfc" font-size="13" text-anchor="middle" font-weight="700">5%</text></g><g class="it" style="animation-delay:8.42s"><rect x="564.0" y="168.0" width="92.0" height="18.0" fill="#777BB4" rx="10" opacity="0.92"/><ellipse cx="610" cy="208" rx="11.5" ry="8.6" fill="#777BB4"/><text x="610.0" y="211.4" fill="#ffffff" font-size="7" text-anchor="middle" font-weight="800">PHP</text><text x="610.0" y="158.0" fill="#f0edfc" font-size="13" text-anchor="middle" font-weight="700">1%</text></g></g><rect x="34.0" y="234.0" width="832.0" height="3.0" fill="#2e2744" rx="2"/><rect x="34.0" y="234.0" width="832.0" height="3.0" fill="url(#ac-show)" rx="2" class="gr"/>
+  <g class="sc" style="animation-delay:0.00s" opacity="1"><g class="it" style="animation-delay:0.00s"><text x="46.0" y="84.0" fill="#ff7eb6" font-size="19" font-weight="700">$ whoami</text></g><g class="it" style="animation-delay:0.28s"><text x="46.0" y="138.0" fill="#fdf2f8" font-size="44" font-weight="800">WIA</text></g><g class="it" style="animation-delay:0.56s"><text x="46.0" y="178.0" fill="#a67b90" font-size="17" >Python developer, creator and gamer</text></g><g class="it" style="animation-delay:0.84s"><rect x="46.0" y="198.0" width="140.0" height="26.0" fill="#11090d" rx="13" stroke="#ff7eb6" stroke-opacity=".5"/><text x="116.0" y="215.0" fill="#ff7eb6" font-size="11" text-anchor="middle" font-weight="700">SCENE 01 / 03</text></g></g><g class="sc" style="animation-delay:4.00s" opacity="0"><g class="it" style="animation-delay:4.00s"><text x="44.0" y="58.0" fill="#a67b90" font-size="12" font-weight="700" letter-spacing="1">REPOSITORY</text><text x="856.0" y="58.0" fill="#a67b90" font-size="12" text-anchor="end" font-weight="700" letter-spacing="1">UPDATED</text></g><g class="it" style="animation-delay:4.14s"><rect x="34.0" y="70.0" width="832.0" height="32.0" fill="#11090d" rx="8" stroke="#3c2231"/><text x="50.0" y="91.0" fill="#fdf2f8" font-size="14" font-weight="600">pixel-profile</text><text x="850.0" y="91.0" fill="#ff7eb6" font-size="13" text-anchor="end" font-weight="700">today</text></g><g class="it" style="animation-delay:4.28s"><rect x="34.0" y="108.0" width="832.0" height="32.0" fill="#11090d" rx="8" stroke="#3c2231"/><text x="50.0" y="129.0" fill="#fdf2f8" font-size="14" font-weight="600">status-monitor</text><text x="850.0" y="129.0" fill="#ff7eb6" font-size="13" text-anchor="end" font-weight="700">7d ago</text></g><g class="it" style="animation-delay:4.42s"><rect x="34.0" y="146.0" width="832.0" height="32.0" fill="#11090d" rx="8" stroke="#3c2231"/><text x="50.0" y="167.0" fill="#fdf2f8" font-size="14" font-weight="600">my-animated-website</text><text x="850.0" y="167.0" fill="#ff7eb6" font-size="13" text-anchor="end" font-weight="700">12d ago</text></g><g class="it" style="animation-delay:4.56s"><rect x="34.0" y="184.0" width="832.0" height="32.0" fill="#11090d" rx="8" stroke="#3c2231"/><text x="50.0" y="205.0" fill="#fdf2f8" font-size="14" font-weight="600">velotube</text><text x="850.0" y="205.0" fill="#ff7eb6" font-size="13" text-anchor="end" font-weight="700">14d ago</text></g></g><g class="sc" style="animation-delay:8.00s" opacity="0"><g class="it" style="animation-delay:8.00s"><rect x="78.0" y="74.0" width="92.0" height="112.0" fill="#E34F26" rx="10" opacity="0.92"/><g transform="translate(112.0,196.0) scale(1.000)"><polygon points="4,3 20,3 18.5,18.5 12,21 5.5,18.5" fill="#E34F26"/><polygon points="12,4.5 18.3,4.5 17.1,17.3 12,19" fill="#EF652A"/><path d="M7.5 7.5h9l-.3 2.5H10l.2 2h5.8l-.5 4.8L12 18l-3.5-1.2-.2-2.6h2.2l.1 1 1.4.5 1.4-.5.2-1.4H8.2z" fill="#fff"/></g><text x="124.0" y="64.0" fill="#fdf2f8" font-size="13" text-anchor="middle" font-weight="700">67%</text></g><g class="it" style="animation-delay:8.14s"><rect x="240.0" y="140.5" width="92.0" height="45.5" fill="#3178C6" rx="10" opacity="0.92"/><rect x="274.0" y="196.0" width="24.0" height="24.0" fill="#3178C6" rx="5.76"/><text x="294.6" y="215.7" fill="#ffffff" font-size="12" text-anchor="end" font-weight="800">TS</text><text x="286.0" y="130.5" fill="#fdf2f8" font-size="13" text-anchor="middle" font-weight="700">27%</text></g><g class="it" style="animation-delay:8.28s"><rect x="402.0" y="168.0" width="92.0" height="18.0" fill="#F7DF1E" rx="10" opacity="0.92"/><rect x="436.0" y="196.0" width="24.0" height="24.0" fill="#F7DF1E" rx="5.76"/><text x="456.6" y="215.7" fill="#18181b" font-size="12" text-anchor="end" font-weight="800">JS</text><text x="448.0" y="158.0" fill="#fdf2f8" font-size="13" text-anchor="middle" font-weight="700">5%</text></g><g class="it" style="animation-delay:8.42s"><rect x="564.0" y="168.0" width="92.0" height="18.0" fill="#777BB4" rx="10" opacity="0.92"/><ellipse cx="610" cy="208" rx="11.5" ry="8.6" fill="#777BB4"/><text x="610.0" y="211.4" fill="#ffffff" font-size="7" text-anchor="middle" font-weight="800">PHP</text><text x="610.0" y="158.0" fill="#fdf2f8" font-size="13" text-anchor="middle" font-weight="700">1%</text></g></g><rect x="34.0" y="234.0" width="832.0" height="3.0" fill="#3c2231" rx="2"/><rect x="34.0" y="234.0" width="832.0" height="3.0" fill="url(#ac-show)" rx="2" class="gr"/>
 </g>
 
     <g clip-path="url(#cp-show)" pointer-events="none">
