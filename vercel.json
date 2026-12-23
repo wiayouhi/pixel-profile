@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "docs",
+  "rewrites": [{ "source": "/w/:name_.svg", "destination": "/api/widget?name_=:name_" }]
+}

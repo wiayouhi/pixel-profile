@@ -391,7 +391,7 @@ const PRESETS={
 
 // ที่อยู่ของ Live SVG API (ดู docs/SETUP.md) เว้นว่างได้ถ้าเปิดเว็บจาก *.workers.dev
 const API_URL='';
-const apiBase=()=>API_URL||(location.hostname.endsWith('.workers.dev')?location.origin:'');
+const apiBase=()=>API_URL||(/\.(workers\.dev|vercel\.app)$/.test(location.hostname)?location.origin:'');
 let activeCat='all', searchQ='', lastDiscord='';
 let c={
   user:'wiayouhi',name:'WIA',tagline:'Python developer, creator and gamer',
