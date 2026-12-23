@@ -394,7 +394,7 @@
     <label class="toggle"><span>Include GitHub Actions automatic updates</span><input type="checkbox" id="includeWorkflow" checked></label>
     <button class="primary" id="dlBundle">Download configured profile (.zip)</button>
     <p class="md-hint">Extract the ZIP and upload its contents to your public GitHub profile repository. It includes README.md and matching assets. With automatic updates enabled, it also includes the workflow and settings.</p>
-    <p class="md-hint">Profile repository <a id="mdProfileLink" target="_blank" rel="noreferrer"></a></p>
+    <p class="md-hint" id="mdProfileWrap">Profile repository <a id="mdProfileLink" target="_blank" rel="noreferrer"></a></p>
     <p class="md-hint">For automatic updates, allow Actions to write to the repository and run “Update pixel profile” in the Actions tab. Check existing files before uploading.</p>
     <p class="md-hint" id="bundleStatus" role="status"></p>
     <div class="grid2">
@@ -659,6 +659,7 @@ function updateMd(){
   $('mdProjectLink').href=projectPath+'/tree/'+branchPath+'/assets';
   $('editProjectConfig').href=projectPath+'/edit/'+branchPath+'/docs/config.json';
   $('mdProjectWrap').style.display=mode==='project'?'block':'none';
+  $('mdProfileWrap').style.display=mode==='profile'||mode==='rel'?'block':'none';
   $('mdPublish').style.display=mode==='project'?'block':'none';
   $('mdRawWrap').style.display=mode==='raw'?'grid':'none';
   $('mdBranchWrap').style.display=['project','profile','raw'].includes(mode)?'grid':'none';

@@ -150,7 +150,7 @@ test('editor defaults follow the profile and respect selected source settings', 
     ['mdOwner', 'mdRepo', 'mdMode', 'mdBranch', 'mdRawWrap', 'mdBranchWrap', 'mdCustomWrap',
       'mdCustom', 'mdHint', 'mdOut', 'copyMd', 'dlMd', 'bundleStatus', 'mdProfileLink',
       'mdPreviewWidget', 'mdPreviewImage', 'mdProjectWrap', 'mdProjectLink', 'mdPublish',
-      'editProjectConfig'].map(id => [id, {
+      'editProjectConfig', 'mdProfileWrap'].map(id => [id, {
         value:'',style:{},replaceChildren(){},removeAttribute(key){delete this[key];}
       }])
   );
@@ -171,9 +171,11 @@ test('editor defaults follow the profile and respect selected source settings', 
   elements.mdMode.value='project';
   vm.runInContext('c.user="bob";updateMd();', context);
   assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
+  assert.equal(elements.mdProfileWrap.style.display,'none');
   elements.mdMode.value='profile';
   vm.runInContext('updateMd();', context);
   assert.match(elements.mdOut.value, /bob\/bob\/main\/assets\/hero\.svg/);
+  assert.equal(elements.mdProfileWrap.style.display,'block');
   elements.mdMode.value='raw';
   elements.mdRepo.value = 'profile';
   elements.mdBranch.value = 'pages';
