@@ -48,6 +48,8 @@ export default {
     }
     D.discord = c.discord && (name === 'discord' || name === 'spotify') ? await P.discord(c.discord).catch(() => null) : null;
 
+    if (['hero', 'portrait', 'id_card'].includes(name) && !(await P.loadPhoto(c))) ok = false;
+
     let svg = P.widgets[name](c, D);
     const height = Math.min(1000, Number(url.searchParams.get('h')) || 0);
     if (height) svg = P.matchSvgHeight(svg, height, P.THEMES[c.theme]);

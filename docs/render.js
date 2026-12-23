@@ -1471,7 +1471,7 @@ const discord=async id=>{
 };
 
 // Settings <-> link query. The editor and the live API share these so a link always matches the preview.
-const LINK_DEFAULTS={user:'',name:'',tagline:'',location:'',texts:'',stack:'',discord:'',theme:'mono',accent:'',edge:'none',corner:'round',anim:'1',animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols'};
+const LINK_DEFAULTS={user:'',name:'',tagline:'',location:'',texts:'',stack:'',discord:'',theme:'mono',accent:'',photo:'',edge:'none',corner:'round',anim:'1',animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols'};
 const LINK_CHOICES={edge:['none','static','line','sweep','neon','auto'],corner:['round','square'],anim:['0','1'],animStyle:['random','gloss','breathe','float','glitch'],speed:['normal','fast','slow'],portraitStyle:['clear_morph','photo_frame','random','morph','squares','chars','halftone'],charSet:['symbols','blocks','braille','cyber']};
 function widgetUrl(base,name,c,height){
   const q=new URLSearchParams();
@@ -1495,10 +1495,20 @@ function configFromQuery(q){
   if(!/^#[0-9a-f]{6}$/i.test(c.accent)) c.accent='';
   if(!/^[a-z0-9-]{1,39}$/i.test(c.user)) c.user='';
   if(!/^\d{15,22}$/.test(c.discord)) c.discord='';
+  if(!/^[a-z0-9]{1,16}$/.test(c.photo)) c.photo='';
   c.anim=c.anim!=='0';
   c.texts=c.texts.split(',').map(x=>x.trim()).filter(Boolean);
   return c;
 }
+
+// รูปจากลิงก์: อ่าน portrait.jpg จาก repo USERNAME/USERNAME (photo ในลิงก์ใช้กันแคชรูปเก่า)
+const loadPhoto=async c=>{
+  if(!c.photo||!c.user) return true;
+  const data=await uri(`https://raw.githubusercontent.com/${c.user}/${c.user}/HEAD/portrait.jpg?v=${c.photo}`);
+  if(!data.startsWith('data:image/')) return false;
+  c.portraitImg=data;c.portraitStyle='photo_frame';
+  return true;
+};
 
 const wrapped={};
 // Square corners: flatten cards, panels and chips. Thin bars, dots and the avatar keep their shape.
@@ -1523,6 +1533,6 @@ for(const n in widgets){
   };
 }
 
-root.Pixel={widgetUrl,configFromQuery,widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,projectRepository,generateAssets,createAssetsZip,generateProfileBundle};
+root.Pixel={loadPhoto,widgetUrl,configFromQuery,widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,projectRepository,generateAssets,createAssetsZip,generateProfileBundle};
 if(typeof module!=='undefined') module.exports=root.Pixel;
 })(typeof window!=='undefined'?window:globalThis);
