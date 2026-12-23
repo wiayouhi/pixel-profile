@@ -195,24 +195,27 @@ function card(h,t,title,body,opts={}){
   const id=safeId(opts.id||title||'c');
   const sp=t.sp||1;
   const d=(s)=>(s*sp).toFixed(2)+'s';
-  const gloss=t.gloss!==false&&!off;
   const animList=['gloss','breathe','float','wave','pulse','neon','glitch'];
   const animStyle=t.animStyle==='random'
     ? animList[hashStr(id)%animList.length]
     : (t.animStyle||'gloss');
+  const edge=off?'none':(t.edge||(t.gloss===false?'none':'auto'));
+  const sweep=edge==='auto'||edge==='sweep', line=edge==='auto'||edge==='line';
+  const neon=edge==='neon'||(edge==='auto'&&animStyle==='neon');
+  const R=t.corner==='square'?0:18;
   const rootCls=off?'':(animStyle==='breathe'?'fx-breathe':animStyle==='float'?'fx-float':animStyle==='glitch'?'fx-glitch':animStyle==='neon'?'fx-neon':'');
   const badge=opts.badge?tx(870,36,opts.badge,t.ac,12,'text-anchor="end" font-weight="700" letter-spacing="1.2"'):'';
   const glossOp=t.light?0.35:0.13;
-  const glossLayer=gloss?`
-    <g clip-path="url(#cp-${id})" pointer-events="none">
-      <rect class="gloss-beam" x="-260" y="-40" width="180" height="${h+80}" fill="url(#gl-${id})" transform="skewX(-22)"/>
-      <rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-${id})" opacity="0.9"/>
-      ${animStyle==='neon'?`<rect x="1.5" y="1.5" width="897" height="${h-3}" rx="18" fill="none" stroke="${t.ac}" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>`:''}
-    </g>`:'';
+  const beam=sweep?`<rect class="gloss-beam" x="-260" y="-40" width="180" height="${h+80}" fill="url(#gl-${id})" transform="skewX(-22)"/>`:'';
+  const top=line?`<rect class="edge-beam" x="0" y="1" width="220" height="2" fill="url(#ed-${id})" opacity="0.9"/>`:'';
+  const run=neon?`<rect x="1.5" y="1.5" width="897" height="${h-3}" rx="${R}" fill="none" stroke="${t.ac}" stroke-width="1.6" stroke-dasharray="140 900" class="neon-run" opacity="0.85"/>`:'';
+  const solid=t.edge==='static'?`<rect class="edge-static" x="1.5" y="1.5" width="897" height="${h-3}" rx="${R}" fill="none" stroke="${t.ac}" stroke-width="2"/>`:'';
+  const edgeLayer=beam||top||run?`
+    <g clip-path="url(#cp-${id})" pointer-events="none">${beam}${top}${run}</g>`:'';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${h}" viewBox="0 0 900 ${h}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
 <defs>
-  <clipPath id="cp-${id}">${rect(1,1,898,h-2,'#000','rx="18"')}</clipPath>
+  <clipPath id="cp-${id}">${rect(1,1,898,h-2,'#000',`rx="${R}"`)}</clipPath>
   <linearGradient id="bg-${id}" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="${t.card2||t.card}"/>
     <stop offset="100%" stop-color="${t.card}"/>
@@ -300,7 +303,7 @@ function card(h,t,title,body,opts={}){
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="${rootCls}">
-${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="18" stroke="${t.line}" stroke-width="1.2"`)}
+${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="${R}" stroke="${t.line}" stroke-width="1.2"`)}
 <g clip-path="url(#cp-${id})">
   ${rect(0,0,900,h,`url(#aw-${id})`)}
   ${rect(0,0,900,h,`url(#aw2-${id})`)}
@@ -308,7 +311,7 @@ ${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="18" stroke="${t.line}" stroke-width="1.
   ${badge}
   ${body}
 </g>
-${glossLayer}
+${edgeLayer}${solid}
 </g>
 </svg>`;
 }
@@ -1251,8 +1254,10 @@ function matchSvgHeight(svgStr,targetH,t){
   if(!targetH||h>=targetH-0.5) return svgStr;
   const padY=((targetH-h)/2).toFixed(1);
   const bg=t?t.card:'#0f0f12', ln=t?t.line:'#27272e';
-  const inner=svgStr.replace(/width="900" height="[^"]+" viewBox="0 0 900 [^"]+"/,'width="900" height="'+targetH+'" viewBox="0 0 900 '+targetH+'"');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${targetH}" viewBox="0 0 900 ${targetH}">${rect(1,1,898,targetH-2,bg,`rx="18" stroke="${ln}" stroke-width="1.2"`)}<svg x="0" y="${padY}" width="900" height="${h}" viewBox="0 0 900 ${h}">${inner.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></svg>`;
+  const R=svgStr.includes('data-corner="square"')?0:18;
+  const solid=(svgStr.match(/<rect class="edge-static"[^>]*\/>/)||[''])[0];
+  const inner=svgStr.replace(solid,'').replace(/width="900" height="[^"]+" viewBox="0 0 900 [^"]+"/,'width="900" height="'+targetH+'" viewBox="0 0 900 '+targetH+'"');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${targetH}" viewBox="0 0 900 ${targetH}">${rect(1,1,898,targetH-2,bg,`rx="${R}" stroke="${ln}" stroke-width="1.2"`)}<svg x="0" y="${padY}" width="900" height="${h}" viewBox="0 0 900 ${h}">${inner.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>${solid.replace(/height="[^"]+"/,'height="'+(targetH-3)+'"')}</svg>`;
 }
 
 // Balanced random row layout generator (every row is strictly 1 or 2 columns summing to 100%)
@@ -1402,6 +1407,7 @@ function generateMarkdown(c,opts={}){
   const active=(c.widgets||[]).filter(n=>!!widgets[n]);
   const plan=Array.isArray(c.rowPlan)&&c.rowPlan.length?c.rowPlan:generateRowPlan(active.length,c.layout||(c.columns===2?'2col':'1col'));
   const rows=groupRows(active,plan);
+  const src=(name,row)=>opts.url?opts.url(name,row).replace(/&/g,'&amp;'):`${base}/${name}.svg`;
   // Profile text remains readable on GitHub even before the images load.
   const text=value=>String(value||'').replace(/\s+/g,' ').trim()
     .replace(/&/g,'&amp;').replace(/([\\`*_{}\[\]<>#|])/g,'\\$1');
@@ -1415,11 +1421,11 @@ function generateMarkdown(c,opts={}){
   rows.forEach(row=>{
     if(row.length===1){
       const n=row[0];
-      lines.push(`<img src="${base}/${n}.svg" width="100%" alt="${n}" />`);
+      lines.push(`<img src="${src(n,row)}" width="100%" alt="${n}" />`);
     }else{
       lines.push('<table width="100%" cellspacing="0" cellpadding="4"><tr>');
       row.forEach(n=>{
-        lines.push(`  <td width="50%" align="center" valign="middle"><img src="${base}/${n}.svg" width="100%" alt="${n}" /></td>`);
+        lines.push(`  <td width="50%" align="center" valign="middle"><img src="${src(n,row)}" width="100%" alt="${n}" /></td>`);
       });
       lines.push('</tr></table>');
     }
@@ -1464,23 +1470,59 @@ const discord=async id=>{
   return {name:u.global_name||u.username,status:d.discord_status,avatar,large,small,title:sp?sp.song:a.name||st?.state,details:sp?sp.artist:a.details,state:sp?sp.album:a.state};
 };
 
+// Settings <-> link query. The editor and the live API share these so a link always matches the preview.
+const LINK_DEFAULTS={user:'',name:'',tagline:'',location:'',texts:'',stack:'',discord:'',theme:'mono',accent:'',edge:'none',corner:'round',anim:'1',animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols'};
+const LINK_CHOICES={edge:['none','static','line','sweep','neon','auto'],corner:['round','square'],anim:['0','1'],animStyle:['random','gloss','breathe','float','glitch'],speed:['normal','fast','slow'],portraitStyle:['clear_morph','photo_frame','random','morph','squares','chars','halftone'],charSet:['symbols','blocks','braille','cyber']};
+function widgetUrl(base,name,c,height){
+  const q=new URLSearchParams();
+  for(const k in LINK_DEFAULTS){
+    let v=k==='anim'?(c.anim===false?'0':'1'):k==='texts'?[].concat(c.texts||[]).join(','):String(c[k]||'');
+    if(k==='edge'&&!c.edge) v=c.gloss===false?'none':'auto';
+    if(v&&v!==LINK_DEFAULTS[k]) q.set(k,v);
+  }
+  if(height) q.set('h',Math.round(height));
+  const query=q.toString();
+  return base.replace(/\/+$/,'')+'/w/'+name+'.svg'+(query?'?'+query:'');
+}
+function configFromQuery(q){
+  const c={};
+  for(const k in LINK_DEFAULTS){
+    let v=(q.get(k)||LINK_DEFAULTS[k]).slice(0,300);
+    if(LINK_CHOICES[k]&&!LINK_CHOICES[k].includes(v)) v=LINK_DEFAULTS[k];
+    c[k]=v;
+  }
+  if(!Object.hasOwn(THEMES,c.theme)) c.theme='mono';
+  if(!/^#[0-9a-f]{6}$/i.test(c.accent)) c.accent='';
+  if(!/^[a-z0-9-]{1,39}$/i.test(c.user)) c.user='';
+  if(!/^\d{15,22}$/.test(c.discord)) c.discord='';
+  c.anim=c.anim!=='0';
+  c.texts=c.texts.split(',').map(x=>x.trim()).filter(Boolean);
+  return c;
+}
+
 const wrapped={};
+// Square corners: flatten cards, panels and chips. Thin bars, dots and the avatar keep their shape.
+const squareCorners=svg=>svg.replace(/<rect\b[^>]*>/g,tag=>{
+  const n=k=>+((tag.match(new RegExp(' '+k+'="([\\d.]+)"'))||[])[1]||0);
+  return n('width')>=40&&n('height')>=18&&n('rx')<=18?tag.replace(/ rx="[\d.]+"/,' rx="0"'):tag;
+}).replace('<svg ','<svg data-corner="square" ');
 const githubWidgets=new Set(['show','numbers','log','board','changelog','repos_cards','langs_grid','languages','donut','metrics_bar','now_building','mini_stats','pinned_duo','trophy_row']);
 const contributionWidgets=new Set(['streak','activity','heatmap_3d','commit_pulse','calendar_mini']);
 for(const n in widgets){
   wrapped[n]=(c,D)=>{
     const base=THEMES[c.theme]||THEMES.mono;
     const isCustom=!!(c.accent&&c.accent.toLowerCase()!==base.ac.toLowerCase());
-    const t={...base,...(isCustom?{ac:c.accent,mono:0}:{}),off:c.anim===false,gloss:c.gloss!==false,sp:speedMul(c),animStyle:c.animStyle||'gloss'};
+    const t={...base,...(isCustom?{ac:c.accent,ac2:c.accent,mono:0}:{}),off:c.anim===false,gloss:c.gloss!==false,edge:c.edge,corner:c.corner,sp:speedMul(c),animStyle:c.animStyle||'gloss'};
+    const finish=svg=>t.corner==='square'?squareCorners(svg):svg;
     if((D.githubAvailable===false&&githubWidgets.has(n))||
        (D.contributionsAvailable===false&&contributionWidgets.has(n))){
       const message=contributionWidgets.has(n)?'Run the profile workflow for contribution data':'GitHub data unavailable';
-      return card(180,t,META[n]?.label||n,tx(42,110,message,t.dim,18),{id:n,badge:'DATA'});
+      return finish(card(180,t,META[n]?.label||n,tx(42,110,message,t.dim,18),{id:n,badge:'DATA'}));
     }
-    return widgets[n](c,D,t);
+    return finish(widgets[n](c,D,t));
   };
 }
 
-root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,projectRepository,generateAssets,createAssetsZip,generateProfileBundle};
+root.Pixel={widgetUrl,configFromQuery,widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,projectRepository,generateAssets,createAssetsZip,generateProfileBundle};
 if(typeof module!=='undefined') module.exports=root.Pixel;
 })(typeof window!=='undefined'?window:globalThis);

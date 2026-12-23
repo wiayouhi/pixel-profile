@@ -143,50 +143,21 @@ test('missing GitHub data never inserts example repositories or languages', () =
   assert.match(Pixel.widgets.streak(config,data),/Run the profile workflow/);
 });
 
-test('editor defaults follow the profile and respect selected source settings', () => {
-  const html = fs.readFileSync(require.resolve('../docs/index.html'), 'utf8');
-  const functions = html.slice(html.indexOf('let mdOwnerEdited='), html.indexOf('async function presence()'));
-  const elements = Object.fromEntries(
-    ['mdOwner', 'mdRepo', 'mdMode', 'mdBranch', 'mdRawWrap', 'mdBranchWrap', 'mdCustomWrap',
-      'mdCustom', 'mdHint', 'mdOut', 'copyMd', 'dlMd', 'bundleStatus',
-      'mdPreviewWidget', 'mdPreviewImage', 'mdProjectWrap', 'mdProjectLink', 'mdPublish',
-      'editProjectConfig', 'mdProjectImageUrl', 'copyProjectImage', 'openProjectImage'].map(id => [id, {
-        value:'',style:{},replaceChildren(){},removeAttribute(key){delete this[key];}
-      }])
-  );
-  elements.mdMode.value = 'raw';
-  elements.mdBranch.value = 'main';
-  const context = vm.createContext({
-    $: id => elements[id], Pixel, configReady:true, D:{githubAvailable:true,contributionsAvailable:true},
-    c: { user: 'alice', widgets: ['hero'], rowPlan: [1] },
-    document:{createElement:()=>({})},svgSrc:n=>'preview:'+n,
-    location: { hostname: 'alice.github.io', pathname: '/studio/' },
-    genMarkdown: (c, opts) => Pixel.generateMarkdown(c, opts)
-  });
-  vm.runInContext(functions + '\nupdateMd();', context);
-  assert.equal(elements.mdRepo.value, 'studio');
-  assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
-  assert.equal(elements.editProjectConfig.href,'https://github.com/alice/studio/edit/main/docs/config.json');
-  elements.mdMode.value='project';
-  vm.runInContext('c.user="bob";updateMd();', context);
-  assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
-  assert.equal(elements.mdProjectImageUrl.value,
-    'https://raw.githubusercontent.com/alice/studio/main/assets/hero.svg');
-  assert.equal(elements.openProjectImage.href,elements.mdProjectImageUrl.value);
-  elements.mdMode.value='raw';
-  elements.mdRepo.value = 'profile';
-  elements.mdBranch.value = 'pages';
-  vm.runInContext('mdRepoEdited=true;updateMd();', context);
-  assert.match(elements.mdOut.value, /alice\/profile\/pages\/assets\/hero\.svg/);
-  elements.mdMode.value = 'rel';
-  vm.runInContext('updateMd();', context);
-  assert.match(elements.mdOut.value, /\.\/assets\/hero\.svg/);
-  elements.mdMode.value = 'custom';
-  vm.runInContext('updateMd();', context);
-  assert.equal(elements.copyMd.disabled, true);
-  elements.mdCustom.value = 'https://example.com/images/';
-  vm.runInContext('updateMd();', context);
-  assert.match(elements.mdOut.value, /https:\/\/example\.com\/images\/hero\.svg/);
+test('border effect and corner settings change the exported images', () => {
+  const data={githubAvailable:true,contributionsAvailable:true,repos:0,stars:0,followers:0,weeks:[],langs:[],latest:[]};
+  const plain=Pixel.widgets.hero({...config,edge:'none',corner:'square'},data);
+  assert.doesNotMatch(plain,/class="(gloss-beam|edge-beam|neon-run|edge-static)"/);
+  assert.doesNotMatch(plain,/rx="18"/);
+  assert.match(Pixel.widgets.hero({...config,edge:'neon',corner:'round'},data),/class="neon-run"/);
+});
+
+test('live links carry the editor settings and reject unsafe values', () => {
+  const url=new URL(Pixel.widgetUrl('https://api.example','hero',{...config,theme:'sakura',accent:'#ff00ff',corner:'square',anim:false}));
+  const back=Pixel.configFromQuery(url.searchParams);
+  assert.equal(url.pathname,'/w/hero.svg');
+  assert.deepEqual([back.theme,back.accent,back.corner,back.anim],['sakura','#ff00ff','square',false]);
+  const bad=Pixel.configFromQuery(new URLSearchParams({accent:'"><script>',theme:'__proto__',user:'../x'}));
+  assert.deepEqual([bad.accent,bad.theme,bad.user],['','mono','']);
 });
 
 function revision(value){
@@ -243,7 +214,6 @@ async function createEditor(storage,repositoryConfig=config){
     if(!elements.has(id)) elements.set(id,new Element());
     return elements.get(id);
   };
-  get('mdMode').value='project';get('mdBranch').value='main';
   const document={
     getElementById:get,querySelectorAll:()=>[],querySelector:()=>null,
     createElement:tag=>tag==='canvas'?new Canvas():new Element(),
@@ -284,9 +254,9 @@ test('editor restores a browser draft and exports the current changes', async ()
   assert.equal(vm.runInContext('c.accent',context),'#ff00ff');
   vm.runInContext('flushPreview();openMd();',context);
   assert.equal(JSON.parse(storage.get('profile-studio-v2-draft')).config.name,'Updated Alice');
-  assert.match(get('mdOut').value,/wiayouhi\/pixel-profile\/main\/assets\/contact_card\.svg/);
+  assert.match(get('mdOut').value,/\.\/assets\/contact_card\.svg/);
   assert.match(get('mdOut').value,/^# Updated Alice\n/);
-  assert.match(decodeURIComponent(get('mdPreviewImage').src),/#ff00ff/i);
+  assert.match(vm.runInContext('svgRaw("contact_card")',context),/#ff00ff/i);
   const files=readStoredZip(vm.runInContext('Pixel.generateProfileBundle(c,D)',context));
   assert.equal(JSON.parse(files['docs/config.json']).name,'Updated Alice');
   assert.match(files['assets/contact_card.svg'],/UPDATED ALICE/);
@@ -302,13 +272,8 @@ test('public profile import and ZIP export use the latest editor settings', asyn
   assert.equal(vm.runInContext('c.location',context),'Bangkok');
   vm.runInContext('openMd()',context);
   assert.match(get('mdOut').value,/^# Alice Example\n/);
-  assert.equal(get('mdProjectImageUrl').value,
-    'https://raw.githubusercontent.com/wiayouhi/pixel-profile/main/assets/hero.svg');
-  get('copyProjectImage').onclick();
-  assert.equal(clipboard.at(-1),get('mdProjectImageUrl').value);
-  get('copyProjectConfig').onclick();
-  assert.equal(JSON.parse(clipboard.at(-1)).name,'Alice Example');
-  get('includeWorkflow').checked=true;
+  get('copyMd').onclick();
+  assert.equal(clipboard.at(-1),get('mdOut').value);
   await get('dlBundle').onclick();
   assert.equal(downloads.at(-1).name,'configured-profile.zip');
   const files=readStoredZip(await downloads.at(-1).blob.arrayBuffer());

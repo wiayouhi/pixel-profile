@@ -97,18 +97,8 @@
 
   /* Widget List */
   .cats{display:flex;gap:4px;flex-wrap:wrap}
-  #list{display:grid;gap:5px}
-  .wrow{
-    display:grid;grid-template-columns:auto 1fr auto auto;gap:7px;align-items:center;
-    padding:7px 9px;border-radius:9px;background:var(--bg);border:1px solid var(--line);
-    transition:border-color .15s;
-  }
-  .wrow:hover{border-color:var(--dim)}
-  .wrow.off{opacity:.48}
-  .wname{display:grid;gap:1px;min-width:0}
-  .wname b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .wname span{font-size:10.5px;color:var(--dim)}
-  .wbtn{padding:3px 6px;font-size:10px;border-radius:6px;background:var(--panel2)}
+  #list{display:grid;gap:8px}
+  .wbtn{padding:3px 6px}
 
   /* Sidebar Footer Actions */
   .aside-foot{
@@ -146,6 +136,17 @@
     transition:border-color .25s ease;
   }
   .slot:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--line))}
+  #view.square .slot{border-radius:0}
+  .slot{cursor:grab}
+  .slot.drop{outline:3px dashed var(--ac);outline-offset:-3px}
+  .tools{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
+  .slot:hover .tools,.slot:focus-within .tools{opacity:1}
+  .tools .wbtn,.grip{min-width:28px;height:28px;font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+  .grip{display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none}
+  @media(hover:none){.tools{opacity:1}}
+  .wcard{display:grid;gap:6px;padding:6px;width:100%;justify-items:stretch;text-align:left}
+  .wcard img{display:block;width:100%;aspect-ratio:900/260;object-fit:contain}
+  .wcard.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
   .slot img{display:block;width:100%;height:100%;object-fit:contain}
   .slot-tag{
     position:absolute;left:10px;bottom:8px;font-size:10px;font-weight:650;
@@ -235,18 +236,29 @@
             <option value="gloss">Gloss Sweep</option>
             <option value="breathe">Breathe</option>
             <option value="float">Float</option>
-            <option value="neon">Neon Border</option>
             <option value="glitch">Cyber Glitch</option>
           </select>
         </label>
         <label>Speed<select id="speed"><option value="normal">Normal</option><option value="fast">Fast</option><option value="slow">Slow</option></select></label>
       </div>
+      <div class="grid2">
+        <label>Border Effect
+          <select id="edge">
+            <option value="none">None</option>
+            <option value="static">Solid Border</option>
+            <option value="line">Top Line</option>
+            <option value="sweep">Gloss Sweep</option>
+            <option value="neon">Running Neon</option>
+            <option value="auto">Line + Sweep</option>
+          </select>
+        </label>
+        <label>Corners<select id="corner"><option value="round">Rounded</option><option value="square">Square</option></select></label>
+      </div>
       <label>Custom Accent<input type="color" id="accent"></label>
 
       <div class="group">
         <label class="toggle"><span>Loop Animation</span><input type="checkbox" id="anim"></label>
-        <label class="toggle"><span>Glossy Sheen</span><input type="checkbox" id="gloss"></label>
-      </div>
+              </div>
 
       <div class="group">
         <div class="label-row">Row Layout</div>
@@ -307,6 +319,7 @@
 
     <!-- TAB 3: WIDGETS -->
     <div class="pane" id="pane-widgets">
+      <p class="md-hint">กดที่รูปเพื่อเพิ่มหรือลบ ลากรูปในพรีวิวเพื่อสลับตำแหน่ง (มือถือลากที่ ⠿)</p>
       <input id="search" placeholder="Search widgets...">
       <div class="cats" id="cats"></div>
       <div id="list"></div>
@@ -348,73 +361,22 @@
 
 <dialog id="mdDialog">
   <div class="mhead">
-    <h3>Ready-to-Paste README (.md)</h3>
+    <h3>README code</h3>
     <button class="sm ghost" id="closeMd">Close</button>
   </div>
   <div class="mbody">
-    <p class="md-hint">Your profile text and images below use the current Style, Profile and widget settings.</p>
-    <div class="export-preview">
-      <label>Preview image<select id="mdPreviewWidget"></select></label>
-      <img id="mdPreviewImage" alt="Current configured widget preview" hidden>
-      <label>Published project image URL
-        <input id="mdProjectImageUrl" readonly>
-      </label>
-      <div class="grid2">
-        <button id="copyProjectImage">Copy project image link</button>
-        <a id="openProjectImage" target="_blank" rel="noreferrer">Open published image</a>
-      </div>
-      <p class="md-hint">Use the link above when sharing an image. The preview shows your current settings locally.</p>
-    </div>
-    <div class="grid2">
-      <label>Image Base URL
-        <select id="mdMode">
-          <option value="project" selected>Published project</option>
-          <option value="rel">Relative (./assets)</option>
-          <option value="raw">Custom GitHub repository</option>
-          <option value="custom">Custom URL</option>
-        </select>
-      </label>
-      <label id="mdBranchWrap">Branch
-        <input id="mdBranch" value="main" placeholder="main">
-      </label>
-    </div>
-    <div class="grid2" id="mdRawWrap">
-      <label>Repository owner
-        <input id="mdOwner" placeholder="GitHub username">
-      </label>
-      <label>Repository with SVGs
-        <input id="mdRepo" placeholder="Repository name">
-      </label>
-    </div>
-    <p class="md-hint" id="mdProjectWrap">Project images <a id="mdProjectLink" target="_blank" rel="noreferrer"></a></p>
-    <label id="mdCustomWrap" style="display:none">Custom Assets URL
-      <input id="mdCustom" placeholder="https://your-site.com/assets">
-    </label>
-    <p class="md-hint" id="mdHint"></p>
     <textarea class="code" id="mdOut" readonly></textarea>
-    <details id="mdPublish">
-      <summary>Publish settings to the project</summary>
-      <p class="md-hint">Copy the current settings, open the project configuration on GitHub, replace its contents and commit. The project workflow rebuilds the image files after the commit. This changes the public project.</p>
-      <button id="copyProjectConfig">Copy project settings</button>
-      <a id="editProjectConfig" target="_blank" rel="noreferrer">Open config.json on GitHub</a>
-    </details>
-    <label class="toggle"><span>Include GitHub Actions automatic updates</span><input type="checkbox" id="includeWorkflow" checked></label>
-    <button class="primary" id="dlBundle">Download configured profile (.zip)</button>
-    <p class="md-hint">Extract the ZIP and upload its contents to your public GitHub profile repository. It includes README.md and matching assets. With automatic updates enabled, it also includes the workflow and settings.</p>
-    <p class="md-hint">For automatic updates, allow Actions to write to the repository and run “Update pixel profile” in the Actions tab. Check existing files before uploading.</p>
+    <button class="primary" id="copyMd">Copy code</button>
+    <button id="dlBundle">Download images + README (.zip)</button>
+    <p class="md-hint" id="mdNote"></p>
     <p class="md-hint" id="bundleStatus" role="status"></p>
-    <div class="grid2">
-      <button class="primary" id="copyMd">Copy Markdown</button>
-      <button id="dlMd">Download README.md</button>
-    </div>
-    <button id="dlAssets">Download SVG assets (.zip)</button>
   </div>
 </dialog>
 
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.2.7"></script>
+<script src="render.js?v=2.4.0"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -427,13 +389,16 @@ const PRESETS={
   all:{theme:'mono',portraitStyle:'clear_morph',animStyle:'random',charSet:'symbols',layout:'mixed',widgets:[...ALL]}
 };
 
+// ที่อยู่ของ Live SVG API (ดู docs/SETUP.md) เว้นว่างได้ถ้าเปิดเว็บจาก *.workers.dev
+const API_URL='';
+const apiBase=()=>API_URL||(location.hostname.endsWith('.workers.dev')?location.origin:'');
 let activeCat='all', searchQ='', lastDiscord='';
 let c={
   user:'wiayouhi',name:'WIA',tagline:'Python developer, creator and gamer',
   location:'Thailand',texts:['Python developer','Creator','Gamer'],
   stack:'Python, JavaScript, TypeScript, React, Node.js, Java, C++, Ruby, Docker, Git',
   theme:'mono',accent:'',columns:2,layout:'mixed',rowPlan:[],
-  anim:true,gloss:true,animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols',
+  anim:true,gloss:true,edge:'none',corner:'round',animStyle:'random',speed:'normal',portraitStyle:'clear_morph',charSet:'symbols',
   discord:'',portrait:'',portraitImg:'',counter:'',
   widgets:[...PRESETS.mono.widgets]
 };
@@ -531,6 +496,7 @@ function draw(useFlip=true){
   saveDraft();
   if($('mdDialog').open) updateMd();
   const view=$('view');
+  view.classList.toggle('square',c.corner==='square');
   const first=new Map();
   if(useFlip) view.querySelectorAll('.slot[data-w]').forEach(el=>first.set(el.dataset.w,el.getBoundingClientRect()));
 
@@ -542,11 +508,14 @@ function draw(useFlip=true){
     const maxH=row.length===2?Math.max(...row.map(n=>svgH(svgRaw(n)))):0;
     row.forEach(n=>{
       const slot=document.createElement('div');
-      slot.className='slot';slot.dataset.w=n;
-      const img=new Image();img.src=svgSrc(n,maxH);img.alt=n;
+      slot.className='slot';slot.dataset.w=n;slot.dataset.drag=n;
+      const img=new Image();img.src=svgSrc(n,maxH);img.alt=n;img.draggable=false;
       const tag=document.createElement('div');
-      tag.className='slot-tag';tag.textContent=(Pixel.meta?.[n]?.label||n)+` • row ${ri+1}`;
-      slot.append(img,tag);g.append(slot);
+      tag.className='slot-tag';tag.textContent=Pixel.meta?.[n]?.label||n;
+      const grip=document.createElement('span');grip.className='grip';grip.textContent='⠿';
+      const tools=document.createElement('div');tools.className='tools';
+      tools.append(grip,button('🔗','คัดลอกลิงก์ SVG',()=>copyLink(n)),button('✕','ลบออก',()=>toggleWidget(n)));
+      slot.append(img,tag,tools);g.append(slot);
     });
     frag.append(g);
   });
@@ -600,100 +569,89 @@ function renderCats(){
   }));
 }
 
+function toggleWidget(n){
+  const i=c.widgets.indexOf(n);
+  if(i<0) c.widgets.push(n); else c.widgets.splice(i,1);
+  c.rowPlan=genRowPlan(c.widgets.length,c.layout);
+  draw(true);
+}
+function moveWidget(from,to){
+  const i=c.widgets.indexOf(from),j=c.widgets.indexOf(to);
+  if(i<0||j<0||i===j) return;
+  c.widgets.splice(i,1);c.widgets.splice(j,0,from);
+  draw(true);
+}
+const rowHeight=row=>row.length===2?Math.max(...row.map(n=>svgH(svgRaw(n)))):0;
+const linkFor=(n,row)=>apiBase()?Pixel.widgetUrl(apiBase(),n,c,row&&rowHeight(row)):'';
+function copyLink(n){
+  const url=linkFor(n);
+  if(!url){toast('ยังไม่ได้ตั้งค่า API_URL (ดู docs/SETUP.md)');return;}
+  copyText(url).then(()=>toast('คัดลอกลิงก์ SVG แล้ว')).catch(()=>toast('คัดลอกไม่ได้'));
+}
+function button(text,label,onClick,cls){
+  const b=document.createElement('button');
+  b.className='wbtn '+(cls||'');b.textContent=text;b.title=label;b.setAttribute('aria-label',label);
+  b.onclick=onClick;return b;
+}
+
+// Pointer drag works with mouse (drag anywhere) and touch (drag the handle).
+function enableDrag(box){
+  let from='',x=0,y=0,moving=false,over=null;
+  const clear=()=>{over?.classList.remove('drop');over=null;};
+  box.addEventListener('pointerdown',e=>{
+    const item=e.target.closest('[data-drag]');
+    if(!item||e.button||e.target.closest('button')||(e.pointerType!=='mouse'&&!e.target.closest('.grip'))) return;
+    from=item.dataset.drag;x=e.clientX;y=e.clientY;moving=false;e.preventDefault();
+  });
+  box.addEventListener('pointermove',e=>{
+    if(!from) return;
+    if(!moving&&Math.hypot(e.clientX-x,e.clientY-y)<6) return;
+    if(!moving){moving=true;box.setPointerCapture(e.pointerId);}
+    clear();
+    over=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drag]');
+    if(over&&box.contains(over)) over.classList.add('drop'); else over=null;
+    const scroller=box.closest('.tab-body');
+    const edge=e.clientY<70?-18:e.clientY>innerHeight-70?18:0;
+    if(edge){if(scroller&&scroller.scrollHeight>scroller.clientHeight) scroller.scrollTop+=edge; else scrollBy(0,edge);}
+  });
+  const end=e=>{
+    const source=from,target=over?.dataset.drag;
+    from='';clear();
+    if(e.type==='pointerup'&&moving&&target) moveWidget(source,target);
+  };
+  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+}
+
+const thumbs=new Map();
+function thumb(n){
+  const key=[c.theme,c.accent,c.corner,c.name].join('|')+n;
+  if(!thumbs.has(key)) thumbs.set(key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Pixel.widgets[n]({...c,anim:false},D)));
+  return thumbs.get(key);
+}
 function renderList(){
-  const ordered=[...c.widgets,...ALL.filter(n=>!c.widgets.includes(n))];
   const q=searchQ.trim().toLowerCase();
-  const filtered=ordered.filter(n=>{
+  const filtered=ALL.filter(n=>{
     const m=Pixel.meta?.[n]||{};
     if(activeCat!=='all'&&m.cat!==activeCat) return false;
-    if(q&&!n.includes(q)&&!(m.label||'').toLowerCase().includes(q)&&!(m.desc||'').toLowerCase().includes(q)) return false;
-    return true;
+    return !q||[n,m.label,m.desc].some(v=>String(v||'').toLowerCase().includes(q));
   });
   $('list').replaceChildren(...filtered.map(n=>{
-    const m=Pixel.meta?.[n]||{label:n,desc:''};
-    const idx=c.widgets.indexOf(n);
-    const r=document.createElement('div');
-    r.className='wrow'+(idx<0?' off':'');
-    r.innerHTML=`<input type="checkbox" ${idx<0?'':'checked'} aria-label="${n}"><div class="wname"><b>${m.label}</b><span>${n}</span></div><button class="wbtn" title="Up">▲</button><button class="wbtn" title="Down">▼</button>`;
-    const [box,,up,down]=r.children;
-    box.onchange=()=>{
-      if(idx<0) c.widgets.push(n); else c.widgets.splice(idx,1);
-      c.rowPlan=genRowPlan(c.widgets.length,c.layout);
-      draw(true);
-    };
-    const move=d=>{const j=idx+d;if(idx<0||j<0||j>=c.widgets.length) return;[c.widgets[idx],c.widgets[j]]=[c.widgets[j],n];draw(true);};
-    up.onclick=()=>move(-1);down.onclick=()=>move(1);
-    return r;
+    const m=Pixel.meta?.[n]||{label:n},on=c.widgets.includes(n);
+    const card=document.createElement('button');
+    card.className='wcard'+(on?' on':'');card.setAttribute('aria-pressed',on);card.title=m.desc||n;
+    const img=new Image();img.loading='lazy';img.alt='';img.src=thumb(n);
+    const name=document.createElement('span');name.textContent=(on?'✓ ':'+ ')+m.label;
+    card.append(img,name);card.onclick=()=>toggleWidget(n);
+    return card;
   }));
-}
-
-let mdOwnerEdited=false,mdRepoEdited=false;
-function syncMdDefaults(){
-  const project=Pixel.projectRepository(location.hostname,location.pathname);
-  if(!mdOwnerEdited) $('mdOwner').value=project.owner;
-  if(!mdRepoEdited) $('mdRepo').value=project.repo;
-}
-
-function updateProjectImageLink(){
-  const name=$('mdPreviewWidget').value;
-  const project=Pixel.projectRepository(location.hostname,location.pathname);
-  const branch=$('mdMode').value==='project'?($('mdBranch').value.trim()||'main'):'main';
-  const url=Pixel.widgets[name]?Pixel.githubAssetsUrl(project.owner,project.repo,branch)+'/'+name+'.svg':'';
-  $('mdProjectImageUrl').value=url;
-  $('copyProjectImage').disabled=!url;
-  if(url) $('openProjectImage').href=url;
-  else $('openProjectImage').removeAttribute('href');
-}
-
-function updateExportPreview(){
-  const select=$('mdPreviewWidget'),image=$('mdPreviewImage');
-  const names=(c.widgets||[]).filter(n=>!!Pixel.widgets[n]);
-  const selected=names.includes(select.value)?select.value:names[0];
-  select.replaceChildren(...names.map(n=>{
-    const option=document.createElement('option');
-    option.value=n;option.textContent=Pixel.meta?.[n]?.label||n;return option;
-  }));
-  select.value=selected||'';select.disabled=!selected;image.hidden=!selected;
-  if(selected){image.src=svgSrc(selected);image.alt='Current preview of '+selected;}
-  else image.removeAttribute('src');
-  updateProjectImageLink();
 }
 
 function updateMd(){
-  syncMdDefaults();
-  const mode=$('mdMode').value;
-  const project=Pixel.projectRepository(location.hostname,location.pathname);
-  const branch=$('mdBranch').value.trim()||'main';
-  const branchPath=branch.split('/').map(encodeURIComponent).join('/');
-  const projectPath='https://github.com/'+project.owner+'/'+project.repo;
-  $('mdProjectLink').textContent=project.owner+'/'+project.repo;
-  $('mdProjectLink').href=projectPath+'/tree/'+branchPath+'/assets';
-  $('editProjectConfig').href=projectPath+'/edit/'+branchPath+'/docs/config.json';
-  $('mdProjectWrap').style.display=mode==='project'?'block':'none';
-  $('mdPublish').style.display=mode==='project'?'block':'none';
-  $('mdRawWrap').style.display=mode==='raw'?'grid':'none';
-  $('mdBranchWrap').style.display=['project','raw'].includes(mode)?'grid':'none';
-  $('mdCustomWrap').style.display=mode==='custom'?'grid':'none';
-  const owner=$('mdOwner').value.trim()||(c.user||'').trim();
-  const repo=$('mdRepo').value.trim()||owner;
-  let base='./assets',ready=true;
-  if(mode==='project'){
-    base=Pixel.githubAssetsUrl(project.owner,project.repo,branch);
-    $('mdHint').textContent='Links point to the published project. Commit the current settings to the project to rebuild its images.';
-  }else if(mode==='raw'){
-    ready=!!(owner&&repo);
-    if(ready) base=Pixel.githubAssetsUrl(owner,repo,$('mdBranch').value);
-    $('mdHint').textContent='Raw URLs show files already published in this public repository and branch. To publish your current settings, upload the matching assets from the profile ZIP.';
-  }else if(mode==='custom'){
-    base=$('mdCustom').value.trim();
-    ready=!!base;
-    $('mdHint').textContent='Enter the URL of the folder that contains the SVG files.';
-  }else{
-    $('mdHint').textContent='Use the profile ZIP to keep README.md and its matching assets/ folder together in the repository.';
-  }
-  $('mdOut').value=ready&&configReady?genMarkdown(c,{baseUrl:base}):'';
-  $('copyMd').disabled=$('dlMd').disabled=!(ready&&configReady);
-  updateExportPreview();
+  const live=!!apiBase();
+  $('mdOut').value=configReady?genMarkdown(c,live?{url:linkFor}:{baseUrl:'./assets'}):'';
+  $('mdNote').textContent=live?'ลิงก์มีการตั้งค่าของคุณอยู่แล้ว คัดลอกไปวางใน README ได้เลย (รูปที่อัปโหลดเองไม่ติดไปกับลิงก์ ให้ใช้ ZIP)'
+    :'ยังไม่ได้ตั้งค่า Live API จึงใช้รูปใน ./assets: ต้องดาวน์โหลด ZIP แล้วอัปโหลดทุกครั้งที่เปลี่ยนการตั้งค่า';
+  $('copyMd').disabled=$('dlBundle').disabled=!configReady;
   updateBundleStatus();
 }
 function updateBundleStatus(){
@@ -710,7 +668,6 @@ async function presence(){
   const s=JSON.stringify(d);if(s===lastDiscord&&s===JSON.stringify(D.discord)) return;
   lastDiscord=s;D.discord=d;
   ['discord','spotify'].forEach(k=>{const im=document.querySelector(`.slot[data-w="${k}"] img`);if(im)im.src=svgSrc(k);});
-  if($('mdDialog').open) updateExportPreview();
 }
 
 async function loadGitHub(){
@@ -823,7 +780,6 @@ function applyConfig(value){
   c={...JSON.parse(JSON.stringify(initialConfig)),...value};
   configReady=true;
   c.widgets=c.widgets.filter(n=>ALL.includes(n));
-  mdOwnerEdited=false;mdRepoEdited=false;
 }
 function refreshEditor(){
   portraitRequest++;portraitPending=false;
@@ -836,17 +792,17 @@ function refreshEditor(){
   $('animStyle').value=c.animStyle||'random';
   $('speed').value=c.speed||'normal';
   $('anim').checked=c.anim!==false;
-  $('gloss').checked=c.gloss!==false;
+  $('edge').value=c.edge||(c.gloss===false?'none':'auto');
+  $('corner').value=c.corner||'round';
   $('portraitStyle').value=c.portraitStyle||'clear_morph';
   updatePortraitPreview();
   $('charSet').value=c.charSet||'symbols';
   $('layout').value=c.layout||'mixed';
-  syncMdDefaults();
   applyThemeVars();draw(false);loadGitHub().then(presence);
 }
 async function initialize(){
   try{
-    const response=await fetch('config.json?v=2.2.6',{cache:'no-cache'});
+    const response=await fetch('config.json?v=2.4.0',{cache:'no-cache'});
     if(!response.ok) throw new Error('Config unavailable');
     const value=await response.json();
     if(validConfig(value)) repoConfig=value;
@@ -897,11 +853,13 @@ function bindSetting(id,key,read,after){
   el.oninput=update;el.onchange=update;
 }
 const inputValue=el=>el.value, checkedValue=el=>el.checked;
+enableDrag($('view'));
 bindSetting('accent','accent',inputValue,()=>applyThemeVars());
 bindSetting('animStyle','animStyle',inputValue);
 bindSetting('speed','speed',inputValue);
 bindSetting('anim','anim',checkedValue);
-bindSetting('gloss','gloss',checkedValue);
+bindSetting('edge','edge',inputValue);
+bindSetting('corner','corner',inputValue);
 bindSetting('portraitStyle','portraitStyle',inputValue);
 bindSetting('charSet','charSet',inputValue);
 bindSetting('layout','layout',inputValue,()=>{c.rowPlan=genRowPlan(c.widgets.length,c.layout);});
@@ -914,7 +872,7 @@ $('surprise').onclick=ev=>{
   const pool=['mono','slate',...THEME_NAMES];
   const t=pool[Math.floor(Math.random()*pool.length)];
   const ps=['clear_morph','photo_frame','random','morph','squares','chars','halftone'];
-  const as=['random','gloss','breathe','float','neon','glitch'];
+  const as=['random','gloss','breathe','float','glitch'];
   const cs=['symbols','blocks','braille','cyber'];
   c.theme=t;c.accent='';
   c.portraitStyle=ps[Math.floor(Math.random()*ps.length)];
@@ -1014,21 +972,10 @@ const openMd=()=>{
   if(!configReady){toast('Load a config first');return;}
   if(portraitPending){toast('Wait for the photo to finish loading');return;}
   flushPreview();
-  $('mdMode').value='project';
   updateMd();$('mdDialog').showModal();
 };
 $('openMd').onclick=openMd;$('topMd').onclick=openMd;
 $('closeMd').onclick=()=>$('mdDialog').close();
-['mdMode','mdBranch','mdCustom'].forEach(id=>$(id).addEventListener('input',updateMd));
-$('mdPreviewWidget').addEventListener('change',()=>{
-  const name=$('mdPreviewWidget').value;
-  if(Pixel.widgets[name]){
-    $('mdPreviewImage').src=svgSrc(name);$('mdPreviewImage').alt='Current preview of '+name;
-  }
-  updateProjectImageLink();
-});
-$('mdOwner').addEventListener('input',()=>{mdOwnerEdited=true;updateMd();});
-$('mdRepo').addEventListener('input',()=>{mdRepoEdited=true;updateMd();});
 async function copyText(value){
   try{
     if(!navigator.clipboard) throw new Error('Clipboard unavailable');
@@ -1047,37 +994,11 @@ $('copyMd').onclick=()=>{
     $('mdOut').focus();$('mdOut').select();toast('Select and copy the Markdown');
   });
 };
-$('copyProjectConfig').onclick=()=>{
-  flushPreview();
-  if(!configReady||portraitPending) return;
-  copyText(JSON.stringify(c,null,2)).then(()=>toast('Project settings copied')).catch(()=>toast('Copy unavailable. Download config instead.'));
-};
-$('copyProjectImage').onclick=()=>{
-  updateProjectImageLink();
-  const url=$('mdProjectImageUrl').value;if(!url) return;
-  copyText(url).then(()=>toast('Project image link copied')).catch(()=>{
-    $('mdProjectImageUrl').focus();$('mdProjectImageUrl').select();toast('Select and copy the image link');
-  });
-};
-$('dlMd').onclick=()=>{
-  flushPreview();updateMd();if($('dlMd').disabled) return;
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([$('mdOut').value],{type:'text/markdown'}));
-  a.download='README.md';a.click();toast('Downloaded README.md');
-};
-$('dlAssets').onclick=()=>{
-  flushPreview();ensurePlan();
-  const zip=Pixel.createAssetsZip(Pixel.generateAssets(c,D));
-  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([zip],{type:'application/zip'}));
-  a.href=url;a.download='profile-assets.zip';a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  toast('Downloaded SVG assets');
-};
 let workflowFiles=null;
 function loadWorkflowFiles(){
   if(!workflowFiles){
     const read=async path=>{
-      const response=await fetch(path+'?v=2.2.7',{cache:'no-cache'});
+      const response=await fetch(path+'?v=2.4.0',{cache:'no-cache'});
       if(!response.ok) throw new Error('Could not load workflow files');
       return response.text();
     };
@@ -1093,14 +1014,14 @@ $('dlBundle').onclick=async()=>{
   const snapshot=JSON.parse(JSON.stringify(c)),data=D,button=$('dlBundle');
   button.disabled=true;$('bundleStatus').textContent='Preparing your profile…';
   try{
-    const automation=$('includeWorkflow').checked?await loadWorkflowFiles():null;
+    const automation=await loadWorkflowFiles();
     const zip=Pixel.generateProfileBundle(snapshot,data,{automation});
     const a=document.createElement('a'),url=URL.createObjectURL(new Blob([zip],{type:'application/zip'}));
     a.href=url;a.download='configured-profile.zip';a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
     $('bundleStatus').textContent='Profile ZIP downloaded.';
   }catch{
-    $('bundleStatus').textContent='Could not prepare the ZIP. Try again or turn off automatic updates.';
+    $('bundleStatus').textContent='Could not prepare the ZIP. Try again.';
   }finally{button.disabled=false;}
 };
 $('loadCfg').onclick=()=>$('configFile').click();

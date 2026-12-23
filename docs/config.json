@@ -12,6 +12,8 @@
   "rowPlan": [1, 2, 1, 2, 2, 1, 2, 1, 2, 1],
   "anim": true,
   "gloss": true,
+  "edge": "none",
+  "corner": "round",
   "animStyle": "random",
   "speed": "normal",
   "portraitStyle": "clear_morph",

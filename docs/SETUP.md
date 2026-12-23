@@ -32,3 +32,18 @@ Your Discord ID, status and activity become publicly visible. The editor refresh
 
 ## Visitor counter (optional)
 Deploy `counter/worker.js` as a Cloudflare Worker with a KV binding named `COUNTER`, then set `counter` to its URL.
+
+## Live SVG API (ลิงก์ที่เปลี่ยนตามการตั้งค่า)
+
+ทำครั้งเดียว ต้องมีบัญชี Cloudflare รันที่โฟลเดอร์หลักของโปรเจกต์:
+
+```bash
+npx wrangler login
+npx wrangler deploy
+npx wrangler secret put GITHUB_TOKEN   # แนะนำ: เพิ่มโควตา GitHub และเปิดข้อมูล contribution
+```
+
+จะได้ URL แบบ `https://pixel-profile.<ชื่อบัญชี>.workers.dev` เปิดแล้วใช้งานเว็บได้ทันที
+ถ้ายังใช้หน้าเว็บบน GitHub Pages ให้ใส่ URL นั้นใน `API_URL` ที่ `docs/index.html`
+
+ตัวอย่างลิงก์: `<URL>/w/hero.svg?user=wiayouhi&theme=sakura&corner=square`
