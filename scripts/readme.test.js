@@ -148,9 +148,9 @@ test('editor defaults follow the profile and respect selected source settings', 
   const functions = html.slice(html.indexOf('let mdOwnerEdited='), html.indexOf('async function presence()'));
   const elements = Object.fromEntries(
     ['mdOwner', 'mdRepo', 'mdMode', 'mdBranch', 'mdRawWrap', 'mdBranchWrap', 'mdCustomWrap',
-      'mdCustom', 'mdHint', 'mdOut', 'copyMd', 'dlMd', 'bundleStatus', 'mdProfileLink',
+      'mdCustom', 'mdHint', 'mdOut', 'copyMd', 'dlMd', 'bundleStatus',
       'mdPreviewWidget', 'mdPreviewImage', 'mdProjectWrap', 'mdProjectLink', 'mdPublish',
-      'editProjectConfig', 'mdProfileWrap'].map(id => [id, {
+      'editProjectConfig', 'mdProjectImageUrl', 'copyProjectImage', 'openProjectImage'].map(id => [id, {
         value:'',style:{},replaceChildren(){},removeAttribute(key){delete this[key];}
       }])
   );
@@ -165,17 +165,14 @@ test('editor defaults follow the profile and respect selected source settings', 
   });
   vm.runInContext(functions + '\nupdateMd();', context);
   assert.equal(elements.mdRepo.value, 'studio');
-  assert.equal(elements.mdProfileLink.href,'https://github.com/alice/alice');
   assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
   assert.equal(elements.editProjectConfig.href,'https://github.com/alice/studio/edit/main/docs/config.json');
   elements.mdMode.value='project';
   vm.runInContext('c.user="bob";updateMd();', context);
   assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
-  assert.equal(elements.mdProfileWrap.style.display,'none');
-  elements.mdMode.value='profile';
-  vm.runInContext('updateMd();', context);
-  assert.match(elements.mdOut.value, /bob\/bob\/main\/assets\/hero\.svg/);
-  assert.equal(elements.mdProfileWrap.style.display,'block');
+  assert.equal(elements.mdProjectImageUrl.value,
+    'https://raw.githubusercontent.com/alice/studio/main/assets/hero.svg');
+  assert.equal(elements.openProjectImage.href,elements.mdProjectImageUrl.value);
   elements.mdMode.value='raw';
   elements.mdRepo.value = 'profile';
   elements.mdBranch.value = 'pages';
@@ -305,7 +302,10 @@ test('public profile import and ZIP export use the latest editor settings', asyn
   assert.equal(vm.runInContext('c.location',context),'Bangkok');
   vm.runInContext('openMd()',context);
   assert.match(get('mdOut').value,/^# Alice Example\n/);
-  assert.equal(get('mdProfileLink').href,'https://github.com/alice/alice');
+  assert.equal(get('mdProjectImageUrl').value,
+    'https://raw.githubusercontent.com/wiayouhi/pixel-profile/main/assets/hero.svg');
+  get('copyProjectImage').onclick();
+  assert.equal(clipboard.at(-1),get('mdProjectImageUrl').value);
   get('copyProjectConfig').onclick();
   assert.equal(JSON.parse(clipboard.at(-1)).name,'Alice Example');
   get('includeWorkflow').checked=true;

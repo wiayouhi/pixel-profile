@@ -53,7 +53,8 @@ python3 -m http.server 8000
 6. ใน **Profile** กรอกชื่อผู้ใช้ GitHub หรือกด **Fill profile from GitHub** เพื่อดึงข้อมูลสาธารณะ แล้วแก้ไขได้ตามต้องการ
 7. กด **Generate README .md** เพื่อดูข้อความล่าสุดและเลือกดูตัวอย่างแต่ละรูป ค่าเริ่มต้น **Published project** จะลิงก์ไปยังรีโพที่เปิดตัวแก้ไข
    - หากต้องการเผยแพร่ค่าที่แก้ในโปรเจ็กต์ ให้เปิด **Publish settings to the project** กด **Copy project settings** แล้วเปิด `config.json` บน GitHub วางค่าและกด Commit ลง `main` ระบบ Actions จะสร้างรูปใหม่จากค่าเหล่านั้น
-   - หากนำไปใช้กับโปรไฟล์ตัวเอง ให้กด **Download configured profile (.zip)** แตกไฟล์แล้วอัปโหลดไปยังรีโพสาธารณะชื่อ `USERNAME/USERNAME` หรือเลือก **My GitHub profile repository** เพื่อสร้างลิงก์ไปยังรีโพนั้นหลังอัปโหลด
+   - ต้องการลิงก์รูปโดยตรง ให้เลือกรูปแล้วกด **Copy project image link** ลิงก์นี้ชี้ไปยัง SVG ที่เผยแพร่แล้ว
+   - หากนำไปใช้กับโปรไฟล์ตัวเอง ให้กด **Download configured profile (.zip)** แตกไฟล์แล้วอัปโหลดไปยังรีโพสาธารณะชื่อ `USERNAME/USERNAME` หรือเลือก **Custom GitHub repository** เพื่อระบุรีโพที่มีรูป
    - ZIP มี `README.md`, รูปใน `assets/` และ `docs/config.json` ให้ตรวจไฟล์เดิมก่อนแทนที่
    - ถ้าเลือก **Include GitHub Actions automatic updates** จะมีไฟล์สำหรับอัปเดตสถิติอัตโนมัติด้วย เปิดสิทธิ์ Read and write ใน Settings → Actions → General แล้วรัน **Update pixel profile** ในแท็บ Actions
    - หากใช้ Raw GitHub ให้เลือกรีโพ Public และสาขาที่อัปโหลดรูปแล้ว ส่วน **Relative (./assets)** ใช้เมื่อ README อยู่ข้างโฟลเดอร์รูป

@@ -356,12 +356,19 @@
     <div class="export-preview">
       <label>Preview image<select id="mdPreviewWidget"></select></label>
       <img id="mdPreviewImage" alt="Current configured widget preview" hidden>
+      <label>Published project image URL
+        <input id="mdProjectImageUrl" readonly>
+      </label>
+      <div class="grid2">
+        <button id="copyProjectImage">Copy project image link</button>
+        <a id="openProjectImage" target="_blank" rel="noreferrer">Open published image</a>
+      </div>
+      <p class="md-hint">Use the link above when sharing an image. The preview shows your current settings locally.</p>
     </div>
     <div class="grid2">
       <label>Image Base URL
         <select id="mdMode">
           <option value="project" selected>Published project</option>
-          <option value="profile">My GitHub profile repository</option>
           <option value="rel">Relative (./assets)</option>
           <option value="raw">Custom GitHub repository</option>
           <option value="custom">Custom URL</option>
@@ -394,7 +401,6 @@
     <label class="toggle"><span>Include GitHub Actions automatic updates</span><input type="checkbox" id="includeWorkflow" checked></label>
     <button class="primary" id="dlBundle">Download configured profile (.zip)</button>
     <p class="md-hint">Extract the ZIP and upload its contents to your public GitHub profile repository. It includes README.md and matching assets. With automatic updates enabled, it also includes the workflow and settings.</p>
-    <p class="md-hint" id="mdProfileWrap">Profile repository <a id="mdProfileLink" target="_blank" rel="noreferrer"></a></p>
     <p class="md-hint">For automatic updates, allow Actions to write to the repository and run “Update pixel profile” in the Actions tab. Check existing files before uploading.</p>
     <p class="md-hint" id="bundleStatus" role="status"></p>
     <div class="grid2">
@@ -408,7 +414,7 @@
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.2.6"></script>
+<script src="render.js?v=2.2.7"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -623,16 +629,20 @@ function renderList(){
 
 let mdOwnerEdited=false,mdRepoEdited=false;
 function syncMdDefaults(){
-  const user=(c.user||'').trim();
   const project=Pixel.projectRepository(location.hostname,location.pathname);
   if(!mdOwnerEdited) $('mdOwner').value=project.owner;
   if(!mdRepoEdited) $('mdRepo').value=project.repo;
-  const valid=/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(user);
-  const link=$('mdProfileLink');
-  link.hidden=!valid;
-  link.textContent=valid?`${user}/${user}`:'Enter a GitHub username in Profile';
-  if(valid) link.href=`https://github.com/${user}/${user}`;
-  else link.removeAttribute('href');
+}
+
+function updateProjectImageLink(){
+  const name=$('mdPreviewWidget').value;
+  const project=Pixel.projectRepository(location.hostname,location.pathname);
+  const branch=$('mdMode').value==='project'?($('mdBranch').value.trim()||'main'):'main';
+  const url=Pixel.widgets[name]?Pixel.githubAssetsUrl(project.owner,project.repo,branch)+'/'+name+'.svg':'';
+  $('mdProjectImageUrl').value=url;
+  $('copyProjectImage').disabled=!url;
+  if(url) $('openProjectImage').href=url;
+  else $('openProjectImage').removeAttribute('href');
 }
 
 function updateExportPreview(){
@@ -646,6 +656,7 @@ function updateExportPreview(){
   select.value=selected||'';select.disabled=!selected;image.hidden=!selected;
   if(selected){image.src=svgSrc(selected);image.alt='Current preview of '+selected;}
   else image.removeAttribute('src');
+  updateProjectImageLink();
 }
 
 function updateMd(){
@@ -659,10 +670,9 @@ function updateMd(){
   $('mdProjectLink').href=projectPath+'/tree/'+branchPath+'/assets';
   $('editProjectConfig').href=projectPath+'/edit/'+branchPath+'/docs/config.json';
   $('mdProjectWrap').style.display=mode==='project'?'block':'none';
-  $('mdProfileWrap').style.display=mode==='profile'||mode==='rel'?'block':'none';
   $('mdPublish').style.display=mode==='project'?'block':'none';
   $('mdRawWrap').style.display=mode==='raw'?'grid':'none';
-  $('mdBranchWrap').style.display=['project','profile','raw'].includes(mode)?'grid':'none';
+  $('mdBranchWrap').style.display=['project','raw'].includes(mode)?'grid':'none';
   $('mdCustomWrap').style.display=mode==='custom'?'grid':'none';
   const owner=$('mdOwner').value.trim()||(c.user||'').trim();
   const repo=$('mdRepo').value.trim()||owner;
@@ -670,11 +680,6 @@ function updateMd(){
   if(mode==='project'){
     base=Pixel.githubAssetsUrl(project.owner,project.repo,branch);
     $('mdHint').textContent='Links point to the published project. Commit the current settings to the project to rebuild its images.';
-  }else if(mode==='profile'){
-    const user=(c.user||'').trim();
-    ready=!!user;
-    if(ready) base=Pixel.githubAssetsUrl(user,user,branch);
-    $('mdHint').textContent='Links point to your username/username repository. Upload the configured profile ZIP there first.';
   }else if(mode==='raw'){
     ready=!!(owner&&repo);
     if(ready) base=Pixel.githubAssetsUrl(owner,repo,$('mdBranch').value);
@@ -1009,6 +1014,7 @@ const openMd=()=>{
   if(!configReady){toast('Load a config first');return;}
   if(portraitPending){toast('Wait for the photo to finish loading');return;}
   flushPreview();
+  $('mdMode').value='project';
   updateMd();$('mdDialog').showModal();
 };
 $('openMd').onclick=openMd;$('topMd').onclick=openMd;
@@ -1019,6 +1025,7 @@ $('mdPreviewWidget').addEventListener('change',()=>{
   if(Pixel.widgets[name]){
     $('mdPreviewImage').src=svgSrc(name);$('mdPreviewImage').alt='Current preview of '+name;
   }
+  updateProjectImageLink();
 });
 $('mdOwner').addEventListener('input',()=>{mdOwnerEdited=true;updateMd();});
 $('mdRepo').addEventListener('input',()=>{mdRepoEdited=true;updateMd();});
@@ -1045,6 +1052,13 @@ $('copyProjectConfig').onclick=()=>{
   if(!configReady||portraitPending) return;
   copyText(JSON.stringify(c,null,2)).then(()=>toast('Project settings copied')).catch(()=>toast('Copy unavailable. Download config instead.'));
 };
+$('copyProjectImage').onclick=()=>{
+  updateProjectImageLink();
+  const url=$('mdProjectImageUrl').value;if(!url) return;
+  copyText(url).then(()=>toast('Project image link copied')).catch(()=>{
+    $('mdProjectImageUrl').focus();$('mdProjectImageUrl').select();toast('Select and copy the image link');
+  });
+};
 $('dlMd').onclick=()=>{
   flushPreview();updateMd();if($('dlMd').disabled) return;
   const a=document.createElement('a');
@@ -1063,7 +1077,7 @@ let workflowFiles=null;
 function loadWorkflowFiles(){
   if(!workflowFiles){
     const read=async path=>{
-      const response=await fetch(path+'?v=2.2.6',{cache:'no-cache'});
+      const response=await fetch(path+'?v=2.2.7',{cache:'no-cache'});
       if(!response.ok) throw new Error('Could not load workflow files');
       return response.text();
     };

@@ -122,7 +122,7 @@ Inside the editor you can:
 3. Choose a **Portrait Style** & **Glyph Set** (or upload your own photo).
 4. Pick a **Balanced Row Layout** (`Mixed`, `Random Balanced`, `Strict 2 Columns`, or `Single Column`) and click **🔀 Shuffle Rows** until the rhythm looks great.
 5. Search, filter by category, toggle, and reorder any of the **28 widgets**.
-6. Open **Generate README .md** to see the current profile text and preview its images. **Published project** links to the repository hosting the editor on GitHub Pages. To publish settings there, expand **Publish settings to the project**, copy the settings, open `config.json` on GitHub and commit the replacement to `main`. The workflow rebuilds the SVGs.
+6. Open **Generate README .md** to see the current profile text and preview its images. **Published project** links to the repository hosting the editor on GitHub Pages. Use **Copy project image link** for a direct SVG URL. To publish settings there, expand **Publish settings to the project**, copy the settings, open `config.json` on GitHub and commit the replacement to `main`. The workflow rebuilds the SVGs.
 7. For your own profile, choose **Download configured profile (.zip)** and upload its extracted contents to your public `USERNAME/USERNAME` repository. The ZIP includes the matching SVGs. Leave automatic updates enabled to include the GitHub Actions workflow, then enable read and write workflow permissions in the repository settings.
 
 Copying Markdown alone does not publish newly generated images. See the [setup guide](docs/SETUP.md) for static exports and updates.
