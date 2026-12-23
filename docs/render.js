@@ -190,6 +190,34 @@ function seriesColor(name,i,t){
 }
 
 // Base card wrapper with glossy sheen sweep, traveling accent border & smooth loops
+// ลายอนิเมชันวนลูป 10 แบบ วางในแถบว่างของการ์ด (ไม่ทับข้อความ)
+function loopFx(kind,h,t,speed){
+  const c=t.ac,c2=t.ac2||t.ac,y=h-9,R=t.corner==='square'?0:16;
+  const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const a=(cls,i,step)=>`class="${cls}" style="animation-duration:${speed}s;animation-delay:${(i*step-speed).toFixed(2)}s"`;
+  switch(kind){
+    case 0: return many(30,i=>`<circle cx="${305+i*10}" cy="${y}" r="2.2" fill="${c}" ${a('px-glow',i,.08)}/>`);
+    case 1: return many(18,i=>`<rect x="${342+i*12}" y="${y-4}" width="8" height="8" rx="1.5" fill="${i%2?c2:c}" ${a('px-grow',i,.11)}/>`);
+    case 2: return many(9,i=>`<circle cx="24" cy="${y}" r="${(3.2-i*.3).toFixed(1)}" fill="${c}" opacity="${(1-i*.1).toFixed(1)}" ${a('px-comet',i,.05)}/>`);
+    case 3: return many(16,i=>`<rect x="${520+i*9}" y="22" width="5" height="18" rx="2" fill="${c}" opacity=".55" ${a('px-eq',(i*7)%16,.09)}/>`);
+    case 4: return many(12,i=>`<rect x="${366+i*15}" y="${y-3}" width="6" height="6" fill="${c}" ${a('px-spin',i,.14)}/>`);
+    case 5: return many(4,i=>`<circle cx="600" cy="31" r="14" fill="none" stroke="${c}" stroke-width="1.5" ${a('px-ring',i,speed/4)}/>`);
+    case 6: return many(24,i=>`<circle cx="${335+i*10}" cy="${y}" r="2.4" fill="${i%3?c:c2}" ${a('px-wave',i,.09)}/>`);
+    case 7: return [[10,10,1,1],[890,10,-1,1],[10,h-10,1,-1],[890,h-10,-1,-1]].map(([x,v,dx,dy],i)=>`<path d="M${x} ${v+dy*18}V${v}H${x+dx*18}" fill="none" stroke="${c}" stroke-width="2.5" ${a('px-glow',i,speed/4)}/>`).join('');
+    case 8: return `<rect x="5" y="5" width="890" height="${h-10}" rx="${R}" fill="none" stroke="${c}" stroke-width="2" pathLength="1000" stroke-dasharray="3 17 8 17 16 939" class="px-orbit" style="animation-duration:${speed*2}s"/>`;
+    default: return many(22,i=>`<rect x="${40+i*39}" y="${y}" width="3.5" height="3.5" fill="${i%2?c:c2}" ${a('px-rise',(i*5)%22,.13)}/>`);
+  }
+}
+// ให้องค์ประกอบในการ์ดเข้าฉากเรียงกันตามตำแหน่ง แล้ววนซ้ำ
+function cascade(body,cls){
+  return body.replace(/<(rect|text|circle)\b([^>]*?)(\/?)>/g,(tag,el,attrs,end)=>{
+    if(/\s(class|style|transform)=/.test(attrs)) return tag;
+    const n=k=>+((attrs.match(new RegExp('\\s'+k+'="(-?[\\d.]+)"'))||[])[1]||0);
+    const delay=Math.max(0,(n('x')||n('cx'))*.0009+(n('y')||n('cy'))*.003);
+    return `<${el}${attrs} class="${cls}" style="animation-delay:${delay.toFixed(2)}s"${end}>`;
+  });
+}
+
 function card(h,t,title,body,opts={}){
   const off=t.off;
   const id=safeId(opts.id||title||'c');
@@ -204,6 +232,10 @@ function card(h,t,title,body,opts={}){
   const neon=edge==='neon'||(edge==='auto'&&animStyle==='neon');
   const R=t.corner==='square'?0:18;
   const rootCls=off?'':(animStyle==='breathe'?'fx-breathe':animStyle==='float'?'fx-float':animStyle==='glitch'?'fx-glitch':animStyle==='neon'?'fx-neon':'');
+  const order=Math.max(0,Object.keys(widgets).indexOf(opts.id));
+  const speed=+((2.4+(order%5)*.35)*sp).toFixed(2);
+  const fx=off?'':`<g pointer-events="none">${loopFx(order%10,h,t,speed)}</g>`;
+  if(!off) body=cascade(body,['px-drop','px-slide','px-pop'][order%3]);
   const badge=opts.badge?tx(870,36,opts.badge,t.ac,12,'text-anchor="end" font-weight="700" letter-spacing="1.2"'):'';
   const glossOp=t.light?0.35:0.13;
   const beam=sweep?`<rect class="gloss-beam" x="-260" y="-40" width="180" height="${h+80}" fill="url(#gl-${id})" transform="skewX(-22)"/>`:'';
@@ -300,6 +332,20 @@ function card(h,t,title,body,opts={}){
   .stroke-pulse{stroke-dasharray:8 6;animation:spulse ${d(2.4)} linear infinite}
   @keyframes spulse{to{stroke-dashoffset:-28}}
   ${off?'*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}':''}
+  [class^="px-"]{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .px-drop,.px-slide,.px-pop{animation-duration:${d(9)};animation-fill-mode:both}
+  .px-drop{animation-name:pxd}@keyframes pxd{0%,100%{translate:0 -14px;filter:opacity(0)}9%,93%{translate:0 0;filter:opacity(1)}}
+  .px-slide{animation-name:pxs}@keyframes pxs{0%,100%{translate:-22px 0;filter:opacity(0)}9%,93%{translate:0 0;filter:opacity(1)}}
+  .px-pop{animation-name:pxp}@keyframes pxp{0%,100%{scale:.4;filter:opacity(0)}8%{scale:1.08}11%,93%{scale:1;filter:opacity(1)}}
+  .px-glow{animation-name:pxg}@keyframes pxg{0%,100%{filter:opacity(.12)}35%{filter:opacity(1) drop-shadow(0 0 4px ${t.ac})}}
+  .px-grow{animation-name:pxw}@keyframes pxw{0%,100%{scale:.2;filter:opacity(.2)}45%{scale:1.15;filter:opacity(1)}}
+  .px-comet{animation-name:pxc;animation-timing-function:linear}@keyframes pxc{to{translate:852px 0}}
+  .px-eq{animation-name:pxe}@keyframes pxe{0%,100%{scale:1 .2}50%{scale:1 1}}
+  .px-spin{animation-name:pxr}@keyframes pxr{0%{rotate:0deg;scale:.4}50%{rotate:180deg;scale:1.4}100%{rotate:360deg;scale:.4}}
+  .px-ring{animation-name:pxn}@keyframes pxn{0%{scale:.1;filter:opacity(1)}100%{scale:1.2;filter:opacity(0)}}
+  .px-wave{animation-name:pxv}@keyframes pxv{0%,100%{translate:0 2px;filter:opacity(.3)}50%{translate:0 -5px;filter:opacity(1)}}
+  .px-orbit{animation-name:pxo;animation-timing-function:linear}@keyframes pxo{to{stroke-dashoffset:-1000}}
+  .px-rise{animation-name:pxu}@keyframes pxu{0%{translate:0 4px;filter:opacity(0)}25%{filter:opacity(1)}100%{translate:0 -26px;filter:opacity(0)}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.m-ch,.cyc-2,.cyc-3{opacity:0!important}}
 </style>
 <g class="${rootCls}">
@@ -310,6 +356,7 @@ ${rect(1,1,898,h-2,`url(#bg-${id})`,`rx="${R}" stroke="${t.line}" stroke-width="
   ${title?`<circle cx="32" cy="31" r="4" fill="${t.ac}" class="sh"/>${tx(46,36,title,t.dim,14,'font-weight="600" letter-spacing="0.4"')}`:''}
   ${badge}
   ${body}
+  ${fx}
 </g>
 ${edgeLayer}${solid}
 </g>
@@ -710,7 +757,7 @@ const widgets={
     for(let x=0;x<weeks.length;x++){
       for(let y=0;y<5;y++){
         const n=weeks[x][y]||0, bh=n?Math.max(8,n/max*52):5;
-        const isoX=450+(x-y)*20, isoY=135+(x+y)*7-20;
+        const isoX=330+(x-y)*20, isoY=100+(x+y)*7;
         const topC=n?t.ac:t.line, sideC=n?(t.ac2||t.ac):t.card2;
         bars+=`<g class="f" ${dl((x+y)*0.03)}>`
           + `<polygon points="${isoX},${isoY-bh} ${isoX+16},${isoY+6-bh} ${isoX},${isoY+12-bh} ${isoX-16},${isoY+6-bh}" fill="${topC}" opacity="${n?0.95:0.4}"/>`
@@ -719,7 +766,7 @@ const widgets={
           + `</g>`;
       }
     }
-    return card(220,t,'3d isometric contributions',bars,{id:'heatmap_3d',badge:'ISO 3D'});
+    return card(275,t,'3d isometric contributions',bars,{id:'heatmap_3d',badge:'ISO 3D'});
   },
 
   // 13. GIT LOG

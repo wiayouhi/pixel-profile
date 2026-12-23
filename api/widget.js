@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
   const height = Math.min(1000, Number(q.get('h')) || 0);
   if (height) svg = P.matchSvgHeight(svg, height, P.THEMES[c.theme]);
 
-  const age = !ok || live ? 60 : 300;
+  const age = !ok || live ? 60 : 3600;
   res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
   res.setHeader('Cache-Control', `public, max-age=${age}, s-maxage=${age}`);
   res.setHeader('Access-Control-Allow-Origin', '*');
