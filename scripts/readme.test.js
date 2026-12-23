@@ -17,6 +17,17 @@ test('GitHub image URLs use the selected owner, repository and branch', () => {
     'https://raw.githubusercontent.com/alice/profile/main/assets');
 });
 
+test('published project links follow the Pages project instead of the profile name', () => {
+  assert.deepEqual(Pixel.projectRepository('wiayouhi.github.io','/pixel-profile/'),
+    {owner:'wiayouhi',repo:'pixel-profile'});
+  assert.deepEqual(Pixel.projectRepository('alice.github.io','/studio/docs/index.html'),
+    {owner:'alice',repo:'studio'});
+  assert.deepEqual(Pixel.projectRepository('alice.github.io','/index.html'),
+    {owner:'alice',repo:'alice.github.io'});
+  assert.deepEqual(Pixel.projectRepository('localhost','/'),
+    {owner:'wiayouhi',repo:'pixel-profile'});
+});
+
 test('README paths match the generated SVG files and row heights', () => {
   const c = { ...config, widgets: ['hero', 'mini_stats', 'radar'], rowPlan: [1, 2] };
   const data = { repos: 1, stars: 2, followers: 3, langs: [['Python', 1]], latest: [], weeks: [] };
@@ -138,7 +149,8 @@ test('editor defaults follow the profile and respect selected source settings', 
   const elements = Object.fromEntries(
     ['mdOwner', 'mdRepo', 'mdMode', 'mdBranch', 'mdRawWrap', 'mdBranchWrap', 'mdCustomWrap',
       'mdCustom', 'mdHint', 'mdOut', 'copyMd', 'dlMd', 'bundleStatus', 'mdProfileLink',
-      'mdPreviewWidget', 'mdPreviewImage'].map(id => [id, {
+      'mdPreviewWidget', 'mdPreviewImage', 'mdProjectWrap', 'mdProjectLink', 'mdPublish',
+      'editProjectConfig'].map(id => [id, {
         value:'',style:{},replaceChildren(){},removeAttribute(key){delete this[key];}
       }])
   );
@@ -152,9 +164,17 @@ test('editor defaults follow the profile and respect selected source settings', 
     genMarkdown: (c, opts) => Pixel.generateMarkdown(c, opts)
   });
   vm.runInContext(functions + '\nupdateMd();', context);
-  assert.equal(elements.mdRepo.value, 'alice');
+  assert.equal(elements.mdRepo.value, 'studio');
   assert.equal(elements.mdProfileLink.href,'https://github.com/alice/alice');
-  assert.match(elements.mdOut.value, /alice\/alice\/main\/assets\/hero\.svg/);
+  assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
+  assert.equal(elements.editProjectConfig.href,'https://github.com/alice/studio/edit/main/docs/config.json');
+  elements.mdMode.value='project';
+  vm.runInContext('c.user="bob";updateMd();', context);
+  assert.match(elements.mdOut.value, /alice\/studio\/main\/assets\/hero\.svg/);
+  elements.mdMode.value='profile';
+  vm.runInContext('updateMd();', context);
+  assert.match(elements.mdOut.value, /bob\/bob\/main\/assets\/hero\.svg/);
+  elements.mdMode.value='raw';
   elements.mdRepo.value = 'profile';
   elements.mdBranch.value = 'pages';
   vm.runInContext('mdRepoEdited=true;updateMd();', context);
@@ -224,7 +244,7 @@ async function createEditor(storage,repositoryConfig=config){
     if(!elements.has(id)) elements.set(id,new Element());
     return elements.get(id);
   };
-  get('mdMode').value='rel';get('mdBranch').value='main';
+  get('mdMode').value='project';get('mdBranch').value='main';
   const document={
     getElementById:get,querySelectorAll:()=>[],querySelector:()=>null,
     createElement:tag=>tag==='canvas'?new Canvas():new Element(),
@@ -265,7 +285,7 @@ test('editor restores a browser draft and exports the current changes', async ()
   assert.equal(vm.runInContext('c.accent',context),'#ff00ff');
   vm.runInContext('flushPreview();openMd();',context);
   assert.equal(JSON.parse(storage.get('profile-studio-v2-draft')).config.name,'Updated Alice');
-  assert.match(get('mdOut').value,/\.\/assets\/contact_card\.svg/);
+  assert.match(get('mdOut').value,/wiayouhi\/pixel-profile\/main\/assets\/contact_card\.svg/);
   assert.match(get('mdOut').value,/^# Updated Alice\n/);
   assert.match(decodeURIComponent(get('mdPreviewImage').src),/#ff00ff/i);
   const files=readStoredZip(vm.runInContext('Pixel.generateProfileBundle(c,D)',context));
@@ -274,7 +294,7 @@ test('editor restores a browser draft and exports the current changes', async ()
 });
 
 test('public profile import and ZIP export use the latest editor settings', async () => {
-  const {context,get,downloads}=await createEditor(new Map(),{...config,user:'alice'});
+  const {context,get,downloads,clipboard}=await createEditor(new Map(),{...config,user:'alice'});
   await vm.runInContext('loadGitHub()',context);
   assert.equal(get('fillProfile').disabled,false);
   get('fillProfile').onclick();
@@ -284,6 +304,8 @@ test('public profile import and ZIP export use the latest editor settings', asyn
   vm.runInContext('openMd()',context);
   assert.match(get('mdOut').value,/^# Alice Example\n/);
   assert.equal(get('mdProfileLink').href,'https://github.com/alice/alice');
+  get('copyProjectConfig').onclick();
+  assert.equal(JSON.parse(clipboard.at(-1)).name,'Alice Example');
   get('includeWorkflow').checked=true;
   await get('dlBundle').onclick();
   assert.equal(downloads.at(-1).name,'configured-profile.zip');

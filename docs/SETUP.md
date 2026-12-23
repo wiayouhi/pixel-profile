@@ -9,8 +9,9 @@
 
 1. Open **Profile**, enter your GitHub username and optionally choose **Fill profile from GitHub**. You can edit the details afterward.
 2. Choose your **Style** and widgets. Open **Generate README .md** to see the current profile text and preview each selected image.
-3. Choose **Download configured profile (.zip)**. Extract it into your public GitHub profile repository, named `USERNAME/USERNAME`. The ZIP includes `README.md`, matching files in `assets/`, and `docs/config.json`.
-4. To refresh GitHub statistics automatically, leave **Include GitHub Actions automatic updates** checked. The ZIP then includes the builder and `.github/workflows/pixel-profile.yml`. Enable Actions and allow read and write workflow permissions in the repository settings. Run **Update pixel profile** from the Actions tab if it has not started after upload.
+3. **Published project** links to the repository hosting the editor. On GitHub Pages the repository is detected from the site address. The generated URLs show the images already published there. To publish changes to that project, expand **Publish settings to the project**, copy the settings, open `config.json` on GitHub, replace its contents and commit to `main`. The project workflow rebuilds the SVGs. Changes become public in that repository.
+4. For your own profile, choose **Download configured profile (.zip)**. Extract it into your public GitHub profile repository, named `USERNAME/USERNAME`. The ZIP includes `README.md`, matching files in `assets/`, and `docs/config.json`. Use **My GitHub profile repository** for raw links to that repository after upload.
+5. To refresh GitHub statistics automatically, leave **Include GitHub Actions automatic updates** checked. The ZIP then includes the builder and `.github/workflows/pixel-profile.yml`. Enable Actions and allow read and write workflow permissions in the repository settings. Run **Update pixel profile** from the Actions tab if it has not started after upload.
 
 Check existing files before replacing them. The workflow writes `README.md` and `assets/` every six hours and when its settings change. If you only want static images, uncheck automatic updates. The ZIP still includes all images needed by its README.
 

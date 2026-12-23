@@ -360,8 +360,10 @@
     <div class="grid2">
       <label>Image Base URL
         <select id="mdMode">
-          <option value="rel" selected>Relative (./assets)</option>
-          <option value="raw">Raw GitHub URL</option>
+          <option value="project" selected>Published project</option>
+          <option value="profile">My GitHub profile repository</option>
+          <option value="rel">Relative (./assets)</option>
+          <option value="raw">Custom GitHub repository</option>
           <option value="custom">Custom URL</option>
         </select>
       </label>
@@ -377,11 +379,18 @@
         <input id="mdRepo" placeholder="Repository name">
       </label>
     </div>
+    <p class="md-hint" id="mdProjectWrap">Project images <a id="mdProjectLink" target="_blank" rel="noreferrer"></a></p>
     <label id="mdCustomWrap" style="display:none">Custom Assets URL
       <input id="mdCustom" placeholder="https://your-site.com/assets">
     </label>
     <p class="md-hint" id="mdHint"></p>
     <textarea class="code" id="mdOut" readonly></textarea>
+    <details id="mdPublish">
+      <summary>Publish settings to the project</summary>
+      <p class="md-hint">Copy the current settings, open the project configuration on GitHub, replace its contents and commit. The project workflow rebuilds the image files after the commit. This changes the public project.</p>
+      <button id="copyProjectConfig">Copy project settings</button>
+      <a id="editProjectConfig" target="_blank" rel="noreferrer">Open config.json on GitHub</a>
+    </details>
     <label class="toggle"><span>Include GitHub Actions automatic updates</span><input type="checkbox" id="includeWorkflow" checked></label>
     <button class="primary" id="dlBundle">Download configured profile (.zip)</button>
     <p class="md-hint">Extract the ZIP and upload its contents to your public GitHub profile repository. It includes README.md and matching assets. With automatic updates enabled, it also includes the workflow and settings.</p>
@@ -399,7 +408,7 @@
 <div class="theme-wave" id="themeWave"></div>
 <div class="toast" id="toast"></div>
 
-<script src="render.js?v=2.2.5"></script>
+<script src="render.js?v=2.2.6"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ALL=Object.keys(Pixel.widgets);
@@ -615,9 +624,9 @@ function renderList(){
 let mdOwnerEdited=false,mdRepoEdited=false;
 function syncMdDefaults(){
   const user=(c.user||'').trim();
-  if(!mdOwnerEdited) $('mdOwner').value=user;
-  const owner=$('mdOwner').value.trim()||user;
-  if(!mdRepoEdited) $('mdRepo').value=owner;
+  const project=Pixel.projectRepository(location.hostname,location.pathname);
+  if(!mdOwnerEdited) $('mdOwner').value=project.owner;
+  if(!mdRepoEdited) $('mdRepo').value=project.repo;
   const valid=/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(user);
   const link=$('mdProfileLink');
   link.hidden=!valid;
@@ -642,13 +651,30 @@ function updateExportPreview(){
 function updateMd(){
   syncMdDefaults();
   const mode=$('mdMode').value;
+  const project=Pixel.projectRepository(location.hostname,location.pathname);
+  const branch=$('mdBranch').value.trim()||'main';
+  const branchPath=branch.split('/').map(encodeURIComponent).join('/');
+  const projectPath='https://github.com/'+project.owner+'/'+project.repo;
+  $('mdProjectLink').textContent=project.owner+'/'+project.repo;
+  $('mdProjectLink').href=projectPath+'/tree/'+branchPath+'/assets';
+  $('editProjectConfig').href=projectPath+'/edit/'+branchPath+'/docs/config.json';
+  $('mdProjectWrap').style.display=mode==='project'?'block':'none';
+  $('mdPublish').style.display=mode==='project'?'block':'none';
   $('mdRawWrap').style.display=mode==='raw'?'grid':'none';
-  $('mdBranchWrap').style.display=mode==='raw'?'grid':'none';
+  $('mdBranchWrap').style.display=['project','profile','raw'].includes(mode)?'grid':'none';
   $('mdCustomWrap').style.display=mode==='custom'?'grid':'none';
   const owner=$('mdOwner').value.trim()||(c.user||'').trim();
   const repo=$('mdRepo').value.trim()||owner;
   let base='./assets',ready=true;
-  if(mode==='raw'){
+  if(mode==='project'){
+    base=Pixel.githubAssetsUrl(project.owner,project.repo,branch);
+    $('mdHint').textContent='Links point to the published project. Commit the current settings to the project to rebuild its images.';
+  }else if(mode==='profile'){
+    const user=(c.user||'').trim();
+    ready=!!user;
+    if(ready) base=Pixel.githubAssetsUrl(user,user,branch);
+    $('mdHint').textContent='Links point to your username/username repository. Upload the configured profile ZIP there first.';
+  }else if(mode==='raw'){
     ready=!!(owner&&repo);
     if(ready) base=Pixel.githubAssetsUrl(owner,repo,$('mdBranch').value);
     $('mdHint').textContent='Raw URLs show files already published in this public repository and branch. To publish your current settings, upload the matching assets from the profile ZIP.';
@@ -814,7 +840,7 @@ function refreshEditor(){
 }
 async function initialize(){
   try{
-    const response=await fetch('config.json?v=2.2.5',{cache:'no-cache'});
+    const response=await fetch('config.json?v=2.2.6',{cache:'no-cache'});
     if(!response.ok) throw new Error('Config unavailable');
     const value=await response.json();
     if(validConfig(value)) repoConfig=value;
@@ -1013,6 +1039,11 @@ $('copyMd').onclick=()=>{
     $('mdOut').focus();$('mdOut').select();toast('Select and copy the Markdown');
   });
 };
+$('copyProjectConfig').onclick=()=>{
+  flushPreview();
+  if(!configReady||portraitPending) return;
+  copyText(JSON.stringify(c,null,2)).then(()=>toast('Project settings copied')).catch(()=>toast('Copy unavailable. Download config instead.'));
+};
 $('dlMd').onclick=()=>{
   flushPreview();updateMd();if($('dlMd').disabled) return;
   const a=document.createElement('a');
@@ -1031,7 +1062,7 @@ let workflowFiles=null;
 function loadWorkflowFiles(){
   if(!workflowFiles){
     const read=async path=>{
-      const response=await fetch(path+'?v=2.2.5',{cache:'no-cache'});
+      const response=await fetch(path+'?v=2.2.6',{cache:'no-cache'});
       if(!response.ok) throw new Error('Could not load workflow files');
       return response.text();
     };

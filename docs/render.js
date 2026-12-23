@@ -1306,6 +1306,17 @@ function githubAssetsUrl(owner,repo,branch='main'){
   return `https://raw.githubusercontent.com/${encodeURIComponent(owner.trim())}/${encodeURIComponent(repo.trim())}/${path(branch.trim()||'main')}/assets`;
 }
 
+// The editor's host identifies the published project independently of the profile being designed.
+function projectRepository(hostname='',pathname=''){
+  const match=String(hostname).toLowerCase().match(/^([a-z0-9-]+)\.github\.io$/);
+  if(!match) return {owner:'wiayouhi',repo:'pixel-profile'};
+  const owner=match[1],segment=String(pathname).split('/').filter(Boolean)[0];
+  let repo=segment&&segment!=='index.html'?segment:owner+'.github.io';
+  try{repo=decodeURIComponent(repo);}catch{return {owner:'wiayouhi',repo:'pixel-profile'};}
+  if(!/^[a-z\d_.-]+$/i.test(repo)) return {owner:'wiayouhi',repo:'pixel-profile'};
+  return {owner,repo};
+}
+
 // Render the same files and row heights used by the build workflow.
 function generateAssets(c,D){
   const active=(c.widgets||[]).filter(n=>!!wrapped[n]);
@@ -1470,6 +1481,6 @@ for(const n in widgets){
   };
 }
 
-root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,generateAssets,createAssetsZip,generateProfileBundle};
+root.Pixel={widgets:wrapped,meta:META,toData,discord,THEMES,LANG_COLORS,CHAR_SETS,langLogo,generateRowPlan,groupRows,generateMarkdown,matchSvgHeight,githubAssetsUrl,projectRepository,generateAssets,createAssetsZip,generateProfileBundle};
 if(typeof module!=='undefined') module.exports=root.Pixel;
 })(typeof window!=='undefined'?window:globalThis);
